@@ -59,6 +59,18 @@ public partial class VfxDirector : Node3D
         w.Node.Basis = b.Scaled(Vector3.One * size); w.Node.GlobalPosition = at;
     }
 
+    /// <summary>Draws every jutsu shape and shader once, too small to see, while the match is still fading in. Otherwise each one stalls the fight the first time it is used.</summary>
+    public async void Warm(Vector3 at)
+    {
+        var all = new Node3D { Scale = Vector3.One * .001f }; AddChild(all); all.Position = at; Mesh[] shapes = { EffectMeshes.Falcon, EffectMeshes.FireBody, EffectMeshes.Crescent, EffectMeshes.CycloneRibbons("jutsuCyclone", 9, 3.6f, .35f, 1.5f, 1.6f, .55f), EffectMeshes.Bolt(new(0, 15, 0), default, 7, 6), EffectMeshes.IceCluster(0, 5, .42f, 1.5f, .35f), EffectMeshes.IceShard(0), EffectMeshes.Shuriken, EffectMeshes.Decoy };
+        string[] looks = { "Ultimates/spirit_form", "Ultimates/flame_ball", "Ultimates/crescent_wave", "Ultimates/cyclone_ribbon", "Ultimates/lightning_bolt", "Ultimates/ice_crystal", "Ultimates/ice_crystal", "Arena/arena_toon", "Arena/arena_toon" };
+        for (int i = 0; i < shapes.Length; i++) all.AddChild(new MeshInstance3D { Mesh = shapes[i], MaterialOverride = Res.Mat(looks[i]) });
+        foreach (var look in new[] { "Ultimates/singularity", "Vfx/ground_crack", "Vfx/shockwave", "Characters/guard_shield", "Characters/aura" }) all.AddChild(new MeshInstance3D { Mesh = new QuadMesh(), MaterialOverride = Res.Mat(look) });
+        for (int i = 1; i < 4; i++) { EffectMeshes.IceCluster(i, 5, .42f, 1.5f, .35f); EffectMeshes.IceShard(i); } EffectMeshes.IceShard(4); for (int i = 0; i < Rocks.Length; i++) RockMesh(i);
+        for (int i = 0; i < 4; i++) { Flash(at, Colors.White, .05f); await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame); if (!IsInstanceValid(this) || !IsInsideTree()) return; }
+        all.QueueFree();
+    }
+
     public void Flash(Vector3 at, Color c, float energy) { _light.GlobalPosition = at; _light.LightColor = c; _light.LightEnergy = Math.Max(_light.LightEnergy, energy); }
 
     /// <summary>A sculpted piece that flies, tumbles and lands.</summary>

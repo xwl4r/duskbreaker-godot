@@ -108,7 +108,7 @@ public partial class Stepper : Button
     public override void _Draw()
     {
         var f = Kit.Body; bool rtl = IsLayoutRtl(); float y = Size.Y * .5f + 9, pad = 24, right = Size.X * .46f; var col = HasFocus() ? Kit.Gold : Kit.Paper;
-        DrawString(f, new(rtl ? Size.X * .5f : pad, y), _label, rtl ? HorizontalAlignment.Right : HorizontalAlignment.Left, Size.X * .5f - pad, Kit.Fit(f, _label, 25, Size.X * .5f - pad), Kit.Paper);
+        float lw = Size.X * .5f - pad - 12; DrawString(f, new(rtl ? Size.X * .5f + 12 : pad, y), _label, rtl ? HorizontalAlignment.Right : HorizontalAlignment.Left, lw, Kit.Fit(f, _label, 25, lw), Kit.Paper);
         float x = rtl ? pad : Size.X - right - pad; DrawString(f, new(x + 24, y), _value(), HorizontalAlignment.Center, right - 48, Kit.Fit(f, _value(), 25, right - 48), col);
         float cy = Size.Y * .5f; foreach (int s in new[] { -1, 1 }) { float cx = s < 0 ? x + 8 : x + right - 8; DrawColoredPolygon(new Vector2[] { new(cx + s * 8, cy), new(cx - s * 5, cy - 9), new(cx - s * 5, cy + 9) }, col); }
     }

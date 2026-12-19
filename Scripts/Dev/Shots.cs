@@ -118,13 +118,15 @@ public partial class Shots : Node
         _game.Open(new UI.ControllerPage()); await Snap("controller"); _game.Back(); _game.Open(new UI.ProfilePage()); await Snap("profile"); _game.Back(); _game.Open(new UI.HowPage()); await Snap("how"); _game.Back(); _game.Open(new UI.AboutPage()); await Snap("about"); _game.Back(); _game.Open(new UI.CardsPage(new[] { 1, 5, 9 })); await Snap("cards");
     }
 
-    /// <summary>A computer-against-computer match through the real game: "player,foe,arena".</summary>
+    private static int[] Compiles() => new[] { Performance.Monitor.PipelineCompilationsCanvas, Performance.Monitor.PipelineCompilationsMesh, Performance.Monitor.PipelineCompilationsSurface, Performance.Monitor.PipelineCompilationsDraw, Performance.Monitor.PipelineCompilationsSpecialization }.Select(m => (int)Performance.GetMonitor(m)).ToArray();
+
+    /// <summary>A computer-against-computer match through the real game: "player,foe,arena[,seconds]".</summary>
     private async Task Fight(string spec)
     {
-        var v = spec.Split(',').Select(int.Parse).ToArray(); await Boot("en"); _game.Back(); _game.StartDemo(Roster.All[v[0]], Roster.All[(v[0] + 2) % 6], Roster.All[v[1]], v[2]); for (int i = 0; _game.Battle == null && i < 100; i++) await Wait(.1f); int n = 0, frames = 0; double worst = 0, start = Time.GetTicksMsec(); var times = new List<double>();
-        while (_game.Battle is { } b && b.Phase != Core.BattlePhase.Done && Time.GetTicksMsec() - start < 30000)
+        var v = spec.Split(',').Select(int.Parse).ToArray(); await Boot("en"); _game.Back(); _game.StartDemo(Roster.All[v[0]], Roster.All[(v[0] + 2) % 6], Roster.All[v[1]], v[2]); for (int i = 0; _game.Battle == null && i < 100; i++) await Wait(.1f); int n = 0, frames = 0; double worst = 0, start = Time.GetTicksMsec(); var times = new List<double>(); string _last = ""; var compiled = Compiles(); if (_game.Battle is { } seen) seen.Happened += e => _last = $"{e.Kind} {e.A?.Def.English} {e.Move?.Id}";
+        while (_game.Battle is { } b && b.Phase != Core.BattlePhase.Done && Time.GetTicksMsec() - start < (v.Length > 3 ? v[3] : 30) * 1000)
         {
-            for (int i = 0; i < 55; i++) { double t = Time.GetTicksUsec(); await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame); double ms = (Time.GetTicksUsec() - t) / 1000; times.Add(ms); frames++; if (frames > 30) worst = Math.Max(worst, ms); }
+            for (int i = 0; i < 55; i++) { double t = Time.GetTicksUsec(); await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame); double ms = (Time.GetTicksUsec() - t) / 1000; times.Add(ms); frames++; if (frames > 30) worst = Math.Max(worst, ms); var now = Compiles(); if (ms > 45) GD.Print($"hitch {ms:0} ms at frame {frames}, clock {_game.Battle?.Clock:0.0}, {_game.Battle?.Phase}, cine {_game.Battle?.World.Cine != null}, after {_last}, states {_game.Battle?.World.Teams[0].Active.State}/{_game.Battle?.World.Teams[1].Active.State}, shader compiles canvas/mesh/surface/draw/special {string.Join('/', now.Zip(compiled, (x, y) => x - y))}, gc {GC.CollectionCount(2)}"); compiled = now; }
             if (n < 30) await Save($"fight{v[0]}{v[1]}_{n++:00}", 1);
         }
         times.Sort(); GD.Print($"fight {spec}: {frames} frames, median {times[times.Count / 2]:0.0} ms, 95% {times[(int)(times.Count * .95)]:0.0} ms, worst {worst:0} ms, phase {_game.Battle?.Phase}, health {_game.Battle?.World.Teams[0].Health:0.00}/{_game.Battle?.World.Teams[1].Health:0.00}"); await Wait(.5f); await Save($"fight{v[0]}{v[1]}_end", 2);

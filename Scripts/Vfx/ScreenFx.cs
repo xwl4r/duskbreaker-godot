@@ -12,6 +12,8 @@ public partial class ScreenFx : CanvasLayer
     private ShaderMaterial _lineMat = null!, _impactMat = null!;
     private float _flashLeft, _decay = 4, _line, _lineWant, _impactLeft, _box, _boxWant;
 
+    private int _warm = 4; // both overlays are drawn at zero power for the first frames, so their shaders are ready before the first heavy hit
+
     public override void _Ready()
     {
         Layer = 1; ProcessMode = ProcessModeEnum.Always; _lineMat = Res.Mat("Screen/speed_lines"); _impactMat = Res.Mat("Screen/impact_frame"); _lines.Material = _lineMat; _impact.Material = _impactMat;
@@ -32,7 +34,7 @@ public partial class ScreenFx : CanvasLayer
     {
         float d = (float)delta; _flashLeft = Mathf.MoveToward(_flashLeft, 0, d * _decay); _flash.Color = _flash.Color with { A = _flashLeft }; _flash.Visible = _flashLeft > 0;
         _line = Mathf.MoveToward(_line, _lineWant, d * 4); _lines.Visible = _line > .01f; if (_lines.Visible) { var s = GetViewport().GetVisibleRect().Size; _lineMat.Param("aspect", s.X / Math.Max(1, s.Y)); _lineMat.Param("power", _line); }
-        _impactLeft -= d; _impact.Visible = _impactLeft > 0; _impactMat.Param("power", 1f);
+        _impactLeft -= d; _impact.Visible = _impactLeft > 0; _impactMat.Param("power", _impactLeft > 0 ? 1f : 0f); if (_warm > 0) { _warm--; _impact.Visible = _lines.Visible = true; _lineMat.Param("power", _line); }
         _box = Mathf.MoveToward(_box, _boxWant, d * 3.5f); float h = .085f * _box; _top.Visible = _bottom.Visible = _box > 0; _top.AnchorBottom = h; _top.OffsetBottom = 0; _bottom.AnchorTop = 1 - h; _bottom.OffsetTop = 0;
     }
 }

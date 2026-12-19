@@ -63,7 +63,7 @@ public partial class Battle : Node3D
     public event Action? PauseAsked;
     public event Action<int>? Finished;
 
-    private readonly Dictionary<Fighter, FighterView> _views = new();
+    private readonly Dictionary<Fighter, FighterView> _views = new(); private readonly Dictionary<FighterDef, PackedScene> _ultScenes = new();
     private UltimateScene? _ult; private float _alpha, _phaseTime; private bool _flawless = true; private FighterView? _winner; private readonly bool[] _warned = new bool[2];
     private int _tick = -1;
 
@@ -79,8 +79,9 @@ public partial class Battle : Node3D
             if (f == null) continue; bool mirror = t == 1 && (f.Def == s.Player || f.Def == s.Mate); var v = FighterView.Create(f.Def, t == 0 ? SaveGame.Worn[f.Def.Index] : 0, mirror); v.Sim = f; AddChild(v); v.SetMood(Arena.Mood); v.Capture(); v.Capture(); _views[f] = v;
         }
         Vfx = new VfxDirector(World, Arena, f => _views.GetValueOrDefault(f)); AddChild(Vfx); Cam = new BattleCamera(); AddChild(Cam); Cam.MakeCurrent(); Screen = new ScreenFx(); AddChild(Screen); Meter = new FrameMeter(World);
-        // both ultimates are loaded up front, so the first one does not hitch
-        foreach (var f in _views.Keys) ResourceLoader.LoadThreadedRequest(UltimateScene.PathOf(f.Def));
+        Vfx.Warm(new(0, 1, 0)); // the middle of the arena is in every opening shot
+        // loaded up front so the first ultimate does not hitch; not on a thread: that froze about one match start in eight
+        foreach (var f in _views.Keys) _ultScenes[f.Def] = GD.Load<PackedScene>(UltimateScene.PathOf(f.Def));
         MusicManager.Play(s.Foe.IsBoss ? "boss" : Arena.Mood.Music); World.Frozen = true; InputRouter.Instance?.Flush(); if (s.Mode == GameMode.Training || s.Demo) Enter(BattlePhase.Ready); else { Cam.Track(Pos(0), Pos(1), 0); Screen.Letterbox(true); }
     }
 
@@ -152,7 +153,7 @@ public partial class Battle : Node3D
 
     private void Begin(Fighter by, Fighter on)
     {
-        Vfx.Clear(); Screen.Clear(); SfxManager.Instance?.Quiet(); _ult = GD.Load<PackedScene>(UltimateScene.PathOf(by.Def)).Instantiate<UltimateScene>(); AddChild(_ult); _ult.Begin(_views[by], _views[on], Arena, Vfx, Screen, by.Team.Index);
+        Vfx.Clear(); Screen.Clear(); SfxManager.Instance?.Quiet(); _ult = _ultScenes[by.Def].Instantiate<UltimateScene>(); AddChild(_ult); _ult.Begin(_views[by], _views[on], Arena, Vfx, Screen, by.Team.Index);
         foreach (var (f, v) in _views) if (f != by && f != on) v.Visible = false;
     }
 
