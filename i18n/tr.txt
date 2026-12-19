@@ -1,0 +1,315 @@
+Duskbreaker
+Altı dövüşçü. Dört arena. Tek darbe bitirir.
+Arena hazırlanıyor…
+Cihazın WebGL2 desteklemiyor. Tarayıcıyı güncelle ya da başka bir cihaz dene.
+Hızlı dövüş
+Turnuva
+Hayatta kal
+Antrenman
+Nasıl oynanır
+Ayarlar
+Müzik
+Ses efektleri
+Grafik
+En yüksek
+Düşük
+Ekranı döndür
+Dil
+Tamam
+Rekor {0}
+Sen
+Yoldaşın
+Rakip
+Rastgele
+Geri
+Dövüş
+Turnuvayı başlat
+Antrenmanı başlat
+Mücadeleyi başlat
+Kolay
+Orta
+Zor
+Alacakaranlık
+Hilal
+Buz
+Ay
+vuruş
+{0} hasar
+Vur
+Jutsu
+Final
+Zıpla
+Atıl
+Şuriken
+Çakra
+Savun
+Değiş
+Destek
+Uyanış!
+Duraklatıldı
+Devam et
+Ana menü
+Tekrar dövüş
+Sıradaki rakip
+Yeni turnuva
+Tekrar dene
+Kazandın!
+Alacakaranlık şampiyonu!
+Kaybettin
+Son darbe!
+Süre bitti
+Dövüş!
+En uzun kombo
+saniye
+Derecen
+Nihai saldırı
+Tutulma
+Hızlı dokun: vuruş gücü
+Hızla [a] tuşuna bas!
+Çakra yetmiyor
+Nihai saldırı için %75 çakra gerekli
+Savunmasını kırdın!
+Savunman kırıldı!
+Uyanış bitti
+Nihai saldırı engellendi!
+Çarpışmayı kazandın!
+Çarpışmayı kaybettin
+Destek {0} sn sonra döner
+Değişim hakkın kalmadı
+Uyanış için [c] tuşunu basılı tut!
+Yenilen: {0}. Biraz toparlandın, sıradaki daha zor.
+{0}, Tutulma'yı yendi ve şampiyon oldu.
+Bir rakip kaldı: Tutulma.
+Kupaya kalan rakip: {0}
+{0}, {1} karşısında kazandı.
+{0} rakipte kaldın. Rekorun {1}.
+{0} bu kez kazandı. Kombo başlar başlamaz [s] dene.
+Düz kombo: son vuruşa kadar yön vermeden [a] tuşuna art arda bas
+Yukarı kombo: çubuğu yukarı it ve [a], son vuruşa kadar [a] ile sürdür
+Aşağı kombo: çubuğu aşağı çek ve bitene kadar [a]
+Yan kombo: çubuk sağa ya da sola, bitene kadar [a]
+Atılmak için [c] sonra [j], atılırken [a] tuşuna bas
+Mavi çubuk dolana kadar [c] tuşunu basılı tut
+Jutsu için [c] sonra [a], ve isabet ettir
+Sana vurmasına izin ver, vuruş sırasında [s] tuşuna bas
+Destek tuşuna bas, yoldaşın dövüşe katılsın
+Nihai saldırı için iki kez [c] sonra [a]
+Tamam
+Tüm hareketleri öğrendin. Çalışmaya devam et ya da gerçek dövüşe geç.
+Kombolar: {0}
+Yön vermeden [a]
+Yukarı + [a], sonra havada sürdür
+Aşağı + [a]
+Sağ ya da sol + [a]
+Komboları karıştır
+Her seri birkaç hareketten sonra bitirişle kapanır. Başka komboya geçmek için ortada yönü değiştir; atılış, jutsu ve desteği bağlayıp 30 vuruşa ulaş.
+Şarj
+[c] tuşunu basılı tut.
+[c] sonra [a]. %28 çakra harcar.
+[c] sonra [j]. Atılırken [a] özel saldırı yapar, çubuk yana ise kaçarsın.
+İki kez [c] sonra [a]. %75 gerekir ve savunma engeller.
+Sana vurulurken [g] tuşu [s] olur ve seni rakibin arkasına geçirir. 4 hakkın var, zamanla dolar.
+Toparlan
+Havaya savrulursan dengeni bulmak için [j] tuşuna bas.
+Canın %42 altına inince çakrayı doldur ve basılı tut. Dünya grileşir ve 18 saniye daha sert vurursun.
+Portreli tuş yoldaşını çağırır; komboyu uzatır ya da jutsu atar. 15 saniye sonra döner.
+Çarpışma
+Jutsun rakibinkiyle çarpışırsa geri itmek için hızla [a] tuşuna bas.
+Finali güçlendir
+Ayarlar içinde dokunuş açıksa, sahne sırasında hızla [a] tuşuna basarak %32'ye kadar güç ekle.
+Klavye
+WASD hareket, J vur, K zıpla, L şuriken, I çakra, Shift savun, E destek. Cihaz izin verirse oyun kolu da çalışır.
+Kael
+Kumların Şahincisi
+Kum Şahini
+Şahin Dalışı
+Dengeli. Şahini rakibi kovalar, nihai saldırısı gökten iner.
+Kaya
+Alev Dansçısı
+Kor Yağmuru
+Ateş Çiçeği
+En hızlısı. Hafif kombolar ve üç ateş topu, ama canı daha az.
+Torin
+Buz Muhafızı
+Buz Dişleri
+Ayaz Mezarı
+En ağırı. Vuruşları savunma kırar, buzu yerden fışkırır.
+Vane
+Kara Ay Kılıcı
+Hilal Kılıcı
+Kara Ay
+Uzun kılıç menzili ve kaçması zor hızlı bir hilal dalgası.
+Zane
+Yıldırım Vurucu
+Zincir Şimşek
+Göğün Hükmü
+Uzun asa, geniş menzil. Yıldırımları rakibi nerede olsa bulur.
+Mira
+Fırtına Dansçısı
+Bıçak Kasırgası
+Fırtınanın Gözü
+Hiç durmayan iki halka bıçak. Kasırgası rakibi yakalar ve döndürür.
+Şahin Pençesi
+Şahin Yükselişi
+Kumul Süpürmesi
+Kum Adımı
+Kor Dansı
+Gök Kıvılcımı
+Alev Girdabı
+Ateş Kasırgası
+Buz Yumruğu
+Ayaz Kaldırışı
+Ayı Fırlatışı
+Fırtına Çekici
+Gece Kılıcı
+Yükselen Hilal
+Gölge Hasadı
+Aysız Geçit
+Gök Gürültüsü Davulu
+Yükselen Yıldırım
+Gök Sarsıntısı
+Asa Dönüşü
+Bıçak Esintisi
+Yükselen Kasırga
+Rüzgar Kıran
+İki Halka Dansı
+© 2026 Ayed Alharthi. Tüm hakları saklıdır.
+Dokunmatik kontroller
+Küçük
+Normal
+Büyük
+Hakkında ve gizlilik
+Emeği geçenler
+Karakterler, pixiv Inc.'in VRoid Studio örnek modellerinden yeniden tasarlandı (CC0).
+Hareket yakalama: CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu).
+Yazı tipleri: Rakkas ve Changa, SIL Open Font License 1.1.
+Gizlilik
+Bu oyun hiçbir kişisel veri toplamaz. Tamamen çevrimdışı çalışır; hesap, reklam veya analiz yoktur. Ayarların ve rekorların bu cihazda kalır.
+Gizlilik politikasının tamamı
+Tutulma açıldı! Artık oynanabilir, renkleri de tüm dövüşçülerde kullanılabilir.
+Raunt {0}
+Son raunt
+Maç
+3 raunt
+Tek raunt
+Kontroller
+Basit
+Usta
+Final dokunuşu
+Kapalı
+Açık
+Kusursuz savuşturma!
+Kontra!
+Savunma kırıldı!
+Harika!
+Vahşi!
+Duskbreaker!
+Atılmak için [d], atılırken [a] tuşuna bas
+Jutsu için [u], ve isabet ettir
+Nihai saldırı için [x]
+[u] tuşuna bas. %28 çakra harcar.
+[d] tuşuna bas. Atılırken [a] özel saldırı yapar, çubuk yana ise kaçarsın.
+[x] tuşuna bas. %75 gerekir ve savunma engeller.
+Kusursuz savuşturma
+Vuruştan hemen önce [g] tuşuna bas: rakip sendeler, sen %15 çakra kazanırsın.
+Savunma kırma
+[g] basılıyken yakından [a] ile tut. Savunmayı kırar.
+Kontra vuruş
+Saldırı hazırlarken, şarj ederken ya da jutsu yaparken vur: %20 fazla hasar.
+N jutsu, M final. Tutmak için Shift basılıyken J.
+Acemi
+Kalfa
+Vurucu
+Öncü
+Üstat
+Efsane
+Sv {0}
+TP
++{0} TP
+Alacakaranlık parçaları
++{0} alacakaranlık parçası
+Seviye atladın! Sv {0}
+Profil
+Görevler
+Görev tamam! +{0} alacakaranlık parçası
+Galibiyet {0}
+{0} kusursuz savuşturma yap
+{0} kontra vur
+Savunmayı {0} kez kır
+{0} vuruşluk kombo yap
+{0} maç kazan
+Bir maçı S veya üstü dereceyle bitir
+Bir raundu final hamlesiyle kazan
+{0} jutsu çarpışması kazan
+En az %90 canla bir raunt kazan
+Hayatta kalmada {0} dövüş kazan
+Renkler
+Orijinal
+Ayaz
+Kızıl
+Altın
+Yeterli parça yok
+Açılış: Sv {0}
+Açmak için turnuvayı kazan
+Alacakaranlığın Gölgesi
+Gölge Şahini
+Tam Tutulma
+Turnuvanın son patronu. Karanlık bir Kael kopyası: daha çok can, daha sert vuruşlar ve gölgeden bir şahin.
+Bir güçlendirme seç
+Derin Nefes
+Çakra %25 daha hızlı dolar
+Odaklı Mühürler
++%30 jutsu hasarı
+İkinci Nefes
+Canın %60’ını geri verir
+Ek Değişim
+En fazla değişim +1
+Keskin Uç
++%15 saldırı
+{0}. dövüş
+Maçı yeniden başlat
+2. evre
+Gölge güçleniyor
+Grafikler geri yükleniyor…
+Dengeli
+Müzik: bu oyun için yapılmış özgün parçalar.
+Vampir Sülük
+Verdiğin hasarın %5’i kadar can kazan
+Hızlı Destek
+Destek bekleme süresi -%35
+Demir Savuşturma
+Kusursuz savuşturma +%30 çakra ve +100 can verir
+Hayalet Atılış
+Atılmak çakra harcamaz
+Çılgın Savaşçı
++%30 saldırı, -%15 en yüksek can
+Tut
+Toparlan
+Can
+Hız
+Güç
+Dengeli
+Hücum
+Savunma
+Kanat
+Menzil
+Kusursuz
+Final bitiriş
+Kukla
+Dur
+Oto savunma
+Saldır
+Değiş alıştırması
+Sıfırla
+Değiştir
+Duvara yapıştı!
+Geç
+Ninja adımı
+Çubuk yandayken ya da geriyken zıpla: rakibin etrafında hızlı bir sıçrayış ya da geriye takla. Mermiler içinden geçer.
+Atılarak iptal
+Vuruş isabet edince Atıl saldırıyı keser ve rakibe uçar. Rakip havadaysa ya da savrulduysa doğrudan hava kombosuna geçer.
+Lider değişimi
+Savunmayı basılı tut ve Desteğe dokun: ortağın devralır ve atılır, kombonun ortasında bile.
+Kumanda bağlandı
+Kumanda
+A zıpla · B fırlat · X saldır · Y çakra · LB destek · RB savun (RB + LB: değiş) · LT jutsu · RT nihai · Start duraklat

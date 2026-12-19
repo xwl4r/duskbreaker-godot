@@ -1,0 +1,315 @@
+Duskbreaker
+Six combattants. Quatre arènes. Un coup pour en finir.
+Préparation de l'arène…
+Ton appareil ne prend pas en charge WebGL2. Mets le navigateur à jour ou essaie un autre appareil.
+Combat rapide
+Tournoi
+Survie
+Exercice
+Comment jouer
+Réglages
+Musique
+Effets sonores
+Graphismes
+Max
+Basse
+Pivoter l'écran
+Langue
+OK
+Record {0}
+Toi
+Partenaire
+Adversaire
+Au hasard
+Retour
+Combattre
+Lancer le tournoi
+Lancer l'exercice
+Lancer le défi
+Facile
+Moyen
+Difficile
+Crépuscule
+Croissant
+Glace
+Lune
+coups
+{0} dégâts
+Frappe
+Jutsu
+Ultime
+Saut
+Ruée
+Shuriken
+Chakra
+Garde
+Permut.
+Soutien
+Éveil !
+Pause
+Reprendre
+Menu principal
+Rejouer
+Adversaire suivant
+Nouveau tournoi
+Réessayer
+Victoire !
+Champion du Crépuscule !
+Défaite
+Coup fatal !
+Temps écoulé
+Combattez !
+Plus long combo
+secondes
+Ton rang
+Attaque ultime
+Éclipse
+Tape vite : puissance du coup
+Tape [a] vite !
+Pas assez de chakra
+L'ultime demande 75 % de chakra
+Tu as brisé sa garde !
+Ta garde est brisée !
+L'éveil est terminé
+Ultime bloqué !
+Tu as gagné le choc !
+Tu as perdu le choc
+Soutien de retour dans {0} s
+Plus de permutation
+Maintiens [c] pour l'éveil !
+Vaincus : {0}. Tu récupères un peu, mais le prochain est plus dur.
+{0} a vaincu Éclipse et remporte le titre.
+Plus qu'un : Éclipse.
+Adversaires avant le titre : {0}
+{0} a battu {1}.
+Tu t'es arrêté à {0}. Ton record est {1}.
+{0} t'a eu cette fois. Essaie [s] dès le début du combo.
+Combo neutre : enchaîne [a] sans direction jusqu'au dernier coup
+Combo haut : stick vers le haut avec [a], puis continue [a] jusqu'au dernier coup
+Combo bas : stick vers le bas avec [a] jusqu'à la fin
+Combo côté : stick à gauche ou à droite avec [a] jusqu'à la fin
+Touche [c] puis [j] pour la ruée, et appuie sur [a] pendant la ruée
+Maintiens [c] jusqu'à remplir la barre bleue
+Touche [c] puis [a] pour un jutsu, et touche-le avec
+Laisse-le te frapper, puis appuie sur [s] en plein coup
+Appuie sur le bouton de soutien et laisse ton partenaire entrer
+Touche [c] deux fois puis [a] pour l'ultime
+Bravo
+Tu connais tous les mouvements. Continue ici ou passe à un vrai combat.
+Combos de {0}
+[a] sans direction
+Haut + [a], puis continue en l'air
+Bas + [a]
+Gauche ou droite + [a]
+Mélanger les combos
+Chaque enchaînement finit par un final après quelques coups. Change de direction en cours de route pour passer à un autre combo, et enchaîne ruées, jutsu et soutien pour atteindre 30 coups.
+Charger
+Maintiens [c].
+Touche [c] puis [a]. Coûte 28 % de chakra.
+Touche [c] puis [j]. Appuie sur [a] pendant la ruée pour une attaque spéciale, ou stick de côté pour esquiver.
+Touche [c] deux fois puis [a]. Demande 75 %, et la garde le bloque.
+Quand tu te fais frapper, [g] devient [s] et te place derrière lui. Tu en as 4, qui reviennent avec le temps.
+Se rétablir
+Si tu es projeté, appuie sur [j] en l'air pour reprendre l'équilibre.
+Sous 42 % de vie, remplis ton chakra et continue de maintenir. Le monde devient gris et tu frappes plus fort pendant 18 secondes.
+Le bouton portrait appelle ton partenaire pour prolonger le combo ou lancer un jutsu. Retour après 15 secondes.
+Choc
+Si ton jutsu rencontre le sien, tape [a] vite pour le repousser.
+Renforcer l'ultime
+Si le tapotage est activé dans Réglages, tape [a] vite pendant la scène pour ajouter jusqu'à 32 % de puissance.
+Clavier
+WASD bouger, J frappe, K saut, L shuriken, I chakra, Shift garde, E soutien. Les manettes marchent si l'appareil le permet.
+Kael
+Fauconnier des Sables
+Faucon des Sables
+Piqué du Faucon
+Équilibré. Son faucon poursuit l'adversaire et son ultime tombe du ciel.
+Kaya
+Danseuse des Flammes
+Pluie de Braises
+Fleur de Feu
+La plus rapide. Combos légers et trois boules de feu, mais moins de vie.
+Torin
+Gardien de Glace
+Crocs de Glace
+Tombeau de Givre
+Le plus lourd. Ses coups brisent la garde et sa glace jaillit du sol.
+Vane
+Lame de la Lune Noire
+Lame du Croissant
+Lune Noire
+Grande allonge au sabre et une onde rapide difficile à éviter.
+Zane
+Frappeur de Foudre
+Foudre en Chaîne
+Verdict du Ciel
+Long bâton, grande portée. Sa foudre tombe sur l'adversaire où qu'il soit.
+Mira
+Danseuse de la Tempête
+Cyclone de Lames
+Œil de la Tempête
+Deux lames circulaires sans répit. Son cyclone piège l'adversaire et le fait tourner.
+Serres du Faucon
+Envol du Faucon
+Balayage des Dunes
+Pas de Sable
+Danse des Braises
+Étincelle Céleste
+Tourbillon de Flammes
+Cyclone de Feu
+Poing de Glace
+Levée de Givre
+Projection de l'Ours
+Marteau de Tempête
+Lame de Nuit
+Croissant Montant
+Moisson d'Ombre
+Passage sans Lune
+Tambours du Tonnerre
+Éclair Montant
+Secousse du Ciel
+Moulinet du Bâton
+Brise de Lames
+Cyclone Montant
+Brise-Vent
+Danse des Deux Anneaux
+© 2026 Ayed Alharthi. Tous droits réservés.
+Commandes tactiles
+Petites
+Normales
+Grandes
+À propos et confidentialité
+Crédits
+Personnages retravaillés à partir des modèles d'exemple de VRoid Studio de pixiv Inc. (CC0).
+Capture de mouvement : CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu).
+Polices : Rakkas et Changa, SIL Open Font License 1.1.
+Confidentialité
+Ce jeu ne collecte aucune donnée personnelle. Il fonctionne entièrement hors ligne, sans compte, publicité ni statistiques. Tes réglages et records restent sur cet appareil.
+Politique de confidentialité complète
+Tu as débloqué Éclipse ! Jouable dès maintenant, avec ses couleurs pour tous les combattants.
+Manche {0}
+Dernière manche
+Match
+Au meilleur des 3
+Une manche
+Commandes
+Simple
+Pro
+Tapotage de l'ultime
+Non
+Oui
+Parade parfaite !
+Contre !
+Garde brisée !
+Génial !
+Sauvage !
+Duskbreaker !
+Appuie sur [d] pour la ruée, et appuie sur [a] pendant la ruée
+Appuie sur [u] pour un jutsu, et touche-le avec
+Appuie sur [x] pour l'ultime
+Appuie sur [u]. Coûte 28 % de chakra.
+Appuie sur [d]. Appuie sur [a] pendant la ruée pour une attaque spéciale, ou stick de côté pour esquiver.
+Appuie sur [x]. Demande 75 %, et la garde le bloque.
+Parade parfaite
+Appuie sur [g] juste avant le coup : l'adversaire vacille et tu gagnes 15 % de chakra.
+Brise-garde
+Maintiens [g] et appuie sur [a] au contact pour saisir. Ça brise la garde.
+Contre
+Frappe-le pendant qu'il prépare un coup, charge ou lance un jutsu : 20 % de dégâts en plus.
+N jutsu, M ultime. Maintiens Shift et appuie sur J pour saisir.
+Novice
+Adepte
+Frappeur
+Avant-garde
+Maître
+Légende
+Niv. {0}
+XP
++{0} XP
+Éclats du crépuscule
++{0} éclats du crépuscule
+Niveau supérieur ! Niv. {0}
+Profil
+Missions
+Mission accomplie ! +{0} éclats du crépuscule
+Victoires {0}
+Réussis {0} parades parfaites
+Place {0} contres
+Brise la garde {0} fois
+Fais un combo de {0} coups
+Gagne {0} combats
+Termine un combat avec le rang S ou mieux
+Gagne une manche avec une Ultime
+Gagne {0} chocs de jutsu
+Gagne une manche avec au moins 90 % de vie
+Gagne {0} combats de Survie
+Couleurs
+Original
+Givre
+Pourpre
+Or
+Pas assez d’éclats
+Débloqué au Niv. {0}
+Gagne le tournoi pour le débloquer
+Ombre du Crépuscule
+Faucon des Ombres
+Éclipse Totale
+Le boss final du tournoi. Un jumeau sombre de Kael : plus de vie, des coups plus durs et un faucon d’ombre.
+Choisis une amélioration
+Souffle Profond
+Le chakra charge 25 % plus vite
+Sceaux Concentrés
++30 % de dégâts de jutsu
+Second Souffle
+Rend 60 % de vie
+Permutation Bonus
++1 permutation max
+Tranchant
++15 % d’attaque
+Combat {0}
+Recommencer le combat
+Phase 2
+L’ombre se renforce
+Restauration des graphismes…
+Équilibré
+Musique : morceaux originaux créés pour ce jeu.
+Sangsue Vampirique
+Soigne 5 % des dégâts infligés
+Soutien Rapide
+Recharge du soutien -35 %
+Parade de Fer
+Les parades parfaites donnent +30 % de chakra et +100 de vie
+Ruée Fantôme
+La ruée ne coûte pas de chakra
+Berserker
++30 % d’attaque, -15 % de vie max
+Saisir
+Rétablir
+Santé
+Vitesse
+Puissance
+Équilibré
+Assaut
+Défense
+Flanc
+Distance
+Sans faute
+Fin ultime
+Mannequin
+Immobile
+Garde auto
+Attaque
+Exercice permut.
+Replacer
+Relais
+Contre le mur !
+Passer
+Pas ninja
+Saute avec le stick sur le côté ou en arrière : un bond rapide autour de l’adversaire ou un salto arrière. Les projectiles te traversent.
+Annulation par ruée
+Quand un coup touche, Ruée coupe l’attaque et fonce sur l’adversaire. S’il est en l’air ou projeté, elle enchaîne aussitôt un combo aérien.
+Relais de chef
+Maintiens Garde et touche Soutien : ton partenaire prend la main et fonce, même en plein combo.
+Manette connectée
+Manette
+A saut · B lancer · X attaque · Y chakra · LB soutien · RB garde (RB + LB : relais) · LT jutsu · RT ultime · Start pause

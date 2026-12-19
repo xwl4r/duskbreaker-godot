@@ -1,0 +1,50 @@
+config_version=5
+
+[application]
+
+config/name="Duskbreaker"
+config/description="3D anime arena fighter"
+config/version="1.0.0"
+run/main_scene="res://Scenes/Main.tscn"
+config/features=PackedStringArray("4.4", "C#", "Mobile")
+boot_splash/bg_color=Color(0.039, 0.027, 0.078, 1)
+boot_splash/show_image=false
+config/icon="res://img/icon-512.png"
+
+[audio]
+
+buses/default_bus_layout="res://default_bus_layout.tres"
+
+[display]
+
+window/size/viewport_width=1600
+window/size/viewport_height=900
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/handheld/orientation=4
+window/vsync/vsync_mode=1
+
+[dotnet]
+
+project/assembly_name="Duskbreaker"
+
+[input_devices]
+
+pointing/emulate_touch_from_mouse=false
+pointing/emulate_mouse_from_touch=true
+
+[physics]
+
+common/physics_ticks_per_second=60
+common/max_physics_steps_per_frame=4
+common/physics_interpolation=true
+
+[rendering]
+
+renderer/rendering_method="mobile"
+renderer/rendering_method.mobile="mobile"
+textures/vram_compression/import_etc2_astc=true
+lights_and_shadows/directional_shadow/size=2048
+lights_and_shadows/directional_shadow/size.mobile=2048
+environment/defaults/default_clear_color=Color(0.04, 0.03, 0.08, 1)
+shader_compiler/shader_cache/enabled=true

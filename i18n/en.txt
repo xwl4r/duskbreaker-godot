@@ -1,0 +1,315 @@
+Duskbreaker
+Six fighters. Four arenas. One blow ends it.
+Setting up the arena…
+Your device doesn't support WebGL2. Update your browser or try another device.
+Quick fight
+Tournament
+Survival
+Training
+How to play
+Settings
+Music
+Sound effects
+Graphics
+Max
+Low
+Rotate screen
+Language
+Done
+Best {0}
+You
+Partner
+Opponent
+Random
+Back
+Fight
+Start tournament
+Start training
+Start challenge
+Easy
+Medium
+Hard
+Twilight
+Crescent
+Ice
+Moon
+hits
+{0} damage
+Attack
+Jutsu
+Ultimate
+Jump
+Dash
+Shuriken
+Chakra
+Guard
+Swap
+Assist
+Awaken!
+Paused
+Resume
+Main menu
+Fight again
+Next opponent
+New tournament
+Try again
+You win!
+Champion of the Dusk!
+You lose
+Final blow!
+Time's up
+Fight!
+Longest combo
+seconds
+Your rank
+Ultimate attack
+Eclipse
+Tap fast: attack power
+Tap [a] fast!
+Not enough chakra
+The ultimate needs 75% chakra
+You broke their guard!
+Your guard broke!
+Awakening is over
+Ultimate blocked!
+You won the clash!
+You lost the clash
+Assist returns in {0}s
+No swaps left
+Hold [c] to awaken!
+Beaten: {0}. You recovered a little, and the next one is harder.
+{0} defeated Eclipse and took the title.
+One left: Eclipse.
+Opponents left before the title: {0}
+{0} beat {1}.
+You stopped at {0}. Your best is {1}.
+{0} got you this time. Try [s] as soon as the combo starts.
+Neutral combo: keep tapping [a] with no direction until the last hit lands
+Up combo: push the stick up with [a], then keep tapping [a] until the last hit
+Down combo: pull the stick down with [a] until it finishes
+Side combo: stick left or right with [a] until it finishes
+Tap [c] then [j] to dash, and press [a] while dashing
+Hold [c] until the blue bar is full
+Tap [c] then [a] for a jutsu, and hit them with it
+Let them hit you, then press [s] mid-hit
+Press the assist button and let your partner join in
+Tap [c] twice then [a] for the ultimate
+All done
+You've learned every move. Keep practicing or go for a real fight.
+{0}'s combos
+[a] with no direction
+Up + [a], then continue in the air
+Down + [a]
+Left or right + [a]
+Mixing combos
+Each combo string ends in a finisher after a few moves. Change the stick direction midway to switch combos, and link dashes, jutsu and your partner to reach 30 hits.
+Charge
+Hold [c].
+Tap [c] then [a]. Costs 28% chakra.
+Tap [c] then [j]. Press [a] during it for a special attack, or hold the stick sideways to dodge.
+Tap [c] twice then [a]. Needs 75%, and a guard blocks it.
+While you're being hit, [g] turns into [s] and puts you behind them. You have 4 and they refill over time.
+Recover
+If you get launched, press [j] in the air to regain balance.
+When your health drops below 42%, fill your chakra and keep holding. The world turns grey and you hit harder for 18 seconds.
+The portrait button calls your partner to extend the combo or throw a jutsu. Returns after 15 seconds.
+Clash
+If your jutsu meets theirs, tap [a] fast to push it back.
+Ultimate boost
+If tapping is on in Settings, tap [a] fast during the scene to add up to 32% power.
+Keyboard
+WASD move, J attack, K jump, L shuriken, I chakra, Shift guard, E assist. Gamepads work if the device allows it.
+Kael
+Sand Falconer
+Sand Falcon
+Falcon Dive
+Balanced. His falcon chases the enemy and his ultimate drops from the sky.
+Kaya
+Flame Dancer
+Ember Barrage
+Fire Blossom
+The fastest. Light combos and three fireballs, but less health.
+Torin
+Ice Warden
+Ice Fangs
+Frost Tomb
+The heaviest. His hits break guards and his ice bursts from the ground.
+Vane
+Black Moon Blade
+Crescent Blade
+Black Moon
+Long sword reach and a fast crescent wave that is hard to dodge.
+Zane
+Thunder Striker
+Chain Lightning
+Sky's Verdict
+A long staff with wide reach. His lightning lands on the enemy wherever they are.
+Mira
+Storm Dancer
+Blade Cyclone
+Eye of the Storm
+Twin ring blades that never stop. Her cyclone traps the enemy and spins them.
+Falcon Talons
+Rising Falcon
+Dune Sweeper
+Sand Step
+Ember Dance
+Sky Spark
+Flame Whirl
+Fire Cyclone
+Ice Fist
+Frost Lift
+Bear Throw
+Storm Hammer
+Night Edge
+Rising Crescent
+Shadow Harvest
+Moonless Passage
+Thunder Drums
+Rising Lightning
+Sky Quake
+Staff Whirl
+Blade Breeze
+Rising Cyclone
+Wind Breaker
+Dance of Two Rings
+© 2026 Ayed Alharthi. All rights reserved.
+Touch controls
+Small
+Normal
+Large
+About & privacy
+Credits
+Characters restyled from the VRoid Studio sample models by pixiv Inc. (CC0).
+Motion capture: CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu).
+Fonts: Rakkas and Changa, SIL Open Font License 1.1.
+Privacy
+This game collects no personal data. It plays fully offline, with no accounts, ads or analytics. Your settings and records stay on this device.
+Full privacy policy
+You unlocked Eclipse: playable now, plus its colours for every fighter!
+Round {0}
+Final round
+Match
+Best of 3
+Single round
+Controls
+Simple
+Pro
+Ultimate tapping
+Off
+On
+Perfect parry!
+Counter!
+Guard break!
+Great!
+Savage!
+Duskbreaker!
+Press [d] to dash, and press [a] while dashing
+Press [u] for a jutsu, and hit them with it
+Press [x] for the ultimate
+Press [u]. Costs 28% chakra.
+Press [d]. Press [a] during it for a special attack, or hold the stick sideways to dodge.
+Press [x]. Needs 75%, and a guard blocks it.
+Perfect parry
+Press [g] just before a hit lands: they stagger and you gain 15% chakra.
+Guard break
+Hold [g] and press [a] up close to grab. It shatters a guard.
+Counter hit
+Hit them while they wind up, charge or cast: 20% more damage.
+N jutsu, M ultimate. Hold Shift and press J to grab.
+Novice
+Adept
+Striker
+Vanguard
+Master
+Legend
+Lv {0}
+XP
++{0} XP
+Dusk Shards
++{0} Dusk Shards
+Level up! Lv {0}
+Profile
+Missions
+Mission complete! +{0} Dusk Shards
+Wins {0}
+Land {0} perfect parries
+Land {0} counter hits
+Break the guard {0} times
+Reach a {0}-hit combo
+Win {0} matches
+Finish a match with rank S or better
+Win a round with an ultimate
+Win {0} jutsu clashes
+Win a round with at least 90% health
+Win {0} Survival fights
+Colours
+Original
+Frost
+Crimson
+Gold
+Not enough Dusk Shards
+Unlocks at Lv {0}
+Win the tournament to unlock
+Shadow of the Dusk
+Shadow Falcon
+Total Eclipse
+The tournament’s final boss. A dark twin of Kael: more health, harder hits and a falcon made of shadow.
+Choose an upgrade
+Deep Breath
+Chakra charges 25% faster
+Focused Seals
++30% jutsu damage
+Second Wind
+Restore 60% health
+Extra Swap
++1 max Swap
+Sharp Edge
++15% attack
+Fight {0}
+Restart match
+Phase 2
+The shadow grows stronger
+Restoring graphics…
+Balanced
+Music: original tracks made for this game.
+Vampiric Leech
+Heal 5% of the damage you deal
+Quick Assist
+Assist cooldown -35%
+Iron Parry
+Perfect parries give +30% chakra and +100 health
+Phantom Dash
+Dashing costs no chakra
+Berserker
++30% attack, -15% max health
+Grab
+Recover
+Health
+Speed
+Power
+Balanced
+Rush
+Defense
+Flank
+Range
+Flawless
+Ultimate finish
+Dummy
+Stand
+Auto-guard
+Attack
+Swap drill
+Reset
+Switch
+Wall Splat!
+Skip
+Ninja Move
+Jump with the stick sideways or back: a quick hop around the foe or a back flip. Projectiles pass through you.
+Dash Cancel
+Once a hit lands, Dash cuts the attack short and flies at the foe. Into a launched or blown-away foe it turns straight into an air combo.
+Leader Switch
+Hold Guard and tap Assist: your partner takes over and dashes in, even in the middle of a combo.
+Controller connected
+Controller
+A jump · B throw · X attack · Y chakra · LB assist · RB guard (hold RB + LB: switch) · LT jutsu · RT ultimate · Start pause

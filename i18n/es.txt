@@ -1,0 +1,315 @@
+Duskbreaker
+Seis luchadores. Cuatro arenas. Un golpe lo decide.
+Preparando la arena…
+Tu dispositivo no admite WebGL2. Actualiza el navegador o prueba otro dispositivo.
+Pelea rápida
+Torneo
+Sobrevivir
+Entrenar
+Cómo jugar
+Ajustes
+Música
+Efectos de sonido
+Gráficos
+Máximos
+Baja
+Girar pantalla
+Idioma
+Listo
+Récord {0}
+Tú
+Compañero
+Rival
+Al azar
+Volver
+Pelear
+Empezar torneo
+Empezar práctica
+Empezar desafío
+Fácil
+Media
+Difícil
+Ocaso
+Creciente
+Hielo
+Luna
+golpes
+{0} de daño
+Golpe
+Jutsu
+Final
+Salto
+Impulso
+Shuriken
+Chakra
+Defensa
+Cambio
+Apoyo
+¡Despertar!
+Pausa
+Continuar
+Menú principal
+Otra pelea
+Siguiente rival
+Nuevo torneo
+Reintentar
+¡Ganaste!
+¡Campeón del Crepúsculo!
+Perdiste
+¡Golpe final!
+Se acabó el tiempo
+¡A pelear!
+Combo más largo
+segundos
+Tu rango
+Ataque definitivo
+Eclipse
+Toca rápido: potencia del golpe
+¡Toca [a] rápido!
+No tienes suficiente chakra
+El ataque final necesita 75% de chakra
+¡Rompiste su defensa!
+¡Rompieron tu defensa!
+Terminó el despertar
+¡Bloqueó el ataque final!
+¡Ganaste el choque!
+Perdiste el choque
+El apoyo vuelve en {0} s
+No te quedan cambios
+Mantén [c] para despertar
+Vencidos: {0}. Recuperas un poco de vida, pero el siguiente es más duro.
+{0} derrotó a Eclipse y se llevó el título.
+Queda uno: Eclipse.
+Rivales antes del título: {0}
+{0} venció a {1}.
+Llegaste a {0}. Tu récord es {1}.
+{0} te ganó esta vez. Prueba [s] en cuanto empiece el combo.
+Combo neutro: pulsa [a] seguido sin dirección hasta el último golpe
+Combo arriba: palanca arriba con [a] y sigue pulsando [a] hasta el último golpe
+Combo abajo: palanca abajo con [a] hasta que termine
+Combo lateral: palanca a un lado con [a] hasta que termine
+Toca [c] y luego [j] para impulsarte, y pulsa [a] en el impulso
+Mantén [c] hasta llenar la barra azul
+Toca [c] y luego [a] para lanzar un jutsu, y acierta
+Deja que te golpee y pulsa [s] en pleno golpe
+Pulsa el botón de apoyo y deja que tu compañero entre
+Toca [c] dos veces y luego [a] para el ataque final
+Listo
+Ya conoces todos los movimientos. Sigue practicando o ve a una pelea real.
+Combos de {0}
+[a] sin dirección
+Arriba + [a] y sigue en el aire
+Abajo + [a]
+Izquierda o derecha + [a]
+Mezclar combos
+Cada cadena termina con un remate tras unos movimientos. Cambia la dirección a mitad para pasar a otro combo, y enlaza impulsos, jutsu y tu apoyo para llegar a 30 golpes.
+Cargar
+Mantén [c].
+Toca [c] y luego [a]. Gasta 28% de chakra.
+Toca [c] y luego [j]. Pulsa [a] durante el impulso para un ataque especial, o palanca al lado para esquivar.
+Toca [c] dos veces y luego [a]. Necesita 75% y la defensa lo bloquea.
+Mientras te golpean, [g] pasa a ser [s] y te pone detrás del rival. Tienes 4 y se recargan con el tiempo.
+Recuperarse
+Si sales volando, pulsa [j] en el aire para recuperar el equilibrio.
+Con menos de 42% de vida, llena el chakra y sigue manteniendo. El mundo se vuelve gris y pegas más fuerte durante 18 segundos.
+El botón con retrato llama a tu compañero para alargar el combo o lanzar un jutsu. Vuelve en 15 segundos.
+Choque
+Si tu jutsu choca con el del rival, toca [a] rápido para empujarlo.
+Potenciar el final
+Si los toques están activos en Ajustes, toca [a] rápido durante la escena para sumar hasta 32% de potencia.
+Teclado
+WASD mover, J golpe, K salto, L shuriken, I chakra, Shift defensa, E apoyo. Los mandos funcionan si el dispositivo lo permite.
+Kael
+Halconero de las Arenas
+Halcón de Arena
+Picado del Halcón
+Equilibrado. Su halcón persigue al rival y su ataque final cae del cielo.
+Kaya
+Bailarina de Llamas
+Lluvia de Brasas
+Flor de Fuego
+La más rápida. Combos ligeros y tres bolas de fuego, pero menos vida.
+Torin
+Guardián del Hielo
+Colmillos de Hielo
+Tumba Helada
+El más pesado. Sus golpes rompen defensas y su hielo brota del suelo.
+Vane
+Filo de la Luna Negra
+Filo Creciente
+Luna Negra
+Gran alcance con la espada y una onda veloz difícil de esquivar.
+Zane
+Heraldo del Trueno
+Rayos en Cadena
+Juicio del Cielo
+Bastón largo y gran alcance. Sus rayos caen sobre el rival donde esté.
+Mira
+Bailarina de la Tormenta
+Ciclón de Filos
+Ojo de la Tormenta
+Dos aros afilados que nunca paran. Su ciclón atrapa al rival y lo hace girar.
+Garras de Halcón
+Ascenso del Halcón
+Barrido de Dunas
+Paso de Arena
+Danza de Brasas
+Chispa del Cielo
+Remolino de Llamas
+Ciclón de Fuego
+Puño de Hielo
+Alza de Escarcha
+Lanzamiento del Oso
+Martillo de Tormenta
+Filo Nocturno
+Creciente Ascendente
+Cosecha de Sombras
+Paso sin Luna
+Tambores del Trueno
+Rayo Ascendente
+Temblor del Cielo
+Giro del Bastón
+Brisa de Filos
+Ciclón Ascendente
+Rompevientos
+Danza de los Dos Aros
+© 2026 Ayed Alharthi. Todos los derechos reservados.
+Controles táctiles
+Pequeños
+Normales
+Grandes
+Acerca de y privacidad
+Créditos
+Personajes rediseñados a partir de los modelos de ejemplo de VRoid Studio de pixiv Inc. (CC0).
+Captura de movimiento: CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu).
+Fuentes: Rakkas y Changa, SIL Open Font License 1.1.
+Privacidad
+Este juego no recopila datos personales. Funciona totalmente sin conexión, sin cuentas, anuncios ni analíticas. Tus ajustes y récords se quedan en este dispositivo.
+Política de privacidad completa
+¡Desbloqueaste a Eclipse! Ya puedes jugar con él, y sus colores sirven para todos los luchadores.
+Ronda {0}
+Ronda final
+Combate
+Al mejor de 3
+Una ronda
+Controles
+Simple
+Pro
+Toques en el Final
+No
+Sí
+¡Bloqueo perfecto!
+¡Contraataque!
+¡Defensa rota!
+¡Genial!
+¡Salvaje!
+¡Duskbreaker!
+Pulsa [d] para impulsarte, y pulsa [a] en el impulso
+Pulsa [u] para lanzar un jutsu, y acierta
+Pulsa [x] para el ataque final
+Pulsa [u]. Gasta 28% de chakra.
+Pulsa [d]. Pulsa [a] durante el impulso para un ataque especial, o palanca al lado para esquivar.
+Pulsa [x]. Necesita 75% y la defensa lo bloquea.
+Bloqueo perfecto
+Pulsa [g] justo antes del golpe: el rival se tambalea y ganas 15% de chakra.
+Romper defensa
+Mantén [g] y pulsa [a] de cerca para agarrar. Rompe la defensa.
+Contraataque
+Golpéalo mientras prepara un ataque, carga o lanza un jutsu: 20% más de daño.
+N jutsu, M final. Mantén Shift y pulsa J para agarrar.
+Novato
+Adepto
+Atacante
+Vanguardia
+Maestro
+Leyenda
+Nv {0}
+EXP
++{0} EXP
+Fragmentos del ocaso
++{0} fragmentos del ocaso
+¡Subes de nivel! Nv {0}
+Perfil
+Misiones
+¡Misión cumplida! +{0} fragmentos del ocaso
+Victorias {0}
+Logra {0} bloqueos perfectos
+Conecta {0} contraataques
+Rompe la defensa {0} veces
+Haz un combo de {0} golpes
+Gana {0} combates
+Termina un combate con rango S o mejor
+Gana una ronda con un ataque final
+Gana {0} choques de jutsu
+Gana una ronda con al menos 90% de vida
+Gana {0} peleas de Sobrevivir
+Colores
+Original
+Escarcha
+Carmesí
+Oro
+No tienes suficientes fragmentos
+Se desbloquea en Nv {0}
+Gana el torneo para desbloquearlo
+Sombra del Crepúsculo
+Halcón de Sombra
+Eclipse Total
+El jefe final del torneo. Un gemelo oscuro de Kael: más vida, golpes más duros y un halcón de sombra.
+Elige una mejora
+Respiración Profunda
+El chakra carga un 25% más rápido
+Sellos Enfocados
++30% de daño de jutsu
+Segundo Aire
+Recupera el 60% de vida
+Cambio Extra
++1 cambio máximo
+Filo Agudo
++15% de ataque
+Combate {0}
+Reiniciar combate
+Fase 2
+La sombra se hace más fuerte
+Restaurando gráficos…
+Equilibrado
+Música: temas originales creados para este juego.
+Sanguijuela Vampírica
+Recupera el 5% del daño que causas
+Apoyo Rápido
+-35% de espera del apoyo
+Bloqueo de Hierro
+Los bloqueos perfectos dan +30% de chakra y +100 de vida
+Impulso Fantasma
+El impulso no gasta chakra
+Berserker
++30% de ataque, -15% de vida máxima
+Agarrar
+Recuperar
+Vida
+Velocidad
+Poder
+Equilibrado
+Asalto
+Defensa
+Flanco
+Distancia
+Impecable
+Remate final
+Muñeco
+Quieto
+Bloqueo auto
+Ataque
+Práctica de cambio
+Reiniciar
+Relevo
+¡Contra el muro!
+Saltar
+Paso ninja
+Salta con la palanca a un lado o atrás: un salto rápido alrededor del rival o un mortal hacia atrás. Los proyectiles te atraviesan.
+Cancelar con impulso
+Si el golpe conecta, Impulso corta el ataque y vuela hacia el rival. Si está en el aire o salió despedido, pasa directo a un combo aéreo.
+Relevo de líder
+Mantén Defensa y toca Apoyo: tu compañero toma el relevo y entra con impulso, incluso en mitad de un combo.
+Mando conectado
+Mando
+A saltar · B lanzar · X atacar · Y chakra · LB apoyo · RB guardia (RB + LB: cambio) · LT jutsu · RT definitiva · Start pausa

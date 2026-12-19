@@ -1,0 +1,22 @@
+# Third-party assets
+
+| Used for | Asset | Author | Source | Licence | Licence page |
+| --- | --- | --- | --- | --- | --- |
+| Haitham base body (restyled) | Sakurada Fumiriya (VRoid Studio beta sample, `Sakurada_Fumiriya.vrm`) | pixiv Inc. (VRoid Project) | https://raw.githubusercontent.com/madjin/vrm-samples/master/vroid/beta/Sakurada_Fumiriya.vrm (mirror; official: https://hub.vroid.com/characters/6912965120285194650/models/2261505926203110716) | CC0 1.0 (also in the file's VRM meta: licenseName CC0, commercial use Allow) | https://vroid.pixiv.help/hc/ja/articles/360014788554 |
+| jamra base body (restyled) | Darkness Shibu (β Ver AvatarSample_1, darkness version) (`Darkness_Shibu.vrm`) | pixiv Inc. (VRoid Project) | https://raw.githubusercontent.com/madjin/vrm-samples/master/vroid/beta/Darkness_Shibu.vrm (mirror) | CC0 1.0 (also in the file's VRM meta: licenseName CC0, commercial use Allow) | https://vroid.pixiv.help/hc/ja/articles/360012381793 |
+| ghaith base body (restyled) | Sakurada Fumiriya (same base as Haitham) (`Sakurada_Fumiriya.vrm`) | pixiv Inc. (VRoid Project) | https://raw.githubusercontent.com/madjin/vrm-samples/master/vroid/beta/Sakurada_Fumiriya.vrm (mirror) | CC0 1.0 (also in the file's VRM meta: licenseName CC0, commercial use Allow) | https://vroid.pixiv.help/hc/ja/articles/360014788554 |
+| layl base body (restyled) | Sendagaya Shino (`Sendagaya_Shino.vrm`) | pixiv Inc. (VRoid Project) | https://raw.githubusercontent.com/madjin/vrm-samples/master/vroid/beta/Sendagaya_Shino.vrm (mirror) | CC0 1.0 (also in the file's VRM meta: licenseName CC0, commercial use Allow) | https://vroid.pixiv.help/hc/ja/articles/360013482714 |
+| raad base body (restyled) | HairSample_Male (`HairSample_Male.vrm`) | pixiv Inc. (VRoid Project) | https://raw.githubusercontent.com/madjin/vrm-samples/master/vroid/beta/HairSample_Male.vrm (mirror) | CC0 1.0 (also in the file's VRM meta: licenseName CC0, commercial use Allow) | https://vroid.pixiv.help/hc/ja/articles/4402614652569 |
+| reem base body (restyled) | HairSample_Female (`HairSample_Female.vrm`) | pixiv Inc. (VRoid Project) | https://raw.githubusercontent.com/madjin/vrm-samples/master/vroid/beta/HairSample_Female.vrm (mirror) | CC0 1.0 (also in the file's VRM meta: licenseName CC0, commercial use Allow) | https://vroid.pixiv.help/hc/ja/articles/4402614652569 |
+| Motion-capture pose keys (stances, strikes and their windups) | CMU clips 14_01 (boxing: idle, idleB, uppercut), 144_20 (jab), 144_05 (kick), 79_01 (hammer), 90_05 (air kick), 113_24 (throw), 2_07 and 2_08 (sword slashes), 104_13 (hit reactions), 140_08 (knockdown, get-up) (`.asf/.amc`) | CMU Graphics Lab Motion Capture Database | http://mocap.cs.cmu.edu/ | Free for all uses; may be included in commercially sold products, the data itself may not be resold (site home page) | http://mocap.cs.cmu.edu/ |
+| UI fonts (woff2 subsets: arabic, latin-ext, latin) | Rakkas (`fonts/rakkas-*.woff2`), Changa (`fonts/changa-*.woff2`) | Rakkas: Zeynep Akay; Changa: The Changa Project Authors | https://fonts.google.com/specimen/Rakkas , https://fonts.google.com/specimen/Changa (files from fonts.gstatic.com) | SIL Open Font License 1.1, shipped with the game as `fonts/OFL-rakkas.txt` and `fonts/OFL-changa.txt` | https://raw.githubusercontent.com/google/fonts/main/ofl/rakkas/OFL.txt , https://raw.githubusercontent.com/google/fonts/main/ofl/changa/OFL.txt |
+
+Source files live in `models/src/` (mocap in `models/src/mocap/`, read by `models/mocap.py`) (not committed). `python models/conv.py <fighter id>` rebuilds that fighter's entry in bodies.js (needs Blender 5.2 for the hair reduction).
+
+## Made for this project (no outside material)
+| Used for | Made by | How to rebuild |
+| --- | --- | --- |
+| Music: `audio/music/{menu,battle1,battle2,boss}.mp3` (exact loops) | Synthesised from sine and saw waves and noise by `tools/music.py` (numpy, scipy, ffmpeg with libmp3lame). Melodies and arrangements are original, written for this game. | `python tools/music.py` |
+| Sound effects and the fallback music (when a track can't load) | Synthesised at run time with Web Audio in `4_main.js` (`SFX`, `music()`) | none: generated in code |
+| Emblem, app icon, adaptive icon layers | `img/emblem.svg`, drawn for this game; `tools/emblem.py` renders the icon PNGs from it | `python tools/emblem.py` |
+| Fighter portraits `img/*.webp` (Eclipse included) | Rendered from the game's own fighter models | `python tools/portraits.py` |

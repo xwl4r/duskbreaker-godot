@@ -1,0 +1,315 @@
+Duskbreaker
+Seis lutadores. Quatro arenas. Um golpe decide tudo.
+Preparando a arena…
+Seu aparelho não suporta WebGL2. Atualize o navegador ou tente outro aparelho.
+Luta rápida
+Torneio
+Sobreviver
+Treino
+Como jogar
+Ajustes
+Música
+Efeitos sonoros
+Gráficos
+Máximo
+Baixa
+Girar tela
+Idioma
+Pronto
+Recorde {0}
+Você
+Parceiro
+Rival
+Aleatório
+Voltar
+Lutar
+Começar torneio
+Começar treino
+Começar desafio
+Fácil
+Médio
+Difícil
+Crepúsculo
+Crescente
+Gelo
+Lua
+golpes
+{0} de dano
+Golpe
+Jutsu
+Final
+Pulo
+Avanço
+Shuriken
+Chakra
+Defesa
+Troca
+Apoio
+Despertar!
+Pausa
+Continuar
+Menu principal
+Lutar de novo
+Próximo rival
+Novo torneio
+Tentar de novo
+Você venceu!
+Campeão do Crepúsculo!
+Você perdeu
+Golpe final!
+Tempo esgotado
+Lutem!
+Maior combo
+segundos
+Seu nível
+Ataque supremo
+Eclipse
+Toque rápido: força do golpe
+Toque [a] rápido!
+Chakra insuficiente
+O ataque final precisa de 75% de chakra
+Você quebrou a defesa!
+Sua defesa quebrou!
+O despertar acabou
+Ataque final bloqueado!
+Você venceu o choque!
+Você perdeu o choque
+Apoio volta em {0} s
+Sem trocas restantes
+Segure [c] para despertar!
+Vencidos: {0}. Você recuperou um pouco, e o próximo é mais forte.
+{0} derrotou Eclipse e ficou com o título.
+Falta um: Eclipse.
+Rivais até o título: {0}
+{0} venceu {1}.
+Você parou em {0}. Seu recorde é {1}.
+{0} venceu desta vez. Tente [s] assim que o combo começar.
+Combo neutro: aperte [a] em sequência, sem direção, até o último golpe
+Combo para cima: direcional para cima com [a] e continue [a] até o último golpe
+Combo para baixo: direcional para baixo com [a] até terminar
+Combo lateral: direcional para um lado com [a] até terminar
+Toque [c] e depois [j] para avançar, e aperte [a] durante o avanço
+Segure [c] até encher a barra azul
+Toque [c] e depois [a] para um jutsu, e acerte o rival
+Deixe ele bater e aperte [s] no meio do golpe
+Aperte o botão de apoio e deixe seu parceiro entrar
+Toque [c] duas vezes e depois [a] para o ataque final
+Pronto
+Você aprendeu todos os golpes. Continue treinando ou vá para uma luta de verdade.
+Combos de {0}
+[a] sem direção
+Cima + [a] e continue no ar
+Baixo + [a]
+Esquerda ou direita + [a]
+Misturar combos
+Cada sequência termina com um arremate depois de alguns golpes. Mude a direção no meio para trocar de combo, e ligue avanços, jutsu e seu apoio para chegar a 30 golpes.
+Carregar
+Segure [c].
+Toque [c] e depois [a]. Gasta 28% de chakra.
+Toque [c] e depois [j]. Aperte [a] durante o avanço para um ataque especial, ou direcional para o lado para esquivar.
+Toque [c] duas vezes e depois [a]. Precisa de 75%, e a defesa bloqueia.
+Enquanto apanha, [g] vira [s] e coloca você atrás do rival. São 4, e voltam com o tempo.
+Recuperar
+Se for lançado, aperte [j] no ar para recuperar o equilíbrio.
+Com menos de 42% de vida, encha o chakra e continue segurando. O mundo fica cinza e você bate mais forte por 18 segundos.
+O botão com retrato chama seu parceiro para estender o combo ou lançar um jutsu. Volta em 15 segundos.
+Choque
+Se o seu jutsu encontrar o do rival, toque [a] rápido para empurrar.
+Reforçar o final
+Se os toques estiverem ligados em Ajustes, toque [a] rápido durante a cena para somar até 32% de força.
+Teclado
+WASD mover, J golpe, K pulo, L shuriken, I chakra, Shift defesa, E apoio. Controles funcionam se o aparelho permitir.
+Kael
+Falcoeiro das Areias
+Falcão de Areia
+Mergulho do Falcão
+Equilibrado. Seu falcão persegue o rival e o ataque final cai do céu.
+Kaya
+Dançarina das Chamas
+Chuva de Brasas
+Flor de Fogo
+A mais rápida. Combos leves e três bolas de fogo, mas menos vida.
+Torin
+Guardião do Gelo
+Presas de Gelo
+Túmulo de Gelo
+O mais pesado. Seus golpes quebram defesas e o gelo brota do chão.
+Vane
+Lâmina da Lua Negra
+Lâmina Crescente
+Lua Negra
+Longo alcance com a espada e uma onda rápida difícil de desviar.
+Zane
+Arauto do Trovão
+Raios em Cadeia
+Juízo do Céu
+Bastão longo e grande alcance. Seus raios caem no rival onde ele estiver.
+Mira
+Dançarina da Tempestade
+Ciclone de Lâminas
+Olho da Tempestade
+Dois anéis cortantes que nunca param. Seu ciclone prende o rival e o faz girar.
+Garras do Falcão
+Subida do Falcão
+Varredura das Dunas
+Passo de Areia
+Dança das Brasas
+Faísca do Céu
+Redemoinho de Chamas
+Ciclone de Fogo
+Punho de Gelo
+Elevação de Geada
+Arremesso do Urso
+Martelo da Tempestade
+Lâmina da Noite
+Crescente Ascendente
+Colheita das Sombras
+Passagem sem Lua
+Tambores do Trovão
+Raio Ascendente
+Abalo do Céu
+Giro do Bastão
+Brisa de Lâminas
+Ciclone Ascendente
+Quebra-Vento
+Dança dos Dois Anéis
+© 2026 Ayed Alharthi. Todos os direitos reservados.
+Controles de toque
+Pequenos
+Normais
+Grandes
+Sobre e privacidade
+Créditos
+Personagens redesenhados a partir dos modelos de exemplo do VRoid Studio da pixiv Inc. (CC0).
+Captura de movimento: CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu).
+Fontes: Rakkas e Changa, SIL Open Font License 1.1.
+Privacidade
+Este jogo não coleta dados pessoais. Funciona totalmente offline, sem contas, anúncios ou análises. Suas configurações e recordes ficam neste aparelho.
+Política de privacidade completa
+Você desbloqueou Eclipse! Já pode jogar com ele, e as cores dele valem para todos os lutadores.
+Rodada {0}
+Rodada final
+Partida
+Melhor de 3
+Uma rodada
+Controles
+Simples
+Pro
+Toques no Final
+Não
+Sim
+Defesa perfeita!
+Contra-ataque!
+Defesa quebrada!
+Ótimo!
+Selvagem!
+Duskbreaker!
+Aperte [d] para avançar, e aperte [a] durante o avanço
+Aperte [u] para um jutsu, e acerte o rival
+Aperte [x] para o ataque final
+Aperte [u]. Gasta 28% de chakra.
+Aperte [d]. Aperte [a] durante o avanço para um ataque especial, ou direcional para o lado para esquivar.
+Aperte [x]. Precisa de 75%, e a defesa bloqueia.
+Defesa perfeita
+Aperte [g] logo antes do golpe: o rival cambaleia e você ganha 15% de chakra.
+Quebra-defesa
+Segure [g] e aperte [a] de perto para agarrar. Quebra a defesa.
+Contra-ataque
+Acerte enquanto ele prepara um golpe, carrega ou lança um jutsu: 20% a mais de dano.
+N jutsu, M final. Segure Shift e aperte J para agarrar.
+Novato
+Adepto
+Atacante
+Vanguarda
+Mestre
+Lenda
+Nv {0}
+XP
++{0} XP
+Fragmentos do crepúsculo
++{0} fragmentos do crepúsculo
+Subiu de nível! Nv {0}
+Perfil
+Missões
+Missão cumprida! +{0} fragmentos do crepúsculo
+Vitórias {0}
+Faça {0} defesas perfeitas
+Acerte {0} contra-ataques
+Quebre a defesa {0} vezes
+Faça um combo de {0} golpes
+Vença {0} lutas
+Termine uma luta com nível S ou melhor
+Vença uma rodada com um golpe final
+Vença {0} choques de jutsu
+Vença uma rodada com pelo menos 90% de vida
+Vença {0} lutas no Sobreviver
+Cores
+Original
+Geada
+Carmesim
+Ouro
+Fragmentos insuficientes
+Desbloqueia no Nv {0}
+Vença o torneio para desbloquear
+Sombra do Crepúsculo
+Falcão de Sombra
+Eclipse Total
+O chefe final do torneio. Um gêmeo sombrio de Kael: mais vida, golpes mais fortes e um falcão de sombra.
+Escolha uma melhoria
+Respiração Profunda
+O chakra carrega 25% mais rápido
+Selos Focados
++30% de dano de jutsu
+Fôlego Renovado
+Recupera 60% da vida
+Troca Extra
++1 troca máxima
+Fio Afiado
++15% de ataque
+Luta {0}
+Reiniciar luta
+Fase 2
+A sombra fica mais forte
+Restaurando gráficos…
+Equilibrado
+Música: faixas originais criadas para este jogo.
+Sanguessuga Vampírica
+Recupera 5% do dano que causa
+Apoio Rápido
+-35% de espera do apoio
+Defesa de Ferro
+Defesas perfeitas dão +30% de chakra e +100 de vida
+Avanço Fantasma
+O avanço não gasta chakra
+Berserker
++30% de ataque, -15% de vida máxima
+Agarrar
+Recuperar
+Vida
+Velocidade
+Poder
+Equilibrado
+Investida
+Defesa
+Flanco
+Alcance
+Impecável
+Final decisivo
+Boneco
+Parado
+Defesa auto
+Ataque
+Treino de troca
+Reposicionar
+Revezar
+Contra a parede!
+Pular
+Passo ninja
+Pule com o direcional para o lado ou para trás: um salto rápido em volta do rival ou um mortal para trás. Projéteis atravessam você.
+Cancelar com avanço
+Quando o golpe acerta, Avanço corta o ataque e voa até o rival. Se ele estiver no ar ou arremessado, vira direto um combo aéreo.
+Troca de líder
+Segure Defesa e toque Apoio: seu parceiro assume e avança, mesmo no meio de um combo.
+Controle conectado
+Controle
+A pular · B arremessar · X atacar · Y chakra · LB apoio · RB defesa (RB + LB: troca) · LT jutsu · RT supremo · Start pausa

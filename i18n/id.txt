@@ -1,0 +1,315 @@
+Duskbreaker
+Enam petarung. Empat arena. Satu pukulan penentu.
+Menyiapkan arena…
+Perangkatmu tidak mendukung WebGL2. Perbarui browser atau coba perangkat lain.
+Tarung cepat
+Turnamen
+Bertahan
+Latihan
+Cara bermain
+Pengaturan
+Musik
+Efek suara
+Grafik
+Maksimal
+Rendah
+Putar layar
+Bahasa
+Selesai
+Rekor {0}
+Kamu
+Rekanmu
+Lawan
+Acak
+Kembali
+Tarung
+Mulai turnamen
+Mulai latihan
+Mulai tantangan
+Mudah
+Sedang
+Sulit
+Senja
+Sabit
+Es
+Bulan
+pukulan
+{0} kerusakan
+Serang
+Jutsu
+Pamungkas
+Lompat
+Melesat
+Shuriken
+Cakra
+Tahan
+Tukar
+Bantuan
+Bangkit!
+Jeda
+Lanjutkan
+Menu utama
+Tarung lagi
+Lawan berikutnya
+Turnamen baru
+Coba lagi
+Kamu menang!
+Juara Senja!
+Kamu kalah
+Pukulan akhir!
+Waktu habis
+Bertarung!
+Kombo terpanjang
+detik
+Peringkatmu
+Serangan pamungkas
+Gerhana
+Ketuk cepat: kekuatan serangan
+Ketuk [a] cepat!
+Cakra tidak cukup
+Pamungkas butuh 75% cakra
+Pertahanannya jebol!
+Pertahananmu jebol!
+Kebangkitan berakhir
+Pamungkas ditahan!
+Kamu menang adu jutsu!
+Kamu kalah adu jutsu
+Bantuan kembali dalam {0} dtk
+Tukar sudah habis
+Tahan [c] untuk bangkit!
+Dikalahkan: {0}. Darahmu pulih sedikit, lawan berikutnya lebih sulit.
+{0} mengalahkan Gerhana dan merebut gelar.
+Tinggal satu: Gerhana.
+Lawan menuju gelar: {0}
+{0} mengalahkan {1}.
+Kamu berhenti di {0}. Rekormu {1}.
+{0} menang kali ini. Coba [s] begitu kombo dimulai.
+Kombo netral: ketuk [a] terus tanpa arah sampai pukulan terakhir
+Kombo atas: stik ke atas dengan [a], lalu terus [a] sampai pukulan terakhir
+Kombo bawah: stik ke bawah dengan [a] sampai selesai
+Kombo samping: stik ke kiri atau kanan dengan [a] sampai selesai
+Ketuk [c] lalu [j] untuk melesat, dan tekan [a] saat melesat
+Tahan [c] sampai bar biru penuh
+Ketuk [c] lalu [a] untuk jutsu, dan kenai lawan
+Biarkan dia memukulmu, lalu tekan [s] di tengah pukulan
+Tekan tombol bantuan dan biarkan rekanmu masuk
+Ketuk [c] dua kali lalu [a] untuk pamungkas
+Beres
+Semua gerakan sudah kamu kuasai. Lanjut latihan atau coba tarung sungguhan.
+Kombo {0}
+[a] tanpa arah
+Atas + [a], lalu lanjut di udara
+Bawah + [a]
+Kiri atau kanan + [a]
+Campur kombo
+Tiap rangkaian ditutup penutup setelah beberapa gerakan. Ubah arah stik di tengah untuk pindah kombo, dan sambung lesatan, jutsu, dan bantuan sampai 30 pukulan.
+Isi cakra
+Tahan [c].
+Ketuk [c] lalu [a]. Memakai 28% cakra.
+Ketuk [c] lalu [j]. Tekan [a] saat melesat untuk serangan khusus, atau stik ke samping untuk menghindar.
+Ketuk [c] dua kali lalu [a]. Butuh 75%, dan bisa ditahan.
+Saat dipukul, [g] berubah jadi [s] dan memindahkanmu ke belakang lawan. Ada 4 dan terisi lagi seiring waktu.
+Pulih
+Kalau terlempar, tekan [j] di udara untuk seimbang lagi.
+Saat darah di bawah 42%, isi cakra dan terus tahan. Dunia jadi kelabu dan pukulanmu lebih kuat selama 18 detik.
+Tombol potret memanggil rekan untuk meneruskan kombo atau melempar jutsu. Kembali setelah 15 detik.
+Adu jutsu
+Kalau jutsumu bertemu jutsu lawan, ketuk [a] cepat untuk mendorongnya.
+Perkuat pamungkas
+Kalau ketukan dinyalakan di Pengaturan, ketuk [a] cepat saat adegan untuk tambahan tenaga sampai 32%.
+Keyboard
+WASD gerak, J serang, K lompat, L shuriken, I cakra, Shift tahan, E bantuan. Gamepad bisa dipakai kalau perangkat mengizinkan.
+Kael
+Pawang Elang Pasir
+Elang Pasir
+Terjunan Elang
+Seimbang. Elangnya mengejar lawan dan pamungkasnya turun dari langit.
+Kaya
+Penari Api
+Hujan Bara
+Bunga Api
+Paling cepat. Kombo ringan dan tiga bola api, tapi darahnya lebih sedikit.
+Torin
+Penjaga Es
+Taring Es
+Makam Beku
+Paling berat. Pukulannya menjebol pertahanan dan esnya muncul dari tanah.
+Vane
+Bilah Bulan Hitam
+Bilah Sabit
+Bulan Hitam
+Jangkauan pedang jauh dan gelombang sabit cepat yang sulit dihindari.
+Zane
+Penabuh Petir
+Petir Beruntun
+Vonis Langit
+Tongkat panjang dan jangkauan luas. Petirnya menyambar lawan di mana pun.
+Mira
+Penari Badai
+Topan Bilah
+Mata Badai
+Dua bilah cincin yang tak pernah berhenti. Topannya menjebak dan memutar lawan.
+Cakar Elang
+Elang Menanjak
+Sapuan Gurun
+Langkah Pasir
+Tarian Bara
+Percik Langit
+Pusaran Api
+Topan Api
+Tinju Es
+Angkatan Beku
+Lemparan Beruang
+Palu Badai
+Bilah Malam
+Sabit Menanjak
+Panen Bayangan
+Lintasan Tanpa Bulan
+Genderang Guntur
+Petir Menanjak
+Guncangan Langit
+Putaran Tongkat
+Semilir Bilah
+Topan Menanjak
+Pemecah Angin
+Tarian Dua Cincin
+© 2026 Ayed Alharthi. Hak cipta dilindungi.
+Kontrol sentuh
+Kecil
+Normal
+Besar
+Tentang & privasi
+Kredit
+Karakter didesain ulang dari model contoh VRoid Studio milik pixiv Inc. (CC0).
+Motion capture: CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu).
+Font: Rakkas dan Changa, SIL Open Font License 1.1.
+Privasi
+Game ini tidak mengumpulkan data pribadi. Game berjalan sepenuhnya offline, tanpa akun, iklan, atau analitik. Pengaturan dan rekormu tetap di perangkat ini.
+Kebijakan privasi lengkap
+Gerhana terbuka! Sekarang bisa dimainkan, plus warnanya untuk semua petarung.
+Ronde {0}
+Ronde terakhir
+Laga
+Terbaik dari 3
+Satu ronde
+Kontrol
+Sederhana
+Pro
+Ketuk saat pamungkas
+Mati
+Nyala
+Tangkisan sempurna!
+Serangan balik!
+Pertahanan jebol!
+Hebat!
+Buas!
+Duskbreaker!
+Tekan [d] untuk melesat, dan tekan [a] saat melesat
+Tekan [u] untuk jutsu, dan kenai lawan
+Tekan [x] untuk pamungkas
+Tekan [u]. Memakai 28% cakra.
+Tekan [d]. Tekan [a] saat melesat untuk serangan khusus, atau stik ke samping untuk menghindar.
+Tekan [x]. Butuh 75%, dan bisa ditahan.
+Tangkisan sempurna
+Tekan [g] tepat sebelum kena: lawan terhuyung dan kamu dapat 15% cakra.
+Jebol pertahanan
+Tahan [g] lalu tekan [a] dari dekat untuk mencengkeram. Pertahanannya jebol.
+Serangan balik
+Pukul saat dia bersiap menyerang, mengisi cakra atau merapal jutsu: kerusakan 20% lebih besar.
+N jutsu, M pamungkas. Tahan Shift lalu tekan J untuk mencengkeram.
+Pemula
+Mahir
+Penyerang
+Garda Depan
+Master
+Legenda
+Lv {0}
+XP
++{0} XP
+Serpihan Senja
++{0} Serpihan Senja
+Naik level! Lv {0}
+Profil
+Misi
+Misi selesai! +{0} Serpihan Senja
+Menang {0}
+Lakukan {0} tangkisan sempurna
+Daratkan {0} serangan balik
+Jebol pertahanan {0} kali
+Capai kombo {0} pukulan
+Menangi {0} laga
+Raih peringkat S atau lebih di satu laga
+Menangi ronde dengan pamungkas
+Menangi {0} adu jutsu
+Menangi ronde dengan nyawa minimal 90%
+Menangi {0} laga Bertahan
+Warna
+Asli
+Embun Beku
+Merah Tua
+Emas
+Serpihan Senja kurang
+Terbuka di Lv {0}
+Menangi turnamen untuk membuka
+Bayangan Senja
+Elang Bayangan
+Gerhana Total
+Bos terakhir turnamen. Kembaran gelap Kael: nyawa lebih banyak, pukulan lebih keras, dan elang dari bayangan.
+Pilih peningkatan
+Napas Dalam
+Cakra terisi 25% lebih cepat
+Segel Terfokus
++30% kerusakan jutsu
+Semangat Baru
+Pulihkan 60% nyawa
+Tukar Tambahan
++1 batas Tukar
+Mata Tajam
++15% serangan
+Laga {0}
+Ulangi laga
+Fase 2
+Bayangan makin kuat
+Memulihkan grafis…
+Seimbang
+Musik: lagu orisinal yang dibuat khusus untuk game ini.
+Lintah Vampir
+Pulihkan 5% dari kerusakan yang kamu berikan
+Bantuan Cepat
+Jeda bantuan -35%
+Tangkisan Besi
+Tangkisan sempurna memberi +30% cakra dan +100 nyawa
+Melesat Bayangan
+Melesat tanpa biaya cakra
+Berserker
++30% serangan, -15% nyawa maksimal
+Cengkram
+Seimbang
+Darah
+Kecepatan
+Kekuatan
+Seimbang
+Serbu
+Bertahan
+Sayap
+Jarak jauh
+Sempurna
+Akhir pamungkas
+Boneka
+Diam
+Tahan otomatis
+Serang
+Latihan tukar
+Atur ulang
+Ganti
+Hantam dinding!
+Lewati
+Langkah ninja
+Lompat dengan stik ke samping atau belakang: lompatan cepat mengitari lawan atau salto ke belakang. Proyektil menembus dirimu.
+Batal dengan melesat
+Saat serangan kena, Melesat memotong serangan dan terbang ke lawan. Jika lawan melayang atau terpental, langsung jadi kombo udara.
+Ganti pemimpin
+Tahan Tahan lalu ketuk Bantuan: rekanmu mengambil alih dan melesat masuk, bahkan di tengah kombo.
+Kontroler terhubung
+Kontroler
+A lompat · B lempar · X serang · Y cakra · LB bantuan · RB tahan (RB + LB: ganti) · LT jutsu · RT pamungkas · Start jeda

@@ -1,0 +1,15 @@
+.godot/
+.mono/
+bin/
+obj/
+build/
+dist/
+android/
+tmp/
+__pycache__/
+*.keystore
+*.jks
+export_credentials.cfg
+.claude/
+.env
+graphify-out/

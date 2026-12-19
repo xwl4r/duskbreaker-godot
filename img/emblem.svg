@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<!-- Duskbreaker emblem: an eclipse crescent cloven by two crossed energy blades. Transparent background;
+     tools/emblem.py renders the launcher and store icons from this file. The emblem stays inside radius 200. -->
+<defs>
+<radialGradient id="halo" cx="50%" cy="50%" r="50%">
+<stop offset=".55" stop-color="#ff9a2a" stop-opacity=".0"/>
+<stop offset=".72" stop-color="#ff9a2a" stop-opacity=".55"/>
+<stop offset="1" stop-color="#8b3dff" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="sun" x1="0" y1="1" x2="1" y2="0">
+<stop offset="0" stop-color="#fff6c8"/>
+<stop offset=".4" stop-color="#ffc23a"/>
+<stop offset="1" stop-color="#ff6a1c"/>
+</linearGradient>
+<radialGradient id="moon" cx="38%" cy="34%" r="75%">
+<stop offset="0" stop-color="#4a2a8c"/>
+<stop offset=".7" stop-color="#1d1040"/>
+<stop offset="1" stop-color="#120a28"/>
+</radialGradient>
+<linearGradient id="vio" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#e9d8ff"/>
+<stop offset=".5" stop-color="#a46bff"/>
+<stop offset="1" stop-color="#6a2cff"/>
+</linearGradient>
+<linearGradient id="amb" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#fff3cf"/>
+<stop offset=".5" stop-color="#ffb52e"/>
+<stop offset="1" stop-color="#ff7a1a"/>
+</linearGradient>
+<linearGradient id="gold" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0" stop-color="#b8731a"/>
+<stop offset=".5" stop-color="#ffe08a"/>
+<stop offset="1" stop-color="#b8731a"/>
+</linearGradient>
+<filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+<feGaussianBlur stdDeviation="7" result="b"/>
+<feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+</filter>
+<filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
+<!-- one blade, pointing up, centred on x=256: tip at y=58, crossguard at y=372, pommel at y=448 -->
+<g id="blade">
+<path d="M256 58 L274 112 L270 372 L242 372 L238 112 Z" fill="currentColor" opacity=".55" filter="url(#blur)"/>
+<path d="M256 58 L272 114 L268 372 L244 372 L240 114 Z" fill="currentColor"/>
+<path d="M256 76 L262 118 L259 366 L253 366 L250 118 Z" fill="#fffaf0"/>
+<rect x="220" y="370" width="72" height="16" rx="6" fill="url(#gold)" stroke="#1a0f2e" stroke-width="4"/>
+<rect x="248" y="386" width="16" height="46" rx="4" fill="#2a1650" stroke="#1a0f2e" stroke-width="3"/>
+<circle cx="256" cy="440" r="11" fill="url(#gold)" stroke="#1a0f2e" stroke-width="3"/>
+</g>
+</defs>
+<circle cx="256" cy="256" r="196" fill="url(#halo)"/>
+<circle cx="256" cy="256" r="124" fill="url(#sun)" filter="url(#glow)"/>
+<circle cx="278" cy="238" r="112" fill="url(#moon)"/>
+<circle cx="278" cy="238" r="112" fill="none" stroke="#ffe7a8" stroke-opacity=".5" stroke-width="2.5"/>
+<g filter="url(#glow)">
+<use href="#blade" transform="rotate(-42 256 256)" style="color:#8f55ff"/>
+<use href="#blade" transform="rotate(42 256 256)" style="color:#ff9f1f"/>
+</g>
+<circle cx="256" cy="256" r="9" fill="#fff8e0" filter="url(#glow)"/>
+</svg>

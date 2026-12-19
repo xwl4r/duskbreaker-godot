@@ -1,0 +1,315 @@
+Duskbreaker
+Sechs Kämpfer. Vier Arenen. Ein Schlag entscheidet.
+Arena wird vorbereitet…
+Dein Gerät unterstützt kein WebGL2. Aktualisiere den Browser oder probiere ein anderes Gerät.
+Schneller Kampf
+Turnier
+Überleben
+Training
+Anleitung
+Einstellungen
+Musik
+Soundeffekte
+Grafik
+Maximal
+Niedrig
+Bildschirm drehen
+Sprache
+Fertig
+Rekord {0}
+Du
+Partner
+Gegner
+Zufall
+Zurück
+Kämpfen
+Turnier starten
+Training starten
+Challenge starten
+Leicht
+Mittel
+Schwer
+Dämmerung
+Sichel
+Eis
+Mond
+Treffer
+{0} Schaden
+Schlag
+Jutsu
+Ultimativ
+Sprung
+Sprint
+Shuriken
+Chakra
+Block
+Tausch
+Hilfe
+Erwachen!
+Pause
+Weiter
+Hauptmenü
+Nochmal kämpfen
+Nächster Gegner
+Neues Turnier
+Nochmal versuchen
+Gewonnen!
+Champion der Dämmerung!
+Verloren
+Letzter Schlag!
+Zeit abgelaufen
+Kampf!
+Längste Combo
+Sekunden
+Dein Rang
+Ultimativer Angriff
+Eclipse
+Schnell tippen: Schlagkraft
+Schnell [a] tippen!
+Nicht genug Chakra
+Der ultimative Angriff braucht 75 % Chakra
+Seine Deckung ist gebrochen!
+Deine Deckung ist gebrochen!
+Das Erwachen ist vorbei
+Ultimativer Angriff geblockt!
+Duell der Jutsus gewonnen!
+Duell der Jutsus verloren
+Hilfe zurück in {0} s
+Kein Tausch mehr übrig
+[c] halten zum Erwachen!
+Besiegt: {0}. Du hast dich etwas erholt, der Nächste wird schwerer.
+{0} hat Eclipse besiegt und den Titel geholt.
+Noch einer: Eclipse.
+Gegner bis zum Titel: {0}
+{0} hat {1} besiegt.
+Du bist bis {0} gekommen. Dein Rekord ist {1}.
+{0} war diesmal besser. Probiere [s], sobald die Combo beginnt.
+Neutrale Combo: [a] ohne Richtung tippen, bis der letzte Treffer sitzt
+Combo oben: Stick nach oben mit [a], dann weiter [a] bis zum letzten Treffer
+Combo unten: Stick nach unten mit [a], bis sie endet
+Combo seitlich: Stick nach links oder rechts mit [a], bis sie endet
+[c] tippen, dann [j] zum Sprinten, dabei [a] drücken
+[c] halten, bis der blaue Balken voll ist
+[c] tippen, dann [a] für ein Jutsu, und treffen
+Lass dich treffen und drücke mitten im Schlag [s]
+Drücke die Hilfe-Taste und lass deinen Partner mitkämpfen
+[c] zweimal tippen, dann [a] für den ultimativen Angriff
+Geschafft
+Du kennst jetzt alle Moves. Übe weiter oder starte einen echten Kampf.
+Combos von {0}
+[a] ohne Richtung
+Oben + [a], dann in der Luft weiter
+Unten + [a]
+Links oder rechts + [a]
+Combos mischen
+Jede Kette endet nach ein paar Moves mit einem Finisher. Ändere mittendrin die Richtung, um die Combo zu wechseln, und verbinde Sprints, Jutsu und Hilfe bis 30 Treffer.
+Aufladen
+[c] halten.
+[c] tippen, dann [a]. Kostet 28 % Chakra.
+[c] tippen, dann [j]. Dabei [a] für einen Spezialangriff, oder Stick zur Seite zum Ausweichen.
+[c] zweimal tippen, dann [a]. Braucht 75 %, und ein Block stoppt ihn.
+Wirst du getroffen, wird [g] zu [s] und bringt dich hinter den Gegner. Du hast 4, die sich mit der Zeit auffüllen.
+Abfangen
+Fliegst du durch die Luft, drücke [j], um dich zu fangen.
+Unter 42 % Leben: Chakra füllen und weiter halten. Die Welt wird grau und du schlägst 18 Sekunden lang härter zu.
+Die Porträt-Taste ruft deinen Partner, der die Combo verlängert oder ein Jutsu wirft. Nach 15 Sekunden wieder bereit.
+Aufprall
+Trifft dein Jutsu auf das des Gegners, tippe schnell [a], um es zurückzudrücken.
+Mehr Kraft
+Wenn Tippen in Einstellungen an ist, tippe während der Szene schnell [a] für bis zu 32 % mehr Kraft.
+Tastatur
+WASD bewegen, J Schlag, K Sprung, L Shuriken, I Chakra, Shift Block, E Hilfe. Gamepads gehen, wenn das Gerät es erlaubt.
+Kael
+Falkner der Wüste
+Sandfalke
+Sturzflug des Falken
+Ausgewogen. Sein Falke jagt den Gegner, sein ultimativer Angriff fällt vom Himmel.
+Kaya
+Flammentänzerin
+Gluthagel
+Feuerblüte
+Die Schnellste. Leichte Combos und drei Feuerbälle, aber weniger Leben.
+Torin
+Wächter des Eises
+Eiszähne
+Frostgrab
+Der Schwerste. Seine Schläge brechen Deckungen, sein Eis schießt aus dem Boden.
+Vane
+Klinge der Finsternis
+Sichelklinge
+Finsternis
+Große Reichweite mit dem Schwert und eine schnelle Sichelwelle.
+Zane
+Donnerschläger
+Kettenblitz
+Urteil des Himmels
+Langer Stab, große Reichweite. Seine Blitze treffen den Gegner überall.
+Mira
+Sturmtänzerin
+Klingenzyklon
+Auge des Sturms
+Zwei Ringklingen ohne Pause. Ihr Zyklon fängt den Gegner und wirbelt ihn herum.
+Falkenkrallen
+Falkenaufstieg
+Dünenfeger
+Sandschritt
+Tanz der Glut
+Himmelsfunke
+Flammenwirbel
+Feuerzyklon
+Eisfaust
+Frostheber
+Bärenwurf
+Sturmhammer
+Nachtklinge
+Steigende Sichel
+Schattenernte
+Pfad der Finsternis
+Donnertrommeln
+Steigender Blitz
+Himmelsbeben
+Stabwirbel
+Klingenbrise
+Steigender Zyklon
+Windbrecher
+Tanz der zwei Ringe
+© 2026 Ayed Alharthi. Alle Rechte vorbehalten.
+Touch-Steuerung
+Klein
+Normal
+Groß
+Info & Datenschutz
+Mitwirkende
+Figuren umgestaltet aus den Beispielmodellen von VRoid Studio von pixiv Inc. (CC0).
+Motion-Capture: CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu).
+Schriften: Rakkas und Changa, SIL Open Font License 1.1.
+Datenschutz
+Dieses Spiel sammelt keine persönlichen Daten. Es läuft komplett offline, ohne Konten, Werbung oder Analysen. Deine Einstellungen und Rekorde bleiben auf diesem Gerät.
+Vollständige Datenschutzerklärung
+Eclipse freigeschaltet: jetzt spielbar, dazu seine Farben für alle Kämpfer!
+Runde {0}
+Letzte Runde
+Match
+Best of 3
+Eine Runde
+Steuerung
+Einfach
+Profi
+Tippen beim Ultimativen
+Aus
+An
+Perfekte Parade!
+Konter!
+Block gebrochen!
+Stark!
+Brutal!
+Duskbreaker!
+[d] drücken zum Sprinten, dabei [a] drücken
+[u] drücken für ein Jutsu, und treffen
+[x] drücken für den ultimativen Angriff
+[u] drücken. Kostet 28 % Chakra.
+[d] drücken. Dabei [a] für einen Spezialangriff, oder Stick zur Seite zum Ausweichen.
+[x] drücken. Braucht 75 %, und ein Block stoppt ihn.
+Perfekte Parade
+Drücke [g] kurz vor dem Treffer: Der Gegner taumelt und du bekommst 15 % Chakra.
+Blockbrecher
+Halte [g] und drücke [a] aus der Nähe zum Greifen. Das bricht den Block.
+Konter
+Triff ihn, während er ausholt, lädt oder ein Jutsu wirkt: 20 % mehr Schaden.
+N Jutsu, M Ultimativ. Shift halten und J drücken zum Greifen.
+Neuling
+Adept
+Stürmer
+Vorhut
+Meister
+Legende
+Stufe {0}
+EP
++{0} EP
+Dämmersplitter
++{0} Dämmersplitter
+Aufgestiegen! Stufe {0}
+Profil
+Missionen
+Mission erfüllt! +{0} Dämmersplitter
+Siege {0}
+Schaffe {0} perfekte Paraden
+Lande {0} Konter
+Brich den Block {0}-mal
+Schaffe eine Kombo mit {0} Treffern
+Gewinne {0} Kämpfe
+Beende einen Kampf mit Rang S oder besser
+Gewinne eine Runde mit einer Ultimativ
+Gewinne {0} Jutsu-Aufpralle
+Gewinne eine Runde mit mindestens 90 % Leben
+Gewinne {0} Überlebenskämpfe
+Farben
+Original
+Frost
+Karmesin
+Gold
+Nicht genug Dämmersplitter
+Ab Stufe {0}
+Gewinne das Turnier zum Freischalten
+Schatten der Dämmerung
+Schattenfalke
+Totale Finsternis
+Der Endgegner des Turniers. Ein dunkler Zwilling von Kael: mehr Leben, härtere Treffer und ein Falke aus Schatten.
+Wähle eine Verbesserung
+Tiefer Atem
+Chakra lädt 25 % schneller
+Gebündelte Siegel
++30 % Jutsu-Schaden
+Zweiter Atem
+Stellt 60 % Leben wieder her
+Extra-Tausch
++1 maximaler Tausch
+Scharfe Klinge
++15 % Angriff
+Kampf {0}
+Kampf neu starten
+Phase 2
+Der Schatten wird stärker
+Grafik wird wiederhergestellt…
+Ausgewogen
+Musik: eigens für dieses Spiel gemachte Originalstücke.
+Vampirischer Egel
+Heilt 5 % des verursachten Schadens
+Schnelle Hilfe
+Hilfe-Abklingzeit -35 %
+Eiserne Parade
+Perfekte Paraden geben +30 % Chakra und +100 Leben
+Phantomsprint
+Sprinten kostet kein Chakra
+Berserker
++30 % Angriff, -15 % maximales Leben
+Greifen
+Fangen
+Leben
+Tempo
+Kraft
+Ausgewogen
+Ansturm
+Verteidigung
+Flanke
+Fernkampf
+Makellos
+Ultimativ-Finish
+Puppe
+Stehen
+Auto-Block
+Angriff
+Tausch-Übung
+Zurücksetzen
+Wechsel
+An die Wand!
+Überspringen
+Ninja-Schritt
+Springe mit dem Stick zur Seite oder nach hinten: ein schneller Satz um den Gegner oder ein Rückwärtssalto. Geschosse fliegen durch dich hindurch.
+Sprint-Abbruch
+Trifft ein Schlag, bricht Sprint den Angriff ab und fliegt auf den Gegner zu. Ist er in der Luft oder weggeschleudert, geht es direkt in eine Luftkombo.
+Anführerwechsel
+Halte Block und tippe Hilfe: dein Partner übernimmt und stürmt herein, sogar mitten in einer Kombo.
+Controller verbunden
+Controller
+A Sprung · B Wurf · X Angriff · Y Chakra · LB Hilfe · RB Block (RB + LB: Wechsel) · LT Jutsu · RT Ultimate · Start Pause

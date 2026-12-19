@@ -1,0 +1,315 @@
+Duskbreaker
+Sei lottatori. Quattro arene. Un colpo decide tutto.
+Preparo l'arena…
+Il tuo dispositivo non supporta WebGL2. Aggiorna il browser o prova un altro dispositivo.
+Lotta rapida
+Torneo
+Sopravvivi
+Pratica
+Come si gioca
+Impostazioni
+Musica
+Effetti sonori
+Grafica
+Massima
+Bassa
+Ruota schermo
+Lingua
+Fatto
+Record {0}
+Tu
+Compagno
+Avversario
+A caso
+Indietro
+Combatti
+Inizia il torneo
+Inizia la pratica
+Inizia la sfida
+Facile
+Medio
+Difficile
+Crepuscolo
+Falce
+Ghiaccio
+Luna
+colpi
+{0} danni
+Colpo
+Jutsu
+Finale
+Salto
+Scatto
+Shuriken
+Chakra
+Difesa
+Scambio
+Aiuto
+Risveglio!
+Pausa
+Riprendi
+Menu principale
+Rivincita
+Prossimo avversario
+Nuovo torneo
+Riprova
+Hai vinto!
+Campione del Crepuscolo!
+Hai perso
+Colpo finale!
+Tempo scaduto
+Combatti!
+Combo più lunga
+secondi
+Il tuo grado
+Attacco finale
+Eclisse
+Tocca veloce: potenza del colpo
+Tocca [a] veloce!
+Chakra insufficiente
+L'attacco finale richiede 75% di chakra
+Hai rotto la sua difesa!
+La tua difesa è rotta!
+Il risveglio è finito
+Attacco finale parato!
+Hai vinto lo scontro!
+Hai perso lo scontro
+L'aiuto torna tra {0} s
+Nessuno scambio rimasto
+Tieni premuto [c] per il risveglio!
+Battuti: {0}. Hai recuperato un po', ma il prossimo è più forte.
+{0} ha sconfitto Eclisse e conquistato il titolo.
+Ne manca uno: Eclisse.
+Avversari prima del titolo: {0}
+{0} ha battuto {1}.
+Ti sei fermato a {0}. Il tuo record è {1}.
+{0} ti ha battuto. Prova [s] appena inizia la combo.
+Combo neutra: premi [a] di seguito senza direzione fino all'ultimo colpo
+Combo in alto: levetta su con [a], poi continua [a] fino all'ultimo colpo
+Combo in basso: levetta giù con [a] fino alla fine
+Combo laterale: levetta a sinistra o destra con [a] fino alla fine
+Tocca [c] poi [j] per lo scatto, e premi [a] mentre scatti
+Tieni premuto [c] finché la barra blu è piena
+Tocca [c] poi [a] per un jutsu, e colpiscilo
+Lasciati colpire, poi premi [s] durante il colpo
+Premi il pulsante aiuto e fai entrare il compagno
+Tocca [c] due volte poi [a] per l'attacco finale
+Fatto
+Conosci tutte le mosse. Continua a esercitarti o vai a una lotta vera.
+Combo di {0}
+[a] senza direzione
+Su + [a], poi continua in aria
+Giù + [a]
+Sinistra o destra + [a]
+Mescolare le combo
+Ogni catena si chiude con un finale dopo qualche mossa. Cambia direzione a metà per passare a un'altra combo, e collega scatti, jutsu e aiuto per arrivare a 30 colpi.
+Carica
+Tieni premuto [c].
+Tocca [c] poi [a]. Costa 28% di chakra.
+Tocca [c] poi [j]. Premi [a] durante lo scatto per un attacco speciale, o levetta di lato per schivare.
+Tocca [c] due volte poi [a]. Serve il 75%, e la difesa lo blocca.
+Mentre vieni colpito, [g] diventa [s] e ti porta alle sue spalle. Ne hai 4 e si ricaricano col tempo.
+Recupero
+Se vieni lanciato, premi [j] in aria per ritrovare l'equilibrio.
+Sotto il 42% di vita, riempi il chakra e tieni premuto. Il mondo diventa grigio e colpisci più forte per 18 secondi.
+Il pulsante col ritratto chiama il compagno per allungare la combo o lanciare un jutsu. Torna dopo 15 secondi.
+Scontro
+Se il tuo jutsu incontra il suo, tocca [a] veloce per respingerlo.
+Potenzia il finale
+Se i tocchi sono attivi in Impostazioni, tocca [a] veloce durante la scena per aggiungere fino al 32% di potenza.
+Tastiera
+WASD movimento, J colpo, K salto, L shuriken, I chakra, Shift difesa, E aiuto. I controller funzionano se il dispositivo lo permette.
+Kael
+Falconiere delle Sabbie
+Falco di Sabbia
+Picchiata del Falco
+Equilibrato. Il suo falco insegue l'avversario e l'attacco finale cade dal cielo.
+Kaya
+Danzatrice delle Fiamme
+Pioggia di Braci
+Fiore di Fuoco
+La più veloce. Combo leggere e tre palle di fuoco, ma meno vita.
+Torin
+Custode del Ghiaccio
+Zanne di Ghiaccio
+Tomba di Gelo
+Il più pesante. I suoi colpi rompono la difesa e il ghiaccio sorge dal suolo.
+Vane
+Lama della Luna Nera
+Lama della Falce
+Luna Nera
+Lunga portata con la spada e un'onda veloce difficile da schivare.
+Zane
+Araldo del Tuono
+Fulmini a Catena
+Verdetto del Cielo
+Bastone lungo e ampia portata. I suoi fulmini colpiscono l'avversario ovunque.
+Mira
+Danzatrice della Tempesta
+Ciclone di Lame
+Occhio del Ciclone
+Due lame ad anello senza sosta. Il suo ciclone intrappola l'avversario e lo fa girare.
+Artigli del Falco
+Ascesa del Falco
+Spazzata delle Dune
+Passo di Sabbia
+Danza delle Braci
+Scintilla del Cielo
+Vortice di Fiamme
+Ciclone di Fuoco
+Pugno di Ghiaccio
+Sollevamento Gelido
+Presa dell'Orso
+Martello di Tempesta
+Lama Notturna
+Falce Ascendente
+Raccolto d'Ombra
+Passaggio senza Luna
+Tamburi del Tuono
+Fulmine Ascendente
+Scossa del Cielo
+Mulinello del Bastone
+Brezza di Lame
+Ciclone Ascendente
+Spezzavento
+Danza dei Due Anelli
+© 2026 Ayed Alharthi. Tutti i diritti riservati.
+Comandi touch
+Piccoli
+Normali
+Grandi
+Info e privacy
+Riconoscimenti
+Personaggi ridisegnati a partire dai modelli di esempio di VRoid Studio di pixiv Inc. (CC0).
+Motion capture: CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu).
+Font: Rakkas e Changa, SIL Open Font License 1.1.
+Privacy
+Questo gioco non raccoglie dati personali. Funziona completamente offline, senza account, pubblicità o statistiche. Le tue impostazioni e i tuoi record restano su questo dispositivo.
+Informativa sulla privacy completa
+Hai sbloccato Eclisse! Ora puoi usarlo, e i suoi colori valgono per tutti i lottatori.
+Round {0}
+Round finale
+Incontro
+Al meglio di 3
+Un solo round
+Comandi
+Semplici
+Pro
+Tocchi nel finale
+No
+Sì
+Parata perfetta!
+Contrattacco!
+Difesa spezzata!
+Grande!
+Feroce!
+Duskbreaker!
+Premi [d] per lo scatto, e premi [a] mentre scatti
+Premi [u] per un jutsu, e colpiscilo
+Premi [x] per l'attacco finale
+Premi [u]. Costa 28% di chakra.
+Premi [d]. Premi [a] durante lo scatto per un attacco speciale, o levetta di lato per schivare.
+Premi [x]. Serve il 75%, e la difesa lo blocca.
+Parata perfetta
+Premi [g] subito prima del colpo: l'avversario barcolla e guadagni il 15% di chakra.
+Spezza-difesa
+Tieni [g] e premi [a] da vicino per afferrare. Spezza la difesa.
+Contrattacco
+Colpiscilo mentre prepara un attacco, carica o lancia un jutsu: 20% di danno in più.
+N jutsu, M finale. Tieni Shift e premi J per afferrare.
+Novizio
+Adepto
+Attaccante
+Avanguardia
+Maestro
+Leggenda
+Liv. {0}
+EXP
++{0} EXP
+Schegge del crepuscolo
++{0} schegge del crepuscolo
+Livello su! Liv. {0}
+Profilo
+Missioni
+Missione compiuta! +{0} schegge del crepuscolo
+Vittorie {0}
+Fai {0} parate perfette
+Metti a segno {0} contrattacchi
+Spezza la difesa {0} volte
+Fai una combo da {0} colpi
+Vinci {0} incontri
+Chiudi un incontro con grado S o superiore
+Vinci un round con una Finale
+Vinci {0} scontri di jutsu
+Vinci un round con almeno il 90% di vita
+Vinci {0} incontri in Sopravvivi
+Colori
+Originale
+Brina
+Cremisi
+Oro
+Schegge insufficienti
+Si sblocca al Liv. {0}
+Vinci il torneo per sbloccarlo
+Ombra del Crepuscolo
+Falco d’Ombra
+Eclissi Totale
+Il boss finale del torneo. Un gemello oscuro di Kael: più vita, colpi più duri e un falco d’ombra.
+Scegli un potenziamento
+Respiro Profondo
+Il chakra si carica il 25% più in fretta
+Sigilli Concentrati
++30% danni dei jutsu
+Secondo Fiato
+Recupera il 60% della vita
+Scambio Extra
++1 scambio massimo
+Filo Affilato
++15% attacco
+Incontro {0}
+Ricomincia l’incontro
+Fase 2
+L’ombra si rafforza
+Ripristino della grafica…
+Bilanciata
+Musica: brani originali creati per questo gioco.
+Sanguisuga Vampirica
+Recupera il 5% dei danni inflitti
+Aiuto Rapido
+Ricarica dell’aiuto -35%
+Parata di Ferro
+Le parate perfette danno +30% di chakra e +100 di vita
+Scatto Fantasma
+Lo scatto non costa chakra
+Berserker
++30% attacco, -15% vita massima
+Presa
+Recupera
+Salute
+Velocità
+Potenza
+Equilibrato
+Assalto
+Difesa
+Fianco
+Distanza
+Impeccabile
+Finale decisivo
+Manichino
+Fermo
+Difesa auto
+Attacco
+Prova scambio
+Riposiziona
+Cambio
+Contro il muro!
+Salta
+Passo ninja
+Salta con la levetta di lato o indietro: un balzo rapido attorno al rivale o un salto mortale all’indietro. I proiettili ti attraversano.
+Annulla con scatto
+Quando un colpo va a segno, Scatto interrompe l’attacco e vola verso il rivale. Se è in aria o scagliato via, passa subito a una combo aerea.
+Cambio capo
+Tieni Difesa e tocca Aiuto: il tuo compagno subentra e scatta all’attacco, anche a metà combo.
+Controller collegato
+Controller
+A salto · B lancio · X attacco · Y chakra · LB supporto · RB parata (RB + LB: cambio) · LT jutsu · RT suprema · Start pausa
