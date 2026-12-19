@@ -20,4 +20,4 @@ Source files live in `models/src/` (mocap in `models/src/mocap/`, read by `model
 | Music: `audio/music/{menu,battle1,battle2,boss}.mp3` (exact loops) | Synthesised from sine and saw waves and noise by `tools/music.py` (numpy, scipy, ffmpeg with libmp3lame). Melodies and arrangements are original, written for this game. | `python tools/music.py` |
 | Sound effects `audio/sfx/*.wav` (41 banks, 124 files) | Synthesised by `tools/gen_sfx.py` (numpy, scipy) | `python tools/gen_sfx.py` |
 | Emblem, app icon, adaptive icon layers | `img/emblem.svg`, drawn for this game; `tools/emblem.py` renders the icon PNGs from it | `python tools/emblem.py` |
-| Fighter portraits `img/*.webp` (Eclipse included) | Rendered from the game's own fighter models | `python tools/portraits.py` |
+| Fighter portraits `img/*.webp` | Rendered from the game's own fighter models | Eclipse: `tools/eclipse_portrait.py` (steps in the file). The other six came finished from the earlier version of the game |

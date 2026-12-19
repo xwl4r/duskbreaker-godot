@@ -111,7 +111,7 @@ Her seri birkaç hareketten sonra bitirişle kapanır. Başka komboya geçmek i�
 Sana vurulurken [g] tuşu [s] olur ve seni rakibin arkasına geçirir. 4 hakkın var, zamanla dolar.
 Toparlan
 Havaya savrulursan dengeni bulmak için [j] tuşuna bas.
-Canın %42 altına inince çakrayı doldur ve basılı tut. Dünya grileşir ve 18 saniye daha sert vurursun.
+Canın %40 altına inince çakrayı doldur ve basılı tut. Auran patlar; 18 saniye daha hızlı olur ve daha sert vurursun.
 Portreli tuş yoldaşını çağırır; komboyu uzatır ya da jutsu atar. 15 saniye sonra döner.
 Çarpışma
 Jutsun rakibinkiyle çarpışırsa geri itmek için hızla [a] tuşuna bas.
@@ -313,3 +313,64 @@ Savunmayı basılı tut ve Desteğe dokun: ortağın devralır ve atılır, komb
 Kumanda bağlandı
 Kumanda
 A zıpla · B fırlat · X saldır · Y çakra · LB destek · RB savun (RB + LB: değiş) · LT jutsu · RT nihai · Start duraklat
+Herhangi bir tuşa bas
+Çıkış
+Zorluk
+Ortaksız
+Arena
+Dövüşçünü seç
+Ortağını seç
+Rakibini seç
+Arenayı seç
+Satın al
+Aşama {0}
+Galibiyet serisi: {0}
+Berabere
+Ses
+Ana ses
+Konuşma sesi
+Kalite ayarı
+Düşük
+Orta
+Yüksek
+Ultra
+Özel
+Hedef FPS
+Gelişmiş
+Çözünürlük ölçeği
+Dinamik çözünürlük
+Gölgeler
+Kenar yumuşatma
+Parlama
+Anime çizgileri ve kenar ışığı
+Efekt yoğunluğu
+Arena ayrıntıları ve yansımalar
+Doku kalitesi
+Hareket ve parlama (sakin mod)
+Tam
+Azaltılmış
+FPS sayacını göster
+Titreşim
+Oyun kolu
+Kol testi ve tuşlar
+Tuşları değiştir
+Yeni tuşa bas: {0}
+Tuşları sıfırla
+Düzen (tuşlar karışıksa değiştir)
+Bağlı oyun kolu yok
+Oyun kolu bağlantısı kesildi
+Takım Atılımı!
+Atılma Çarpışması!
+Başlangıç
+Aktif
+Toparlanma
+Avantaj
+En yüksek hasar
+Toplam hasar
+Uyanış
+Alacakaranlık Dişleri
+Yükselen Gölge
+Boşluk Hasadı
+Korona Hücumu
+Japonca sesler: HTS Voice "Mei" ve "Takumi", Nagoya Institute of Technology, MMDAgent Project (CC BY 3.0). Ses tonu değiştirildi.
+Godot Engine ile yapıldı (MIT lisansı).

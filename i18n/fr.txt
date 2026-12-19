@@ -111,7 +111,7 @@ Touche [c] deux fois puis [a]. Demande 75 %, et la garde le bloque.
 Quand tu te fais frapper, [g] devient [s] et te place derrière lui. Tu en as 4, qui reviennent avec le temps.
 Se rétablir
 Si tu es projeté, appuie sur [j] en l'air pour reprendre l'équilibre.
-Sous 42 % de vie, remplis ton chakra et continue de maintenir. Le monde devient gris et tu frappes plus fort pendant 18 secondes.
+Sous 40 % de vie, remplis ton chakra et continue de maintenir. Ton aura explose : tu es plus rapide et tu frappes plus fort pendant 18 secondes.
 Le bouton portrait appelle ton partenaire pour prolonger le combo ou lancer un jutsu. Retour après 15 secondes.
 Choc
 Si ton jutsu rencontre le sien, tape [a] vite pour le repousser.
@@ -313,3 +313,64 @@ Maintiens Garde et touche Soutien : ton partenaire prend la main et fonce, même
 Manette connectée
 Manette
 A saut · B lancer · X attaque · Y chakra · LB soutien · RB garde (RB + LB : relais) · LT jutsu · RT ultime · Start pause
+Appuie sur un bouton
+Quitter
+Difficulté
+Sans partenaire
+Arène
+Choisis ton combattant
+Choisis ton partenaire
+Choisis ton adversaire
+Choisis l'arène
+Acheter
+Étape {0}
+Série de victoires : {0}
+Égalité
+Audio
+Volume général
+Volume des voix
+Qualité graphique
+Bas
+Moyen
+Élevé
+Ultra
+Personnalisé
+FPS visés
+Avancé
+Échelle de résolution
+Résolution dynamique
+Ombres
+Anticrénelage
+Halo lumineux
+Contours anime et lumière de bord
+Densité des effets
+Détails et reflets de l'arène
+Qualité des textures
+Mouvements et flashs (mode calme)
+Complet
+Réduit
+Afficher les FPS
+Vibration
+Manette
+Test manette et boutons
+Réassigner les boutons
+Appuie sur le nouveau bouton pour : {0}
+Réinitialiser les boutons
+Disposition (à changer si les boutons sont mélangés)
+Aucune manette connectée
+Manette déconnectée
+Élan d'équipe !
+Choc de ruées !
+Démarrage
+Actif
+Récupération
+Avantage
+Meilleurs dégâts
+Dégâts totaux
+Éveil
+Crocs du Crépuscule
+Ombre Montante
+Moisson du Vide
+Ruée de la Couronne
+Voix japonaises : HTS Voice « Mei » et « Takumi », Nagoya Institute of Technology, MMDAgent Project (CC BY 3.0). Tonalité modifiée.
+Créé avec Godot Engine (licence MIT).

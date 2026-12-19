@@ -36,7 +36,7 @@ public partial class BattleCamera : Camera3D
         float want = toFoe + _side * off, gap = Mathf.AngleDifference(_yaw, want); bool snap = _settle > 0; _settle = 0; _whip = Math.Max(0, _whip - delta);
         // dead zone: small drifts do not turn the view
         float slack = Mathf.DegToRad(Mathf.Lerp(6, 20, near)), push = Math.Abs(gap) <= slack ? 0 : gap - Math.Sign(gap) * slack; _yaw += snap ? gap : push * (1 - Mathf.Exp(-delta * (_whip > 0 ? 13 : 3.2f)));
-        float top = Math.Max(me.Y, foe.Y), zoom = Mathf.Lerp(4.4f + sep * .62f + top * .62f, 3.4f, closeness * .8f), tall = Mathf.Lerp(1.75f + sep * .1f + top * .3f, 1.1f, closeness);
+        float top = Math.Max(me.Y, foe.Y), zoom = Mathf.Lerp(3.5f + sep * .6f + top * .5f, 3.4f, closeness * .8f), tall = Mathf.Lerp(1.5f + sep * .1f + top * .3f, 1.1f, closeness);
         var mid = me.Lerp(foe, Mathf.Lerp(.42f, .55f, closeness)); mid.Y = 1.02f + (me.Y + foe.Y) * .5f; float k(float r) => snap ? 1 : 1 - Mathf.Exp(-delta * r);
         _focus = _focus.Lerp(mid, k(_whip > 0 ? 12 : 8)); _dist = Mathf.Lerp(_dist, zoom, k(zoom > _dist ? 7 : 2.6f)); _height = Mathf.Lerp(_height, tall, k(4));
         _kick = Mathf.MoveToward(_kick, 0, delta * 26); _shake = Mathf.MoveToward(_shake, 0, delta * 2.6f); _roll = Mathf.Lerp(_roll, 0, 1 - Mathf.Exp(-delta * 7));

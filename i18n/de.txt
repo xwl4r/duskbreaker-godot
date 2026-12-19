@@ -111,7 +111,7 @@ Aufladen
 Wirst du getroffen, wird [g] zu [s] und bringt dich hinter den Gegner. Du hast 4, die sich mit der Zeit auffüllen.
 Abfangen
 Fliegst du durch die Luft, drücke [j], um dich zu fangen.
-Unter 42 % Leben: Chakra füllen und weiter halten. Die Welt wird grau und du schlägst 18 Sekunden lang härter zu.
+Unter 40 % Leben: Chakra füllen und weiter halten. Deine Aura bricht aus, und du bist 18 Sekunden lang schneller und stärker.
 Die Porträt-Taste ruft deinen Partner, der die Combo verlängert oder ein Jutsu wirft. Nach 15 Sekunden wieder bereit.
 Aufprall
 Trifft dein Jutsu auf das des Gegners, tippe schnell [a], um es zurückzudrücken.
@@ -313,3 +313,64 @@ Halte Block und tippe Hilfe: dein Partner übernimmt und stürmt herein, sogar m
 Controller verbunden
 Controller
 A Sprung · B Wurf · X Angriff · Y Chakra · LB Hilfe · RB Block (RB + LB: Wechsel) · LT Jutsu · RT Ultimate · Start Pause
+Drücke eine beliebige Taste
+Beenden
+Schwierigkeit
+Kein Partner
+Arena
+Wähle deinen Kämpfer
+Wähle deinen Partner
+Wähle deinen Gegner
+Wähle die Arena
+Kaufen
+Runde {0}
+Siegesserie: {0}
+Unentschieden
+Audio
+Gesamtlautstärke
+Stimmenlautstärke
+Qualitätsstufe
+Niedrig
+Mittel
+Hoch
+Ultra
+Benutzerdefiniert
+FPS-Ziel
+Erweitert
+Auflösungsskala
+Dynamische Auflösung
+Schatten
+Kantenglättung
+Leuchten
+Anime-Konturen & Randlicht
+Effekt- & Partikeldichte
+Arenadetails & Spiegelungen
+Texturqualität
+Bewegung & Blitze (ruhiger Modus)
+Voll
+Reduziert
+FPS-Anzeige
+Vibration
+Controller
+Controller-Test & Tasten
+Tasten neu belegen
+Neue Taste drücken für: {0}
+Tasten zurücksetzen
+Belegung (ändern, wenn Tasten vertauscht sind)
+Kein Controller verbunden
+Controller getrennt
+Team-Antrieb!
+Sturm-Duell!
+Anlauf
+Aktiv
+Erholung
+Vorteil
+Bester Schaden
+Gesamtschaden
+Erwachen
+Dämmerfänge
+Steigender Schatten
+Ernte der Leere
+Korona-Sturm
+Japanische Stimmen: HTS Voice „Mei“ und „Takumi“, Nagoya Institute of Technology, MMDAgent Project (CC BY 3.0). Tonhöhe und Klang verändert.
+Erstellt mit der Godot Engine (MIT-Lizenz).

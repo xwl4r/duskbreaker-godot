@@ -44,6 +44,7 @@ public partial class SfxManager : Node
 
     private void Start(string bank, float db, float pitch)
     {
+        if (bank.Length == 0) return; // moves without an element have no element layer
         ulong now = Time.GetTicksMsec(); if (_last.TryGetValue(bank, out ulong t) && now - t < 28) return; _last[bank] = now; // two copies in one frame only get louder
         int k = 0; for (int i = 0; i < Voices; i++) { if (!_pool[i].Playing) { k = i; break; } if (_started[i] < _started[k]) k = i; }
         var p = _pool[k]; p.Stream = Banks[bank]; p.VolumeDb = db; p.PitchScale = Mathf.Clamp(pitch, .4f, 2.2f); p.Play(); _started[k] = now;

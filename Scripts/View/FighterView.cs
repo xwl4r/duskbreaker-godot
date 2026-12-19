@@ -125,7 +125,7 @@ public partial class FighterView : Node3D
         Position = _posFrom.Lerp(_posTo, alpha); Rotation = new(0, Mathf.LerpAngle(_yawFrom, _yawTo, alpha), 0);
         if (s is { Hitstop: > 0, Flash: > 0 }) Position += new Vector3(Mathf.Sin(s.Frame * 9 + s.Hitstop * 2.4f), 0, Mathf.Cos(s.Hitstop * 2.4f)) * .045f * GraphicsSettings.Motion;
         for (int i = 0; i < RigData.Bones; i++) _skeleton.SetBonePoseRotation(_bone[i], _from[i].Slerp(_to[i], alpha)); _skeleton.SetBonePosePosition(_bone[0], _hipFrom.Lerp(_hipTo, alpha));
-        _flash = s is { Flash: > 0 } ? 1 : Mathf.MoveToward(_flash, 0, delta * 11); Toon.Param("flash", _flash * (GraphicsSettings.Calm ? .25f : .8f));
+        _flash = s is { Flash: > 0 } ? 1 : Mathf.MoveToward(_flash, 0, delta * 11); Toon.Param("flash", _flash * (GraphicsSettings.Calm ? .2f : .5f));
         _awaken = Mathf.MoveToward(_awaken, s?.Team.Awakened == true ? 1 : 0, delta * 2); Toon.Param("awaken", _awaken); Ink.Param("glow", Element.Rgb() * _awaken * .5f);
         Faces(s, delta); Shields(s, delta);
         if (s != null) Trails(s);

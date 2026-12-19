@@ -111,7 +111,7 @@ Tocca [c] due volte poi [a]. Serve il 75%, e la difesa lo blocca.
 Mentre vieni colpito, [g] diventa [s] e ti porta alle sue spalle. Ne hai 4 e si ricaricano col tempo.
 Recupero
 Se vieni lanciato, premi [j] in aria per ritrovare l'equilibrio.
-Sotto il 42% di vita, riempi il chakra e tieni premuto. Il mondo diventa grigio e colpisci più forte per 18 secondi.
+Sotto il 40% di vita, riempi il chakra e tieni premuto. La tua aura esplode: sei più veloce e colpisci più forte per 18 secondi.
 Il pulsante col ritratto chiama il compagno per allungare la combo o lanciare un jutsu. Torna dopo 15 secondi.
 Scontro
 Se il tuo jutsu incontra il suo, tocca [a] veloce per respingerlo.
@@ -313,3 +313,64 @@ Tieni Difesa e tocca Aiuto: il tuo compagno subentra e scatta all’attacco, anc
 Controller collegato
 Controller
 A salto · B lancio · X attacco · Y chakra · LB supporto · RB parata (RB + LB: cambio) · LT jutsu · RT suprema · Start pausa
+Premi un pulsante
+Esci
+Difficoltà
+Nessun compagno
+Arena
+Scegli il tuo lottatore
+Scegli il tuo compagno
+Scegli il tuo avversario
+Scegli l'arena
+Compra
+Fase {0}
+Vittorie di fila: {0}
+Pareggio
+Audio
+Volume generale
+Volume delle voci
+Qualità grafica
+Basso
+Medio
+Alto
+Ultra
+Personalizzato
+FPS obiettivo
+Avanzate
+Scala risoluzione
+Risoluzione dinamica
+Ombre
+Antialiasing
+Bagliore
+Contorni anime e luce di bordo
+Densità degli effetti
+Dettagli e riflessi dell'arena
+Qualità texture
+Movimento e lampi (modalità calma)
+Completo
+Ridotto
+Mostra contatore FPS
+Vibrazione
+Controller
+Test controller e pulsanti
+Rimappa pulsanti
+Premi il nuovo pulsante per: {0}
+Ripristina pulsanti
+Layout (cambialo se i pulsanti sono scambiati)
+Nessun controller collegato
+Controller scollegato
+Spinta di squadra!
+Scontro di scatti!
+Avvio
+Attivo
+Recupero
+Vantaggio
+Danno migliore
+Danno totale
+Risveglio
+Zanne del Crepuscolo
+Ombra Ascendente
+Mietitura del Vuoto
+Carica della Corona
+Voci giapponesi: HTS Voice "Mei" e "Takumi", Nagoya Institute of Technology, MMDAgent Project (CC BY 3.0). Tono modificato.
+Realizzato con Godot Engine (licenza MIT).

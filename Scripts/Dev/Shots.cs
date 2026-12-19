@@ -27,6 +27,11 @@ public partial class Shots : Node
             if (args.Contains("fighters")) await Fighters();
             if (args.Contains("idles")) await Idles();
             foreach (var a in args.Where(a => a.StartsWith("ult="))) await Ultimate(int.Parse(a[4..]));
+            if (args.Contains("portrait")) await Portrait();
+            if (args.Contains("ui")) await Pages(args.FirstOrDefault(a => a.StartsWith("lang="))?[5..] ?? "en");
+            if (args.Contains("modes")) await Modes();
+            if (args.Contains("flow")) await Flow(args.FirstOrDefault(a => a.StartsWith("lang="))?[5..] ?? "en");
+            if (args.FirstOrDefault(a => a.StartsWith("fight=")) is { } f) await Fight(f[6..]);
             GD.Print("shots done");
         }
         catch (Exception e) { GD.PrintErr(e); }
@@ -98,5 +103,75 @@ public partial class Shots : Node
             next += .52f; await ToSignal(RenderingServer.Singleton, RenderingServer.SignalName.FramePostDraw); var img = GetViewport().GetTexture().GetImage(); img.Resize(640, 360); img.SavePng($"{_out}/ult{index}_{n++:00}.png"); last = Time.GetTicksUsec() / 1e6;
         }
         GD.Print($"ult {def.English}: {n} stills, {frames} frames"); u.End(); foreach (var x in new Node[] { A, V, vfx, screen, a }) x.QueueFree(); await Save("_", 2);
+    }
+
+    private Core.Game _game = null!;
+    private async Task Boot(string lang) { _cam.QueueFree(); _game = GD.Load<PackedScene>("res://Scenes/Main.tscn").Instantiate<Core.Game>(); GetWindow().Size = new(1280, 720); AddChild(_game); Core.Loc.Load(lang); await Wait(1.3f); }
+    private async Task Wait(float s) => await ToSignal(GetTree().CreateTimer(s, true, false, true), SceneTreeTimer.SignalName.Timeout);
+
+    /// <summary>Every page of the menus in one language.</summary>
+    private async Task Pages(string lang)
+    {
+        await Boot(lang); string n = $"ui_{lang}_"; int k = 0; async Task Snap(string name) { await Wait(.35f); await Save($"{n}{k++:00}_{name}", 2); }
+        await Snap("title"); _game.Back(); await Wait(.8f); await Snap("menu"); _game.Open(new UI.SelectPage(Core.GameMode.Quick)); await Snap("select"); _game.Back(); _game.Open(new UI.SettingsPage()); await Snap("settings");
+        foreach (var b in _game.FindChildren("*", "Button", true, false)) if (b is Button { Visible: true } x && x.Text.Contains(Core.Loc.T("adv"))) { x.EmitSignal(BaseButton.SignalName.Pressed); break; } await Snap("advanced"); _game.Back();
+        _game.Open(new UI.ControllerPage()); await Snap("controller"); _game.Back(); _game.Open(new UI.ProfilePage()); await Snap("profile"); _game.Back(); _game.Open(new UI.HowPage()); await Snap("how"); _game.Back(); _game.Open(new UI.AboutPage()); await Snap("about"); _game.Back(); _game.Open(new UI.CardsPage(new[] { 1, 5, 9 })); await Snap("cards");
+    }
+
+    /// <summary>A computer-against-computer match through the real game: "player,foe,arena".</summary>
+    private async Task Fight(string spec)
+    {
+        var v = spec.Split(',').Select(int.Parse).ToArray(); await Boot("en"); _game.Back(); _game.StartDemo(Roster.All[v[0]], Roster.All[(v[0] + 2) % 6], Roster.All[v[1]], v[2]); for (int i = 0; _game.Battle == null && i < 100; i++) await Wait(.1f); int n = 0, frames = 0; double worst = 0, start = Time.GetTicksMsec(); var times = new List<double>();
+        while (_game.Battle is { } b && b.Phase != Core.BattlePhase.Done && Time.GetTicksMsec() - start < 30000)
+        {
+            for (int i = 0; i < 55; i++) { double t = Time.GetTicksUsec(); await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame); double ms = (Time.GetTicksUsec() - t) / 1000; times.Add(ms); frames++; if (frames > 30) worst = Math.Max(worst, ms); }
+            if (n < 30) await Save($"fight{v[0]}{v[1]}_{n++:00}", 1);
+        }
+        times.Sort(); GD.Print($"fight {spec}: {frames} frames, median {times[times.Count / 2]:0.0} ms, 95% {times[(int)(times.Count * .95)]:0.0} ms, worst {worst:0} ms, phase {_game.Battle?.Phase}, health {_game.Battle?.World.Teams[0].Health:0.00}/{_game.Battle?.World.Teams[1].Health:0.00}"); await Wait(.5f); await Save($"fight{v[0]}{v[1]}_end", 2);
+    }
+
+    /// <summary>The screens around a match: training with touch controls, pause, bracket, every remaining result page.</summary>
+    private async Task Flow(string lang)
+    {
+        await Boot(lang); string n = $"flow_{lang}_"; int k = 0; async Task Snap(string name) { await Wait(.35f); await Save($"{n}{k++:00}_{name}", 2); }
+        async Task Started() { for (int i = 0; (_game.Battle is not { Phase: Core.BattlePhase.Fight }) && i < 120; i++) await Wait(.1f); await Wait(.5f); }
+        void Tap(Vector2 at, bool down) => Input.ParseInputEvent(new InputEventScreenTouch { Position = at, Pressed = down, Index = 0 });
+        void Key(Key key, bool down) => Input.ParseInputEvent(new InputEventKey { PhysicalKeycode = key, Keycode = key, Pressed = down });
+        async Task Mash(int times) { for (int i = 0; i < times; i++) { Key(Godot.Key.J, true); await Wait(.05f); Key(Godot.Key.J, false); await Wait(.1f); } }
+        _game.Back(); _game.StartTraining(Roster.All[1], Roster.All[2], Roster.All[0], 0); await Started(); Key(Godot.Key.W, true); await Wait(1.4f); Key(Godot.Key.W, false); await Mash(9); await Snap("training_keys");
+        GD.Print($"keyboard hits: combo {_game.Battle!.Meter.BestCombo}, damage {_game.Battle.Meter.BestDamage:0.0}");
+        Settings.GameSettings.TouchMode = 0; Tap(new(20, 400), true); await Wait(.1f); Tap(new(20, 400), false); await Snap("touch_simple"); Settings.GameSettings.TouchMode = 1; await Snap("touch_pro");
+        _game.Pause(); await Snap("pause"); _game.Resume(); _game.StartTournament(Roster.All[4], Roster.All[5], 1); await Wait(1.2f); await Snap("bracket");
+        _game.StartSurvival(Roster.All[4], Roster.All[5], 1); await Started(); foreach (int c in new[] { 0, 3, 7 }) _game.Held.Add(c); await Snap("survival");
+        foreach (bool won in new[] { true, false }) { var r = _game.Battle!.Report(won); _game.Open(new UI.ResultPage(r, Meta.SaveGame.Settle(r), won ? 0 : 1, won)); await Wait(1.2f); await Snap(won ? "win" : "lose"); _game.Back(); }
+    }
+
+    /// <summary>Plays every mode through its real flow, ending each round by the clock with the foe almost down.</summary>
+    private async Task Modes()
+    {
+        await Boot("en"); _game.Back(); Engine.TimeScale = 6; int bad = 0; void Check(bool ok, string what) { GD.Print((ok ? "ok    " : "FAIL  ") + what); if (!ok) bad++; }
+        async Task<bool> Until(Func<bool> f, float seconds = 12) { for (float t = 0; t < seconds; t += .05f) { if (f()) return true; await Wait(.05f); } return false; }
+        T? Top<T>() where T : UI.Page => _game.FindChildren("*", "Control", true, false).OfType<T>().LastOrDefault(p => p.Visible && !p.IsQueuedForDeletion());
+        async Task<bool> Win(Core.Battle? not, bool me = true, int rounds = 1)
+        {
+            if (!await Until(() => _game.Battle is { } b && b != not)) return false; var battle = _game.Battle!;
+            for (int r = 1; r <= rounds; r++) { if (!await Until(() => battle.Round == r && battle.Phase == Core.BattlePhase.Fight)) return false; battle.World.Teams[me ? 1 : 0].Health = .01f; battle.World.TimeUp(); }
+            return await Until(() => !IsInstanceValid(battle) || battle.Phase == Core.BattlePhase.Done);
+        }
+        _game.StartQuick(Roster.All[0], Roster.All[1], Roster.All[2], 0, 1); Check(await Win(null, true, Settings.GameSettings.BestOfThree ? 2 : 1) && await Until(() => Top<UI.ResultPage>() != null), "quick fight ends in the result page"); var last = _game.Battle;
+        _game.Rematch(); Check(await Win(last, false, Settings.GameSettings.BestOfThree ? 2 : 1) && await Until(() => Top<UI.ResultPage>() != null), "rematch, lost"); last = _game.Battle;
+        Meta.SaveGame.EclipseUnlocked = false; _game.StartTournament(Roster.All[3], Roster.All[4], 0);
+        for (int s = 0; s < 4; s++) { Check(_game.LadderStage == s, $"tournament stage {s + 1} against {_game.Ladder[s].English}"); _game.FightStage(); Check(await Win(last) && await Until(() => Top<UI.ResultPage>() != null), $"stage {s + 1} won"); last = _game.Battle; } Check(Meta.SaveGame.EclipseUnlocked, "Eclipse is unlocked");
+        _game.StartSurvival(Roster.All[5], null, 0); for (int i = 0; i < 4; i++) { Check(await Win(last) && await Until(() => Top<UI.CardsPage>() != null) && _game.Streak == i + 1, $"survival win {i + 1} offers cards"); last = _game.Battle; _game.TakeCard(i); } Check(await Win(last, false) && await Until(() => Top<UI.ResultPage>() != null) && Meta.SaveGame.BestSurvival >= 4 && _game.Held.Count == 4, "survival ends and records the streak"); last = _game.Battle;
+        _game.StartTraining(Roster.All[0], null, Roster.All[1], 3); Check(await Until(() => _game.Battle is { Phase: Core.BattlePhase.Fight } b && b != last), "training starts"); _game.Pause(); Check(GetTree().Paused && Top<UI.PausePage>() != null, "pause"); _game.Resume(); Check(!GetTree().Paused, "resume");
+        _game.GoHome(); Check(await Until(() => _game.Battle == null && Top<UI.MenuPage>() != null), "back to the menu"); Engine.TimeScale = 1; GD.Print($"modes: {bad} failed");
+    }
+
+    /// <summary>Eclipse on a clear background, for tools/eclipse_portrait.py.</summary>
+    private async Task Portrait()
+    {
+        var vp = new SubViewport { Size = new(512, 512), TransparentBg = true, OwnWorld3D = true, RenderTargetUpdateMode = SubViewport.UpdateMode.Always, Msaa3D = Viewport.Msaa.Msaa4X }; AddChild(vp); var f = FighterView.Create(Roster.All[6], 0); f.Directed = true; vp.AddChild(f); f.Place(Vector3.Zero, .35f);
+        vp.AddChild(new DirectionalLight3D { LightEnergy = 1.6f, RotationDegrees = new(-35, 30, 0) }); for (int n = 0; n < 40; n++) f.Perform(1 / 60f, n / 60f);
+        var cam = new Camera3D { Fov = 30 }; vp.AddChild(cam); float h = f.Def.Scale; cam.LookAtFromPosition(new(0, 1.5f * h, 2.9f), new(0, 1.62f * h, 0)); await Save("unused", 12); vp.GetTexture().GetImage().SavePng($"{_out}/eclipse_raw.png"); vp.QueueFree();
     }
 }

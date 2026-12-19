@@ -35,6 +35,7 @@ void fragment() {
 		c = mix(c, l * palette.rgb * 1.35, palette.a * (1. - .85 * skin));
 	}
 	c = mix(c, mix(vec3(.35, .62, .85), vec3(.9, .98, 1.), dot(c, vec3(.33))), frost);
+	c *= mix(1., .66, smoothstep(.45, 1., dot(c, vec3(.3, .59, .11)))); // white cloth stays below the glow threshold
 	ALBEDO = c;
 	ROUGHNESS = kind == 3 ? .35 : kind == 1 ? .12 : .75;
 	SPECULAR = kind == 3 ? .5 : kind == 1 ? .14 : 0.;

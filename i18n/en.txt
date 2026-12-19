@@ -111,7 +111,7 @@ Tap [c] twice then [a]. Needs 75%, and a guard blocks it.
 While you're being hit, [g] turns into [s] and puts you behind them. You have 4 and they refill over time.
 Recover
 If you get launched, press [j] in the air to regain balance.
-When your health drops below 42%, fill your chakra and keep holding. The world turns grey and you hit harder for 18 seconds.
+When your health drops below 40%, fill your chakra and keep holding. Your aura bursts, and you are faster and hit harder for 18 seconds.
 The portrait button calls your partner to extend the combo or throw a jutsu. Returns after 15 seconds.
 Clash
 If your jutsu meets theirs, tap [a] fast to push it back.
@@ -313,3 +313,64 @@ Hold Guard and tap Assist: your partner takes over and dashes in, even in the mi
 Controller connected
 Controller
 A jump · B throw · X attack · Y chakra · LB assist · RB guard (hold RB + LB: switch) · LT jutsu · RT ultimate · Start pause
+Press any button
+Quit
+Difficulty
+No partner
+Arena
+Choose your fighter
+Choose your partner
+Choose your opponent
+Choose the arena
+Buy
+Stage {0}
+Win streak: {0}
+Draw
+Audio
+Master volume
+Voice volume
+Quality preset
+Low
+Medium
+High
+Ultra
+Custom
+FPS target
+Advanced
+Resolution scale
+Dynamic resolution
+Shadows
+Anti-aliasing
+Bloom & glow
+Anime outlines & rim light
+VFX & particle density
+Arena details & reflections
+Texture quality
+Motion & flash (calm mode)
+Full
+Reduced
+Show FPS counter
+Vibration
+Controller
+Controller test & buttons
+Button remap
+Press the new button for: {0}
+Reset buttons
+Pad layout (change if buttons are mixed up)
+No controller connected
+Controller disconnected
+Support Drive!
+Dash Clash!
+Startup
+Active
+Recovery
+Advantage
+Best damage
+Total damage
+Awakening
+Dusk Fangs
+Rising Umbra
+Void Harvest
+Corona Rush
+Japanese voices: HTS Voice "Mei" and "Takumi" by Nagoya Institute of Technology, MMDAgent Project (CC BY 3.0). Pitch and tone were modified.
+Made with Godot Engine (MIT licence).

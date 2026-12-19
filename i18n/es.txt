@@ -111,7 +111,7 @@ Toca [c] dos veces y luego [a]. Necesita 75% y la defensa lo bloquea.
 Mientras te golpean, [g] pasa a ser [s] y te pone detrás del rival. Tienes 4 y se recargan con el tiempo.
 Recuperarse
 Si sales volando, pulsa [j] en el aire para recuperar el equilibrio.
-Con menos de 42% de vida, llena el chakra y sigue manteniendo. El mundo se vuelve gris y pegas más fuerte durante 18 segundos.
+Con menos de 40% de vida, llena el chakra y sigue manteniendo. Tu aura estalla y eres más rápido y pegas más fuerte durante 18 segundos.
 El botón con retrato llama a tu compañero para alargar el combo o lanzar un jutsu. Vuelve en 15 segundos.
 Choque
 Si tu jutsu choca con el del rival, toca [a] rápido para empujarlo.
@@ -313,3 +313,64 @@ Mantén Defensa y toca Apoyo: tu compañero toma el relevo y entra con impulso, 
 Mando conectado
 Mando
 A saltar · B lanzar · X atacar · Y chakra · LB apoyo · RB guardia (RB + LB: cambio) · LT jutsu · RT definitiva · Start pausa
+Pulsa cualquier botón
+Salir
+Dificultad
+Sin compañero
+Arena
+Elige a tu luchador
+Elige a tu compañero
+Elige a tu rival
+Elige la arena
+Comprar
+Fase {0}
+Racha de victorias: {0}
+Empate
+Audio
+Volumen general
+Volumen de voces
+Calidad gráfica
+Bajo
+Medio
+Alto
+Ultra
+Personalizado
+Objetivo de FPS
+Avanzado
+Escala de resolución
+Resolución dinámica
+Sombras
+Antialiasing
+Resplandor
+Contornos anime y luz de borde
+Densidad de efectos
+Detalles y reflejos de la arena
+Calidad de texturas
+Movimiento y destellos (modo calma)
+Completo
+Reducido
+Mostrar contador de FPS
+Vibración
+Mando
+Prueba del mando y botones
+Reasignar botones
+Pulsa el nuevo botón para: {0}
+Restablecer botones
+Distribución (cámbiala si los botones no coinciden)
+Ningún mando conectado
+Mando desconectado
+¡Impulso de equipo!
+¡Choque de embestidas!
+Arranque
+Activo
+Recuperación
+Ventaja
+Mejor daño
+Daño total
+Despertar
+Colmillos del Ocaso
+Umbra Ascendente
+Cosecha del Vacío
+Embate de la Corona
+Voces japonesas: HTS Voice «Mei» y «Takumi», Nagoya Institute of Technology, MMDAgent Project (CC BY 3.0). Tono modificado.
+Hecho con Godot Engine (licencia MIT).

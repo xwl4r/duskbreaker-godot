@@ -36,7 +36,7 @@ public partial class ParticleField : MultiMeshInstance3D
 
     public void Glow(Vector3 at, float size, Color c, float life = .12f, float grow = 2) => Add(new() { Pos = at, Size = size, Color = c, Life = life, Grow = grow, Shape = Sprite.Glow });
     public void Ring(Vector3 at, float size, Color c, float life = .3f, bool flat = false) => Add(new() { Pos = at, Size = size * .25f, Grow = size * .9f / life, Color = c, Life = life, Shape = Sprite.Ring, Flat = flat });
-    public void Star(Vector3 at, float size, Color c, float life = .14f) => Add(new() { Pos = at, Size = size, Color = c, Life = life, Grow = size * 2, Shape = Sprite.Star, Rot = R(0, 6) });
+    public void Star(Vector3 at, float size, Color c, float life = .14f) => Add(new() { Pos = at, Size = size * .62f, Color = c, Life = life, Grow = size * 2, Shape = Sprite.Star, Rot = R(0, 6) });
 
     public void Sparks(Vector3 at, int n, Color c, float speed, Vector3 bias = default, float life = .35f, float size = .05f, float gravity = 14)
     {
@@ -45,7 +45,7 @@ public partial class ParticleField : MultiMeshInstance3D
 
     public void Smoke(Vector3 at, int n, Color c, float speed = 1.5f, float size = .4f, float life = .6f, float up = .6f, float spread = .3f)
     {
-        n = Scaled(n); for (int i = 0; i < n; i++) { var d = Dir(); Add(new() { Pos = at + d * spread, Vel = d * speed * R(.4f, 1) * new Vector3(1, .35f, 1) + Vector3.Up * up * R(.5f, 1), Color = c with { A = c.A * R(.6f, 1) }, Size = size * R(.6f, 1.2f), Grow = size * 1.5f, Life = life * R(.7f, 1.2f), Drag = 3, Rot = R(0, 6), Spin = R(-1, 1), Shape = Sprite.Smoke }); }
+        n = Scaled(n); for (int i = 0; i < n; i++) { var d = Dir(); Add(new() { Pos = at + d * spread, Vel = d * speed * R(.4f, 1) * new Vector3(1, .35f, 1) + Vector3.Up * up * R(.5f, 1), Color = c with { A = c.A * R(.6f, 1) }, Size = size * R(.6f, 1.2f), Grow = size * 1.5f, Life = life * R(.7f, 1.2f), Drag = 3, Rot = R(0, 6), Spin = R(-1, 1), Shape = Sprite.Smoke }); } // Draw keeps puffs above the floor
     }
 
     public void Shards(Vector3 at, int n, Color c, float speed, Vector3 bias = default, float size = .1f, float life = .7f, Sprite shape = Sprite.Shard)
@@ -82,7 +82,7 @@ public partial class ParticleField : MultiMeshInstance3D
                 var v = p.Vel - fwd * p.Vel.Dot(fwd); float l = v.Length(); x = (l > .01f ? v / l : cb.X) * (p.Size + p.Vel.Length() * p.Stretch) * (1 - t * .5f); y = fwd.Cross(x).Normalized() * p.Size * (1 - t * .6f);
             }
             else { float c = Mathf.Cos(p.Rot) * p.Size, s = Mathf.Sin(p.Rot) * p.Size; if (p.Shape is Sprite.Shard or Sprite.Leaf) { float k = Mathf.Cos(p.Rot * 1.7f + i); x = cb.X * c + cb.Y * s; y = (cb.Y * c - cb.X * s) * (.3f + .7f * Math.Abs(k)); } else { x = cb.X * c + cb.Y * s; y = cb.Y * c - cb.X * s; } }
-            int o = n++ * Stride; float fade = p.Shape is Sprite.Smoke ? (1 - t) : 1 - t * t * t;
+            int o = n++ * Stride; if (p.Shape == Sprite.Smoke) p.Pos.Y = Math.Max(p.Pos.Y, p.Size * .75f); float fade = p.Shape is Sprite.Smoke ? (1 - t) : 1 - t * t * t;
             _buffer[o] = x.X; _buffer[o + 1] = y.X; _buffer[o + 2] = fwd.X * .01f; _buffer[o + 3] = p.Pos.X; _buffer[o + 4] = x.Y; _buffer[o + 5] = y.Y; _buffer[o + 6] = fwd.Y * .01f; _buffer[o + 7] = p.Pos.Y; _buffer[o + 8] = x.Z; _buffer[o + 9] = y.Z; _buffer[o + 10] = fwd.Z * .01f; _buffer[o + 11] = p.Pos.Z;
             _buffer[o + 12] = p.Color.R; _buffer[o + 13] = p.Color.G; _buffer[o + 14] = p.Color.B; _buffer[o + 15] = p.Color.A * fade; _buffer[o + 16] = t; _buffer[o + 17] = (float)p.Shape; _buffer[o + 18] = i * .137f % 1; i++;
         }

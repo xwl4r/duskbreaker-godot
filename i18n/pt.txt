@@ -111,7 +111,7 @@ Toque [c] duas vezes e depois [a]. Precisa de 75%, e a defesa bloqueia.
 Enquanto apanha, [g] vira [s] e coloca você atrás do rival. São 4, e voltam com o tempo.
 Recuperar
 Se for lançado, aperte [j] no ar para recuperar o equilíbrio.
-Com menos de 42% de vida, encha o chakra e continue segurando. O mundo fica cinza e você bate mais forte por 18 segundos.
+Com menos de 40% de vida, encha o chakra e continue segurando. Sua aura explode e você fica mais rápido e bate mais forte por 18 segundos.
 O botão com retrato chama seu parceiro para estender o combo ou lançar um jutsu. Volta em 15 segundos.
 Choque
 Se o seu jutsu encontrar o do rival, toque [a] rápido para empurrar.
@@ -313,3 +313,64 @@ Segure Defesa e toque Apoio: seu parceiro assume e avança, mesmo no meio de um 
 Controle conectado
 Controle
 A pular · B arremessar · X atacar · Y chakra · LB apoio · RB defesa (RB + LB: troca) · LT jutsu · RT supremo · Start pausa
+Pressione qualquer botão
+Sair
+Dificuldade
+Sem parceiro
+Arena
+Escolha seu lutador
+Escolha seu parceiro
+Escolha seu oponente
+Escolha a arena
+Comprar
+Fase {0}
+Sequência de vitórias: {0}
+Empate
+Áudio
+Volume geral
+Volume das vozes
+Qualidade gráfica
+Baixo
+Médio
+Alto
+Ultra
+Personalizado
+Meta de FPS
+Avançado
+Escala de resolução
+Resolução dinâmica
+Sombras
+Antisserrilhado
+Brilho
+Contornos de anime e luz de borda
+Densidade de efeitos
+Detalhes e reflexos da arena
+Qualidade das texturas
+Movimento e flashes (modo calmo)
+Completo
+Reduzido
+Mostrar contador de FPS
+Vibração
+Controle
+Teste do controle e botões
+Remapear botões
+Pressione o novo botão para: {0}
+Restaurar botões
+Layout (mude se os botões estiverem trocados)
+Nenhum controle conectado
+Controle desconectado
+Impulso de equipe!
+Choque de investidas!
+Início
+Ativo
+Recuperação
+Vantagem
+Melhor dano
+Dano total
+Despertar
+Presas do Crepúsculo
+Umbra Ascendente
+Colheita do Vazio
+Investida da Coroa
+Vozes japonesas: HTS Voice "Mei" e "Takumi", Nagoya Institute of Technology, MMDAgent Project (CC BY 3.0). Tom modificado.
+Feito com Godot Engine (licença MIT).

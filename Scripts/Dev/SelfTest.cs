@@ -1,8 +1,13 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Text.RegularExpressions;
 using Duskbreaker.Anim;
+using Duskbreaker.Audio;
 using Duskbreaker.Combat;
+using Duskbreaker.Core;
+using Duskbreaker.Meta;
+using Duskbreaker.Settings;
 using Godot;
 
 namespace Duskbreaker.Dev;
@@ -19,7 +24,7 @@ public partial class SelfTest : Node
     {
         try
         {
-            Data(); Routes(); DashCancel(); Defence(); Mobility(); Teams(); Ultimates(); Determinism(); Matches();
+            Assets(); Text(); Progress(); Data(); Routes(); DashCancel(); Defence(); Mobility(); Teams(); Ultimates(); Determinism(); Matches();
         }
         catch (Exception e) { _failed++; GD.PrintErr(e.ToString()); }
         GD.Print($"selftest: {_passed} passed, {_failed} failed"); GetTree().Quit(Math.Min(_failed, 100));
@@ -30,6 +35,57 @@ public partial class SelfTest : Node
     private static void Run(CombatWorld w, int n, InputFrame a = default, InputFrame b = default) { for (int i = 0; i < n; i++) w.Step(a with { Pressed = i == 0 ? a.Pressed : 0 }, b with { Pressed = i == 0 ? b.Pressed : 0 }); }
     private static void Near(CombatWorld w, float gap = 1.6f) { w.Teams[0].Active.Reset(new(0, 0, -gap / 2), 0); w.Teams[1].Active.Reset(new(0, 0, gap / 2), Mathf.Pi); }
     private static int Count(CombatWorld w, EvKind k) => w.Events.Count(e => e.Kind == k);
+
+    private static IEnumerable<string> Files(string dir, string ext)
+    {
+        foreach (var f in DirAccess.GetFilesAt(dir)) if (f.EndsWith(ext)) yield return $"{dir}/{f}";
+        foreach (var d in DirAccess.GetDirectoriesAt(dir)) foreach (var f in Files($"{dir}/{d}", ext)) yield return f;
+    }
+
+    /// <summary>Every model, sound, shader and scene must load.</summary>
+    private void Assets()
+    {
+        foreach (var d in Roster.All)
+        {
+            var m = GD.Load<PackedScene>(d.Model)?.Instantiate(); Check(m != null && m.FindChildren("*", "Skeleton3D", true, false).Count == 1 && m.FindChildren("*", "MeshInstance3D", true, false).Count > 0, $"{d.English} GLB has a skeleton and meshes"); m?.Free();
+            var clips = Files($"res://audio/vo/{d.Id}", ".ogg").ToArray(); Check(clips.Length == 18, $"{d.English} has 18 voice clips, found {clips.Length}"); foreach (var c in clips) Check(GD.Load<AudioStream>(c)?.GetLength() > .1, c);
+        }
+        Check(SfxManager.Catalog.Length == 41, "41 sound banks"); foreach (var (bank, takes) in SfxManager.Catalog) { for (int i = 1; i <= takes; i++) Check(GD.Load<AudioStream>(SfxManager.Path(bank, i))?.GetLength() > .01, $"sound {bank}_{i}"); Check(!FileAccess.FileExists(SfxManager.Path(bank, takes + 1)), $"every take of {bank} is used"); }
+        foreach (var t in new[] { "menu", "battle1", "battle2", "boss" }) Check(GD.Load<AudioStream>($"res://audio/music/{t}.mp3")?.GetLength() > 20, $"music {t}");
+        foreach (var s in Files("res://Shaders", ".gdshader")) Check(GD.Load<Shader>(s) is { } sh && sh.GetShaderUniformList() is not null, s);
+        foreach (var s in Files("res://Scenes", ".tscn")) Check(GD.Load<PackedScene>(s)?.CanInstantiate() == true, s);
+        foreach (var b in new[] { "Master", "Music", "SFX", "Voice" }) Check(AudioServer.GetBusIndex(b) >= 0, $"audio bus {b}");
+    }
+
+    /// <summary>All 15 languages are complete, keep the same placeholders and button marks, and cover every key the code names.</summary>
+    private void Text()
+    {
+        var keys = Loc.Keys; Check(Loc.Languages.Length == 15, "15 languages"); Check(keys.Distinct().Count() == keys.Length, "interface keys are unique"); var en = Loc.Lines("en");
+        static string Marks(string s) => string.Join(' ', Regex.Matches(s, @"\{\d\}").Select(m => m.Value).OrderBy(x => x));
+        foreach (var (code, _) in Loc.Languages)
+        {
+            var own = Loc.Lines(code); Check(own.Length == keys.Length, $"{code}: {own.Length} lines for {keys.Length} keys"); if (own.Length != keys.Length) continue;
+            for (int i = 0; i < keys.Length; i++) { Check(own[i].Trim().Length > 0, $"{code}/{keys[i]} is empty"); Check(Marks(own[i]) == Marks(en[i]), $"{code}/{keys[i]} placeholders differ from English"); }
+        }
+        var known = keys.ToHashSet(); if (!OS.HasFeature("editor")) return;
+        foreach (var f in Files("res://Scripts", ".cs")) foreach (Match m in Regex.Matches(FileAccess.GetFileAsString(f), @"Loc\.T\(""(\w+)""")) Check(known.Contains(m.Groups[1].Value), $"{f} uses unknown text key {m.Groups[1].Value}");
+        foreach (var d in Roster.All) Check(known.Contains(d.NameKey), $"name of {d.English}"); foreach (var m in SaveGame.Missions) Check(known.Contains(m.Key), $"mission {m.Key}"); for (int i = 0; i < 6; i++) Check(known.Contains($"nr{i}"), $"rank title {i}");
+    }
+
+    /// <summary>Levels, shop, missions, cards, save file. Works on a copy: the player's own file is put back.</summary>
+    private void Progress()
+    {
+        const string path = "user://save.json"; string? mine = FileAccess.FileExists(path) ? FileAccess.GetFileAsString(path) : null;
+        try
+        {
+            Check(SaveGame.LevelOf(79).Level == 1 && SaveGame.LevelOf(80) == (2, 0, 120), "level thresholds"); SaveGame.Xp = SaveGame.Shards = 0; SaveGame.EclipseUnlocked = false; Check(!SaveGame.Unlocked(FighterDef.EclipseIndex) && !SaveGame.Buy(0, 1), "nothing is free");
+            var stats = new MatchStats { Parries = 3 }; var r = SaveGame.Settle(new(true, stats, 1, true, 0, true)); Check(r.MissionsDone.Count >= 1 && SaveGame.Active.Distinct().Count() == 3, "a finished mission is paid and replaced"); Check(SaveGame.Unlocked(FighterDef.EclipseIndex) && SaveGame.Owns(0, 4), "winning the tournament unlocks Eclipse and the shadow colours");
+            SaveGame.Shards = 5000; Check(SaveGame.Buy(0, 1) && SaveGame.Owns(0, 1) && SaveGame.Shards < 5000, "buying colours"); var before = (SaveGame.Xp, SaveGame.Shards, SaveGame.Titles); SaveGame.Xp = SaveGame.Shards = SaveGame.Titles = 0; SaveGame.Palettes = new int[7]; SaveGame.Load(); Check(before == (SaveGame.Xp, SaveGame.Shards, SaveGame.Titles) && SaveGame.Owns(0, 1), "the save file round trip");
+            using (var f = FileAccess.Open(path, FileAccess.ModeFlags.Write)) f.StoreString("{broken"); SaveGame.Load(); Check(FileAccess.FileExists("user://save.broken.json"), "a damaged save is kept aside");
+        }
+        finally { if (mine == null) DirAccess.RemoveAbsolute(path); else { using var f = FileAccess.Open(path, FileAccess.ModeFlags.Write); f.StoreString(mine); } }
+        var held = new List<int>(); for (int n = 0; n < 10; n++) { var three = Cards.Draw(held, new Random(n)); Check(three.Distinct().Count() == three.Length && three.Length > 0, "upgrade cards offered are different"); held.Add(three[0]); } for (int c = 0; c < Cards.Count; c++) { var b = new BuffSet(); Cards.Apply(c, b); }
+    }
 
     private void Data()
     {

@@ -111,7 +111,7 @@ Ketuk [c] dua kali lalu [a]. Butuh 75%, dan bisa ditahan.
 Saat dipukul, [g] berubah jadi [s] dan memindahkanmu ke belakang lawan. Ada 4 dan terisi lagi seiring waktu.
 Pulih
 Kalau terlempar, tekan [j] di udara untuk seimbang lagi.
-Saat darah di bawah 42%, isi cakra dan terus tahan. Dunia jadi kelabu dan pukulanmu lebih kuat selama 18 detik.
+Saat darah di bawah 40%, isi cakra dan terus tahan. Auramu meledak; kamu lebih cepat dan pukulanmu lebih kuat selama 18 detik.
 Tombol potret memanggil rekan untuk meneruskan kombo atau melempar jutsu. Kembali setelah 15 detik.
 Adu jutsu
 Kalau jutsumu bertemu jutsu lawan, ketuk [a] cepat untuk mendorongnya.
@@ -313,3 +313,64 @@ Tahan Tahan lalu ketuk Bantuan: rekanmu mengambil alih dan melesat masuk, bahkan
 Kontroler terhubung
 Kontroler
 A lompat · B lempar · X serang · Y cakra · LB bantuan · RB tahan (RB + LB: ganti) · LT jutsu · RT pamungkas · Start jeda
+Tekan tombol apa saja
+Keluar
+Kesulitan
+Tanpa rekan
+Arena
+Pilih petarungmu
+Pilih rekanmu
+Pilih lawanmu
+Pilih arena
+Beli
+Babak {0}
+Kemenangan beruntun: {0}
+Seri
+Audio
+Volume utama
+Volume suara karakter
+Preset kualitas
+Rendah
+Sedang
+Tinggi
+Ultra
+Kustom
+Target FPS
+Lanjutan
+Skala resolusi
+Resolusi dinamis
+Bayangan
+Anti-aliasing
+Cahaya bloom
+Garis anime & cahaya tepi
+Kepadatan efek
+Detail arena & pantulan
+Kualitas tekstur
+Gerakan & kilat (mode tenang)
+Penuh
+Dikurangi
+Tampilkan penghitung FPS
+Getaran
+Pengontrol
+Uji pengontrol & tombol
+Ubah tombol
+Tekan tombol baru untuk: {0}
+Atur ulang tombol
+Tata letak (ganti bila tombol tertukar)
+Tidak ada pengontrol
+Pengontrol terputus
+Dorongan Tim!
+Bentrokan Terjangan!
+Awal serangan
+Aktif
+Pemulihan
+Keunggulan
+Kerusakan terbaik
+Total kerusakan
+Kebangkitan
+Taring Senja
+Bayangan Naik
+Panen Kehampaan
+Serbuan Korona
+Suara Jepang: HTS Voice "Mei" dan "Takumi", Nagoya Institute of Technology, MMDAgent Project (CC BY 3.0). Nada diubah.
+Dibuat dengan Godot Engine (lisensi MIT).
