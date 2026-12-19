@@ -66,8 +66,8 @@ public partial class AfterimagePool : Node3D
             var mat = Res.Mat("Characters/afterimage"); AddChild(rig); var m = new MeshInstance3D { Mesh = _source.Mesh, Skin = _source.Skin, MaterialOverride = mat, CastShadow = GeometryInstance3D.ShadowCastingSetting.Off, ExtraCullMargin = 1.5f }; rig.AddChild(m); m.Skeleton = m.GetPathTo(rig); _pool.Add(new Ghost { Rig = rig, Mat = mat });
         }
         var g = _pool[_next++ % _pool.Count]; g.Left = life; g.Rig.GlobalTransform = _rig.GlobalTransform; for (int i = 0; i < RigData.Bones; i++) { g.Rig.SetBonePosePosition(i, _rig.GetBonePosePosition(i)); g.Rig.SetBonePoseRotation(i, _rig.GetBonePoseRotation(i)); }
-        g.Mat.Set("tint", tint ?? _tint); g.Rig.Visible = true;
+        g.Mat.Param("tint", tint ?? _tint); g.Rig.Visible = true;
     }
 
-    public void Advance(float delta) { foreach (var g in _pool) { if (g.Left <= 0) continue; g.Left -= delta; g.Rig.Visible = g.Left > 0; g.Mat.Set("fade", Mathf.Clamp(g.Left / .26f, 0, 1)); } }
+    public void Advance(float delta) { foreach (var g in _pool) { if (g.Left <= 0) continue; g.Left -= delta; g.Rig.Visible = g.Left > 0; g.Mat.Param("fade", Mathf.Clamp(g.Left / .26f, 0, 1)); } }
 }

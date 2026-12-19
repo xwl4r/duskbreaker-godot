@@ -26,6 +26,7 @@ public partial class Shots : Node
             if (args.Contains("arenas")) await Arenas4();
             if (args.Contains("fighters")) await Fighters();
             if (args.Contains("idles")) await Idles();
+            foreach (var a in args.Where(a => a.StartsWith("ult="))) await Ultimate(int.Parse(a[4..]));
             GD.Print("shots done");
         }
         catch (Exception e) { GD.PrintErr(e); }
@@ -78,5 +79,24 @@ public partial class Shots : Node
             _cam.LookAtFromPosition(new(0, 1.25f, -6.2f), new(0, 1, 0)); await Save($"fighter_{d.Id}", 8); foreach (var v in all) v.QueueFree();
         }
         a.QueueFree(); await Save("_", 2);
+    }
+
+    /// <summary>Steps one ultimate at 30 fps and saves a still every half second, tiled by the caller.</summary>
+    private async Task Ultimate(int index)
+    {
+        AddChild(new Audio.SfxManager()); AddChild(new Audio.VoiceManager()); AddChild(new Audio.MusicManager());
+        var a = LoadArena(index % 4); AddChild(a); var def = Roster.All[index]; var foe = Roster.All[(index + 1) % 6]; var world = new CombatWorld(1, def, null, foe, null);
+        FighterView A = FighterView.Create(def, 0), V = FighterView.Create(foe, 0); foreach (var v in new[] { A, V }) { v.Directed = true; AddChild(v); v.SetMood(a.Mood); }
+        var vfx = new Vfx.VfxDirector(world, a, _ => A); AddChild(vfx); var screen = new Vfx.ScreenFx(); AddChild(screen); _cam.Current = true;
+        var u = GD.Load<PackedScene>(Ultimates.UltimateScene.PathOf(def)).Instantiate<Ultimates.UltimateScene>(); AddChild(u); u.Begin(A, V, a, vfx, screen, 0); int length = CombatWorld.CineLength(def), n = 0;
+        // run in real time: GPU particles and shader clocks follow the wall clock
+        float t = 0; double last = Time.GetTicksUsec() / 1e6; float next = .3f; double worst = 0, sum = 0; int frames = 0;
+        while (t * 60 < length - 1)
+        {
+            await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame); double now = Time.GetTicksUsec() / 1e6; float dt = (float)Math.Min(.05, now - last); if (frames > 5) { worst = Math.Max(worst, now - last); sum += now - last; } frames++; last = now; t += dt; u.Advance(t, dt); vfx.Show(1, dt);
+            if (t < next) continue;
+            next += .52f; await ToSignal(RenderingServer.Singleton, RenderingServer.SignalName.FramePostDraw); var img = GetViewport().GetTexture().GetImage(); img.Resize(640, 360); img.SavePng($"{_out}/ult{index}_{n++:00}.png"); last = Time.GetTicksUsec() / 1e6;
+        }
+        GD.Print($"ult {def.English}: {n} stills, {frames} frames"); u.End(); foreach (var x in new Node[] { A, V, vfx, screen, a }) x.QueueFree(); await Save("_", 2);
     }
 }

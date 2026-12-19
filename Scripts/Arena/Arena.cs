@@ -63,7 +63,7 @@ public partial class Arena : Node3D
         // camera-side light for the fighters only (layer 2), so faces read when the key is behind them
         FighterFill = new DirectionalLight3D { LightColor = Mood.Light.Lerp(Colors.White, .4f), LightEnergy = .3f, ShadowEnabled = false, LightCullMask = 2, SkyMode = DirectionalLight3D.SkyModeEnum.LightOnly }; AddChild(FighterFill);
 
-        _surface = Res.Mat("Arena/arena_toon", ("shade_tint", Mood.Shade), ("rim_color", Mood.Rim)); _ground = Res.Mat("Arena/arena_ground", Mood.Ground); _ground.Set("shade_tint", Mood.Shade);
+        _surface = Res.Mat("Arena/arena_toon", ("shade_tint", Mood.Shade), ("rim_color", Mood.Rim)); _ground = Res.Mat("Arena/arena_ground", Mood.Ground); _ground.Param("shade_tint", Mood.Shade);
         var floor = new MeshInstance3D { Name = "Ground", Mesh = new PlaneMesh { Size = Vector2.One * 260, SubdivideWidth = 8, SubdivideDepth = 8 }, MaterialOverride = _ground, CastShadow = GeometryInstance3D.ShadowCastingSetting.Off };
         floor.Visible = Kind != ArenaKind.MoonlitLake; AddChild(floor); // the lake is fought on the water itself
         _details = new Node3D { Name = "Details" }; AddChild(_details);
@@ -78,14 +78,14 @@ public partial class Arena : Node3D
 
     private void Apply()
     {
-        int d = GraphicsSettings.ArenaDetail; _details.Visible = d > 0; _surface.Set("detail", d == 0 ? 0f : 1f); _ground.Set("detail", d == 0 ? 0f : 1f); Key.ShadowEnabled = GraphicsSettings.Shadows > 0;
+        int d = GraphicsSettings.ArenaDetail; _details.Visible = d > 0; _surface.Param("detail", d == 0 ? 0f : 1f); _ground.Param("detail", d == 0 ? 0f : 1f); Key.ShadowEnabled = GraphicsSettings.Shadows > 0;
         var e = World.Environment; e.GlowEnabled = GraphicsSettings.Bloom > 0; e.GlowIntensity = GraphicsSettings.Bloom == 2 ? .75f : .5f; e.GlowStrength = 1; e.GlowBloom = .02f; e.GlowHdrThreshold = 1.15f; e.GlowBlendMode = Godot.Environment.GlowBlendModeEnum.Additive;
         for (int i = 0; i < 7; i++) e.SetGlowLevel(i, i switch { 1 => .6f, 2 => 1, 3 => GraphicsSettings.Bloom == 2 ? .8f : 0, 4 => GraphicsSettings.Bloom == 2 ? .5f : 0, _ => 0 });
         if (_water == null) return;
-        _water.Set("detail", d == 0 ? 0f : 1f); _water.Set("mirror_amount", d == 2 ? .85f : 0f);
+        _water.Param("detail", d == 0 ? 0f : 1f); _water.Param("mirror_amount", d == 2 ? .85f : 0f);
         if (d == 2 && _mirror == null)
         {
-            _mirror = new SubViewport { Size = new(640, 360), RenderTargetUpdateMode = SubViewport.UpdateMode.WhenVisible, World3D = GetWorld3D(), Msaa3D = Viewport.Msaa.Disabled, PositionalShadowAtlasSize = 0 }; AddChild(_mirror); _mirrorCam = new Camera3D { CullMask = ~(1u << 9), Current = true }; _mirror.AddChild(_mirrorCam); _water.Set("mirror", _mirror.GetTexture());
+            _mirror = new SubViewport { Size = new(640, 360), RenderTargetUpdateMode = SubViewport.UpdateMode.WhenVisible, World3D = GetWorld3D(), Msaa3D = Viewport.Msaa.Disabled, PositionalShadowAtlasSize = 0 }; AddChild(_mirror); _mirrorCam = new Camera3D { CullMask = ~(1u << 9), Current = true }; _mirror.AddChild(_mirrorCam); _water.Param("mirror", _mirror.GetTexture());
         }
         if (_mirror != null) _mirror.RenderTargetUpdateMode = d == 2 ? SubViewport.UpdateMode.Always : SubViewport.UpdateMode.Disabled;
     }
@@ -96,7 +96,7 @@ public partial class Arena : Node3D
         var back = cam.GlobalBasis.Z; FighterFill.GlobalBasis = Basis.LookingAt(-(back + new Vector3(0, .55f, 0) + cam.GlobalBasis.X * .35f).Normalized());
         if (_water == null) return;
         for (int i = 0; i < 8; i++) if (_ripples[i].W > 0) { _ripples[i].Z += (float)delta; if (_ripples[i].Z > 3) _ripples[i].W = 0; }
-        _water.Set("ripples", _ripples);
+        _water.Param("ripples", _ripples);
         if (_mirrorCam != null && GraphicsSettings.ArenaDetail == 2)
         {
             // the camera mirrored under the water plane; the image comes out flipped sideways, which the shader undoes

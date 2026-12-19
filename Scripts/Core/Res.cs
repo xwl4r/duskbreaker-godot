@@ -14,6 +14,7 @@ public static class Res
         var m = new ShaderMaterial { Shader = Shader(shader) }; foreach (var (k, v) in values) m.SetShaderParameter(k, v); return m;
     }
 
-    public static void Set(this ShaderMaterial m, string key, Variant value) => m.SetShaderParameter(key, value);
+    /// <summary>Not called Set: GodotObject.Set would win overload resolution and silently do nothing.</summary>
+    public static void Param(this ShaderMaterial m, string key, Variant value) => m.SetShaderParameter(key, value);
     public static Vector3 Rgb(this Color c) => new(c.R, c.G, c.B);
 }

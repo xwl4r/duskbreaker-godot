@@ -73,17 +73,19 @@ public partial class FighterView : Node3D
 
     private void ApplyGraphics()
     {
-        Toon.NextPass = GraphicsSettings.Outlines ? Ink : null; Toon.Set("rim_strength", GraphicsSettings.Outlines ? 1f : 0f); bool soft = GraphicsSettings.Shadows == 0; _blob.Visible = soft;
+        Toon.NextPass = GraphicsSettings.Outlines ? Ink : null; Toon.Param("rim_strength", GraphicsSettings.Outlines ? 1f : 0f); bool soft = GraphicsSettings.Shadows == 0; _blob.Visible = soft;
         foreach (var m in new[] { _body, _face }) m.CastShadow = soft ? GeometryInstance3D.ShadowCastingSetting.Off : GeometryInstance3D.ShadowCastingSetting.On;
     }
 
-    public void SetMood(Arenas.ArenaMood mood) { Toon.Set("shade_tint", mood.Shade.Lerp(new Color(.72f, .62f, .74f), .45f)); Toon.Set("rim_color", mood.Rim); Ink.Set("ink", mood.Ink); }
+    public void SetMood(Arenas.ArenaMood mood) { Toon.Param("shade_tint", mood.Shade.Lerp(new Color(.72f, .62f, .74f), .45f)); Toon.Param("rim_color", mood.Rim); Ink.Param("ink", mood.Ink); }
 
     public Vector3 Chest => _skeleton.GlobalTransform * _skeleton.GetBoneGlobalPose(_bone[RigData.Chest]).Origin + new Vector3(0, .1f, 0);
     public Transform3D Bone(int b) => _skeleton.GlobalTransform * _skeleton.GetBoneGlobalPose(_bone[b]);
     public Vector3 WeaponTip => Bone(RigData.HandR) * new Vector3(0, .14f, .94f);
     public AfterimagePool Ghosts => _ghosts;
-    public Mesh BodyMesh => _body.Mesh;
+    public MeshInstance3D[] Meshes => new[] { _body, _face };
+    /// <summary>Set to walk in place through the run cycle during a cinematic.</summary>
+    public float? WalkPhase;
 
     /// <summary>Stores the pose of a finished tick; rendering blends from the previous one.</summary>
     public void Capture()
@@ -110,7 +112,7 @@ public partial class FighterView : Node3D
         _actorAccum += delta * 60; int steps = 0;
         while (_actorAccum >= 1 && steps++ < 8)
         {
-            _actorAccum -= 1; _actorFrame++; if (_actor.Playing) _actor.Sequence(_actorFrame, 1); else _actor.Toward(_actor.Idle(Def.IdlePose, time, 0), 10);
+            _actorAccum -= 1; _actorFrame++; if (WalkPhase is { } p) _actor.Toward(_actor.Run(Def.IdlePose, p, 0, 0, true, false, Def.Blade), 9); else if (_actor.Playing) _actor.Sequence(_actorFrame, 1); else _actor.Toward(_actor.Idle(Def.IdlePose, time, 0), 10);
             _actor.Solve(default, 0, grounded, wind, 0, time, 0, 0); _to.CopyTo(_from, 0); _actor.Local.CopyTo(_to, 0); _hipFrom = _hipTo; _hipTo = _actor.HipPos;
         }
         Show(Math.Min(1, _actorAccum), delta);
@@ -123,8 +125,8 @@ public partial class FighterView : Node3D
         Position = _posFrom.Lerp(_posTo, alpha); Rotation = new(0, Mathf.LerpAngle(_yawFrom, _yawTo, alpha), 0);
         if (s is { Hitstop: > 0, Flash: > 0 }) Position += new Vector3(Mathf.Sin(s.Frame * 9 + s.Hitstop * 2.4f), 0, Mathf.Cos(s.Hitstop * 2.4f)) * .045f * GraphicsSettings.Motion;
         for (int i = 0; i < RigData.Bones; i++) _skeleton.SetBonePoseRotation(_bone[i], _from[i].Slerp(_to[i], alpha)); _skeleton.SetBonePosePosition(_bone[0], _hipFrom.Lerp(_hipTo, alpha));
-        _flash = s is { Flash: > 0 } ? 1 : Mathf.MoveToward(_flash, 0, delta * 11); Toon.Set("flash", _flash * (GraphicsSettings.Calm ? .25f : .8f));
-        _awaken = Mathf.MoveToward(_awaken, s?.Team.Awakened == true ? 1 : 0, delta * 2); Toon.Set("awaken", _awaken); Ink.Set("glow", Element.Rgb() * _awaken * .5f);
+        _flash = s is { Flash: > 0 } ? 1 : Mathf.MoveToward(_flash, 0, delta * 11); Toon.Param("flash", _flash * (GraphicsSettings.Calm ? .25f : .8f));
+        _awaken = Mathf.MoveToward(_awaken, s?.Team.Awakened == true ? 1 : 0, delta * 2); Toon.Param("awaken", _awaken); Ink.Param("glow", Element.Rgb() * _awaken * .5f);
         Faces(s, delta); Shields(s, delta);
         if (s != null) Trails(s);
         _trail.Advance(delta); _trail2.Advance(delta); _ghosts.Advance(delta);
@@ -144,8 +146,8 @@ public partial class FighterView : Node3D
     {
         bool up = s?.State is FighterState.Guard; _shieldAlpha = Mathf.MoveToward(_shieldAlpha, up ? 1 : 0, delta * (up ? 12 : 5)); _shieldHit = Mathf.MoveToward(_shieldHit, 0, delta * 5); _gold = Mathf.MoveToward(_gold, 0, delta * 2.2f); _shieldBurst = Mathf.MoveToward(_shieldBurst, 1, delta * 1.7f);
         bool burst = _shieldBurst < 1; _shield.Visible = _shieldAlpha > .01f || burst || _gold > 0;
-        if (_shield.Visible) { _shieldMat.Set("health", burst ? 0f : (s?.Guard ?? 100) / 100f); _shieldMat.Set("hit", _shieldHit); _shieldMat.Set("burst", burst ? _shieldBurst : 0f); _shieldMat.Set("gold", _gold); _shieldMat.Set("alpha", burst ? 1 : Math.Max(_shieldAlpha * .85f, _gold)); _shield.Scale = Vector3.One * (1 + _shieldHit * .04f + _gold * .12f); }
-        float aura = s == null ? AuraPower : s.State is FighterState.Charge or FighterState.AwakenCut ? 1 : s.State == FighterState.UltimateRush ? .9f : s.Team.Awakened ? .42f : s.State == FighterState.ChakraDash ? .6f : 0; _auraPower = Mathf.Lerp(_auraPower, aura, Math.Min(1, delta * 9)); _aura.Visible = _auraPower > .02f; _auraMat.Set("power", _auraPower);
+        if (_shield.Visible) { _shieldMat.Param("health", burst ? 0f : (s?.Guard ?? 100) / 100f); _shieldMat.Param("hit", _shieldHit); _shieldMat.Param("burst", burst ? _shieldBurst : 0f); _shieldMat.Param("gold", _gold); _shieldMat.Param("alpha", burst ? 1 : Math.Max(_shieldAlpha * .85f, _gold)); _shield.Scale = Vector3.One * (1 + _shieldHit * .04f + _gold * .12f); }
+        float aura = s == null ? AuraPower : s.State is FighterState.Charge or FighterState.AwakenCut ? 1 : s.State == FighterState.UltimateRush ? .9f : s.Team.Awakened ? .42f : s.State == FighterState.ChakraDash ? .6f : 0; _auraPower = Mathf.Lerp(_auraPower, aura, Math.Min(1, delta * 9)); _aura.Visible = _auraPower > .02f; _auraMat.Param("power", _auraPower);
     }
 
     /// <summary>Aura level while a cinematic directs the fighter.</summary>

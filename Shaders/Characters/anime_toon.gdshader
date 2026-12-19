@@ -36,8 +36,8 @@ void fragment() {
 	}
 	c = mix(c, mix(vec3(.35, .62, .85), vec3(.9, .98, 1.), dot(c, vec3(.33))), frost);
 	ALBEDO = c;
-	ROUGHNESS = kind == 3 ? .35 : kind == 1 ? .3 : .75;
-	SPECULAR = kind == 0 ? .12 : .6;
+	ROUGHNESS = kind == 3 ? .35 : kind == 1 ? .12 : .75;
+	SPECULAR = kind == 3 ? .5 : kind == 1 ? .14 : 0.;
 	float fres = pow(1. - clamp(dot(NORMAL, VIEW), 0., 1.), 3.);
 	float band = smoothstep(.28, .42, fres);
 	vec3 up = (INV_VIEW_MATRIX * vec4(NORMAL, 0.)).xyz;

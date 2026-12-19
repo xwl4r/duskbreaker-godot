@@ -13,6 +13,6 @@ void fragment() {
 	else if (s == 4) { float rr = .92, th = .16 * (1. - age) + .01; a = smoothstep(th, th * .35, abs(r - rr + th)); c = mix(c, vec3(1.), .35); }
 	else if (s == 5) { float an = atan(p.y, p.x) + data.z * 6.3, sp = pow(abs(cos(an * 2.5)), 9.) * .8 + pow(abs(cos(an * 4. + 1.)), 16.) * .45 + .16; a = smoothstep(sp, sp * .55, r); c = mix(c, vec3(1.), smoothstep(sp * .8, .0, r)); }
 	else if (s == 6) { float w = .42 * sin(3.1416 * clamp(p.x * .5 + .5, 0., 1.)); a = step(abs(p.y + .12 * p.x * p.x), w); c *= .75 + .4 * step(0., p.y); add = 0.; }
-	else { float w = .5 * (1. - p.x * p.x) * (1. - age * .6); float n = vnoise(vec2(p.x * 3. + data.z * 9., p.y * 12.)); a = smoothstep(0., .12, w - abs(p.y) - n * .18); c = mix(c, vec3(1.), smoothstep(.1, .34, w - abs(p.y)) * .85); }
+	else { float w = .2 * (1. - p.x * p.x) * (1. - age * .8); float n = vnoise(vec2(p.x * 3. + data.z * 9., p.y * 12.)); a = smoothstep(0., .05, w - abs(p.y) - n * .07); c = mix(c, vec3(1.), smoothstep(.04, .14, w - abs(p.y)) * .85); }
 	a *= col.a * near_fade; ALBEDO = c * a; ALPHA = a * (1. - add);
 }
