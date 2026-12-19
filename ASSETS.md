@@ -15,6 +15,9 @@
 Source files live in `models/src/` (mocap in `models/src/mocap/`, read by `models/mocap.py`) (not committed). `python models/conv.py <fighter id>` rebuilds that fighter's entry in bodies.js (needs Blender 5.2 for the hair reduction).
 
 ## Made for this project (no outside material)
+
+`tools/music.py`, `tools/emblem.py` and the `models/` scripts named on this page belong to the earlier web version, `xwl4r/nizal-al-shafaq`; this repository holds only their results.
+
 | Used for | Made by | How to rebuild |
 | --- | --- | --- |
 | Music: `audio/music/{menu,battle1,battle2,boss}.mp3` (exact loops) | Synthesised from sine and saw waves and noise by `tools/music.py` (numpy, scipy, ffmpeg with libmp3lame). Melodies and arrangements are original, written for this game. | `python tools/music.py` |

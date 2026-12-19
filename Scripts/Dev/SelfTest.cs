@@ -5,6 +5,7 @@ using System.Text.RegularExpressions;
 using Duskbreaker.Anim;
 using Duskbreaker.Audio;
 using Duskbreaker.Combat;
+using Duskbreaker.Controls;
 using Duskbreaker.Core;
 using Duskbreaker.Meta;
 using Duskbreaker.Settings;
@@ -20,11 +21,11 @@ public partial class SelfTest : Node
 
     private void Check(bool ok, string what) { if (ok) _passed++; else { _failed++; GD.PrintErr("FAIL  " + what); } }
 
-    public override void _Ready()
+    public override async void _Ready()
     {
         try
         {
-            Assets(); Text(); Progress(); Data(); Routes(); DashCancel(); Defence(); Mobility(); Teams(); Ultimates(); Determinism(); Matches();
+            Assets(); Text(); Progress(); Data(); Routes(); DashCancel(); Defence(); Mobility(); Teams(); Ultimates(); Determinism(); Matches(); await Controller();
         }
         catch (Exception e) { _failed++; GD.PrintErr(e.ToString()); }
         GD.Print($"selftest: {_passed} passed, {_failed} failed"); GetTree().Quit(Math.Min(_failed, 100));
@@ -70,6 +71,20 @@ public partial class SelfTest : Node
         var known = keys.ToHashSet(); if (!OS.HasFeature("editor")) return;
         foreach (var f in Files("res://Scripts", ".cs")) foreach (Match m in Regex.Matches(FileAccess.GetFileAsString(f), @"Loc\.T\(""(\w+)""")) Check(known.Contains(m.Groups[1].Value), $"{f} uses unknown text key {m.Groups[1].Value}");
         foreach (var d in Roster.All) Check(known.Contains(d.NameKey), $"name of {d.English}"); foreach (var m in SaveGame.Missions) Check(known.Contains(m.Key), $"mission {m.Key}"); for (int i = 0; i < 6; i++) Check(known.Contains($"nr{i}"), $"rank title {i}");
+    }
+
+    /// <summary>A made-up controller: analog and digital triggers, both trigger ranges, D-pad, stick, remap, device switching.</summary>
+    private async System.Threading.Tasks.Task Controller()
+    {
+        var r = new InputRouter(); AddChild(r); InputRouter.Pad.Reset(); r.Read(Vector3.Right, Vector3.Forward);
+        async System.Threading.Tasks.Task<InputFrame> Send(InputEvent e) { Input.ParseInputEvent(e); await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame); await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame); return r.Read(Vector3.Right, Vector3.Forward); }
+        InputEvent B(JoyButton b, bool down) => new InputEventJoypadButton { ButtonIndex = b, Pressed = down }; InputEvent A(JoyAxis a, float v) => new InputEventJoypadMotion { Axis = a, AxisValue = v };
+        var f = await Send(B(JoyButton.X, true)); Check(InputRouter.Device == InputDevice.Gamepad, "a pad button switches to the controller"); Check((f.Pressed & Btn.Attack) != 0, "square attacks"); f = await Send(B(JoyButton.X, true)); Check((f.Pressed & Btn.Attack) == 0 && (f.Held & Btn.Attack) != 0, "a held button is pressed once"); await Send(B(JoyButton.X, false));
+        f = await Send(A(JoyAxis.TriggerLeft, .3f)); Check((f.Held & Btn.Jutsu) == 0, "L2 below .35 does nothing"); f = await Send(A(JoyAxis.TriggerLeft, .4f)); Check((f.Pressed & Btn.Jutsu) != 0, "L2 above .35 casts"); await Send(A(JoyAxis.TriggerLeft, 0));
+        f = await Send(A(JoyAxis.TriggerRight, 1)); Check((f.Pressed & Btn.Ultimate) != 0, "R2 fires the ultimate"); await Send(A(JoyAxis.TriggerRight, 0));
+        f = await Send(B(JoyButton.DpadUp, true)); Check(f.Stick.Y > .9f, "D-pad up moves"); await Send(B(JoyButton.DpadUp, false)); f = await Send(A(JoyAxis.LeftX, .9f)); Check(f.Stick.X > .8f, "left stick moves"); f = await Send(A(JoyAxis.LeftX, 0)); Check(f.Stick == default, "a released stick is still");
+        foreach (var n in new[] { "DualSense Wireless Controller", "PS5 Controller", "PS4 Controller", "Sony Interactive Entertainment Wireless Controller", "Wireless Controller" }) Check(PadMap.IsPlayStation(n), $"PlayStation prompts for {n}"); Check(!PadMap.IsPlayStation("Xbox Series X Controller"), "Xbox prompts stay");
+        await Send(new InputEventScreenTouch { Pressed = true }); Check(InputRouter.Device == InputDevice.Touch, "touch brings the touch controls back"); await Send(new InputEventKey { PhysicalKeycode = Key.J, Pressed = true }); Check(InputRouter.Device == InputDevice.Keyboard, "a key switches to the keyboard"); r.QueueFree();
     }
 
     /// <summary>Levels, shop, missions, cards, save file. Works on a copy: the player's own file is put back.</summary>

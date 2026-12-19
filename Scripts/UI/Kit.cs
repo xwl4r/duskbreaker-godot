@@ -46,6 +46,8 @@ public static class Kit
         }
     }
 
+    /// <summary>The largest font size up to <paramref name="size"/> at which the text fits the width.</summary>
+    public static int Fit(Font f, string text, int size, float width) { float w = f.GetStringSize(text, HorizontalAlignment.Left, -1, size).X; return w <= width ? size : Math.Max(12, (int)(size * width / w)); }
     public static Label Text(string text, int size = 26, Color? color = null, HorizontalAlignment align = HorizontalAlignment.Left, bool display = false, bool wrap = false)
     {
         var l = new Label { Text = text, HorizontalAlignment = align, VerticalAlignment = VerticalAlignment.Center, MouseFilter = Control.MouseFilterEnum.Ignore }; l.AddThemeFontSizeOverride("font_size", size); l.AddThemeColorOverride("font_color", color ?? Paper); if (display) l.AddThemeFontOverride("font", Display);
@@ -100,14 +102,14 @@ public partial class Stepper : Button
     {
         int way = IsLayoutRtl() ? -1 : 1;
         if (e.IsActionPressed("ui_left", true)) { Step(-way); AcceptEvent(); } else if (e.IsActionPressed("ui_right", true)) { Step(way); AcceptEvent(); } else if (e.IsActionPressed("ui_accept")) { Step(1); AcceptEvent(); }
-        else if (e is InputEventMouseButton { ButtonIndex: MouseButton.Left, Pressed: false } m && new Rect2(default, Size).HasPoint(m.Position)) Step((m.Position.X < Size.X * .62f) == !IsLayoutRtl() && Math.Abs(m.Position.X - Size.X * (IsLayoutRtl() ? .5f : .5f)) < Size.X * .12f ? -way : 1);
+        else if (e is InputEventMouseButton { ButtonIndex: MouseButton.Left, Pressed: false } m && new Rect2(default, Size).HasPoint(m.Position)) Step(Math.Abs(m.Position.X - Size.X * .5f) < Size.X * .12f ? -1 : 1); // the arrow near the middle goes back, in both reading directions
     }
 
     public override void _Draw()
     {
         var f = Kit.Body; bool rtl = IsLayoutRtl(); float y = Size.Y * .5f + 9, pad = 24, right = Size.X * .46f; var col = HasFocus() ? Kit.Gold : Kit.Paper;
-        DrawString(f, new(rtl ? Size.X * .5f : pad, y), _label, rtl ? HorizontalAlignment.Right : HorizontalAlignment.Left, Size.X * .5f - pad, 25, Kit.Paper);
-        float x = rtl ? pad : Size.X - right - pad; DrawString(f, new(x + 24, y), _value(), HorizontalAlignment.Center, right - 48, 25, col);
+        DrawString(f, new(rtl ? Size.X * .5f : pad, y), _label, rtl ? HorizontalAlignment.Right : HorizontalAlignment.Left, Size.X * .5f - pad, Kit.Fit(f, _label, 25, Size.X * .5f - pad), Kit.Paper);
+        float x = rtl ? pad : Size.X - right - pad; DrawString(f, new(x + 24, y), _value(), HorizontalAlignment.Center, right - 48, Kit.Fit(f, _value(), 25, right - 48), col);
         float cy = Size.Y * .5f; foreach (int s in new[] { -1, 1 }) { float cx = s < 0 ? x + 8 : x + right - 8; DrawColoredPolygon(new Vector2[] { new(cx + s * 8, cy), new(cx - s * 5, cy - 9), new(cx - s * 5, cy + 9) }, col); }
     }
 }

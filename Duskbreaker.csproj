@@ -7,4 +7,9 @@
     <LangVersion>12</LangVersion>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
   </PropertyGroup>
+  <!-- The Android runtime pack brings a 43 MB static library that only native builds can use. -->
+  <Target Name="DropStaticLibraries" AfterTargets="Publish">
+    <ItemGroup><StaticLibrary Include="$(PublishDir)**/*.a" /></ItemGroup>
+    <Delete Files="@(StaticLibrary)" />
+  </Target>
 </Project>
