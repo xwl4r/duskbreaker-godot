@@ -109,10 +109,10 @@ public partial class Battle : Node3D
         if ((input.Pressed & Btn.Pause) != 0 && Phase != BattlePhase.Done) { PauseAsked?.Invoke(); return; }
         if (Phase == BattlePhase.Intro && _phaseTime > .3f && (input.Pressed & ~Btn.Pause) != 0) { Enter(BattlePhase.Ready); return; }
         if (CanSkip && (input.Pressed & Btn.Jump) != 0) Skip();
-        World.CameraRight = Cam.FlatRight; World.CameraBack = -Cam.FlatForward; _alpha = World.Advance(input, default); if (World.Tick == _tick) return;
+        World.MashEnabled = GameSettings.UltimateMash; World.CameraRight = Cam.FlatRight; World.CameraBack = -Cam.FlatForward; _alpha = World.Advance(input, default); if (World.Tick == _tick) return;
         _tick = World.Tick; Drain(); foreach (var v in _views.Values) if (!v.Directed) v.Capture(); Vfx.Capture(); Meter.Tick();
         for (int i = 0; i < 2; i++) SfxManager.Instance?.Charging(i, World.Teams[i].Active.State == FighterState.Charge && World.Cine == null);
-        if (Phase != BattlePhase.Fight || World.Cine != null || World.Over || Setup.Mode == GameMode.Training) return;
+        if (Phase != BattlePhase.Fight || World.Cine != null || World.Clash != null || World.Over || Setup.Mode == GameMode.Training) return;
         Clock = Math.Max(0, Clock - 1 / 60f); if (Clock <= 0) { World.TimeUp(); SfxManager.Play("ui_gong", 2); }
     }
 
@@ -153,7 +153,7 @@ public partial class Battle : Node3D
 
     private void Begin(Fighter by, Fighter on)
     {
-        Vfx.Clear(); Screen.Clear(); SfxManager.Instance?.Quiet(); _ult = _ultScenes[by.Def].Instantiate<UltimateScene>(); AddChild(_ult); _ult.Begin(_views[by], _views[on], Arena, Vfx, Screen, by.Team.Index);
+        _seen = by.Def.Index; Vfx.Clear(); Screen.Clear(); SfxManager.Instance?.Quiet(); _ult = _ultScenes[by.Def].Instantiate<UltimateScene>(); AddChild(_ult); _ult.Begin(_views[by], _views[on], Arena, Vfx, Screen, by.Team.Index);
         foreach (var (f, v) in _views) if (f != by && f != on) v.Visible = false;
     }
 
@@ -165,9 +165,8 @@ public partial class Battle : Node3D
         if (_ult != null)
         {
             if (World.Cine is { } c) { _ult.Advance((c.Frame + alpha) / 60f, delta); Vfx.Show(alpha, delta); return; }
-            SaveGame.SeenUltimates.Add(_seen); SaveGame.Save(); _ult.End(); _ult = null; foreach (var v in _views.Values) { v.Capture(); v.Capture(); } Cam.MakeCurrent(); Cam.Snap();
+            if (SaveGame.SeenUltimates.Add(_seen)) SaveGame.Save(); _ult.End(); _ult = null; foreach (var v in _views.Values) { v.Capture(); v.Capture(); } Cam.MakeCurrent(); Cam.Snap();
         }
-        else if (World.Cine is { } n) _seen = n.By.Def.Index;
         foreach (var v in _views.Values) { if (v.Directed) v.Perform(delta, _phaseTime); else v.Show(alpha, delta); }
         Vfx.Show(alpha, delta);
         if (Phase == BattlePhase.Intro) { Intro(); return; }

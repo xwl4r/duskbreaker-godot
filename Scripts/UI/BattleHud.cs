@@ -22,10 +22,12 @@ public partial class BattleHud : Control
 
     public override void _Ready()
     {
-        SetAnchorsAndOffsetsPreset(LayoutPreset.FullRect); MouseFilter = MouseFilterEnum.Ignore; LayoutDirection = LayoutDirectionEnum.Ltr; Theme = Kit.Theme; ProcessMode = ProcessModeEnum.Pausable; _safe = Kit.Safe(this);
+        SetAnchorsAndOffsetsPreset(LayoutPreset.FullRect); MouseFilter = MouseFilterEnum.Ignore; LayoutDirection = LayoutDirectionEnum.Ltr; Theme = Kit.Theme; ProcessMode = ProcessModeEnum.Pausable;
         _b.Happened += On; _b.PhaseChanged += OnPhase; for (int t = 0; t < 2; t++) { _face[t] = Face(W.Teams[t].Active); _face[t + 2] = Face(W.Teams[t].Partner); } if (Training) NextLesson();
-        _skip = Kit.Button("", _b.Skip); _skip.FocusMode = FocusModeEnum.None; _skip.Visible = false; AddChild(_skip.At(1, 0, 1, 0, -260 - _safe.Z, 30, -40 - _safe.Z, 92)); if (!Training && !_b.Setup.Demo) Banner($"{Loc.T(W.Teams[0].Active.Def.NameKey)}  ×  {Loc.T(W.Teams[1].Active.Def.NameKey)}", Kit.Gold, 3.2f, true);
+        _skip = Kit.Button("", _b.Skip); _skip.FocusMode = FocusModeEnum.None; _skip.Visible = false; AddChild(_skip); Resafe(); if (!Training && !_b.Setup.Demo) Banner($"{Loc.T(W.Teams[0].Active.Def.NameKey)}  ×  {Loc.T(W.Teams[1].Active.Def.NameKey)}", Kit.Gold, 3.2f, true);
     }
+    /// <summary>Reads the notch again and moves what hangs off the edge.</summary>
+    public void Resafe() { _safe = Kit.Safe(this); _skip!.At(1, 0, 1, 0, -260 - _safe.Z, 30, -40 - _safe.Z, 92); }
     private static Texture2D? Face(Fighter? f) => f == null ? null : GD.Load<Texture2D>(f.Def.Portrait);
 
     private void Banner(string text, Color c, float life = 1.2f, bool small = false) { (_banner, _bannerColor, _bannerLife, _sub) = (text, c, life, small); _bannerAge = 0; }
@@ -49,7 +51,7 @@ public partial class BattleHud : Control
             case EvKind.Hit: var t = e.A!.Team; if (t.Index == 0) { _combo = t.Combo; _comboDamage = t.ComboDamage; _comboPop = 1; _comboLeft = 1.4f; } Learn(e); break;
             case EvKind.FinisherName when mine && e.Text != null: _move = Loc.T(e.Text); _moveLeft = 1.5f; if (e.Text.Length > 2) Done("nuds".IndexOf(e.Text[^1])); break;
             case EvKind.PerfectGuard: Note(Loc.T("parry"), Kit.Gold); break;
-            case EvKind.CounterTrigger: case EvKind.CounterHit when mine: Note(Loc.T("cnt"), Kit.Ember); break;
+            case EvKind.CounterTrigger: case EvKind.CounterHit when mine: Note(Loc.T("cnt"), Kit.Ember.Lerp(Colors.White, .4f)); break;
             case EvKind.GuardBreak: Note(Loc.T(mine ? "brko" : "brky"), Kit.Ember); break;
             case EvKind.WallSplat: Note(Loc.T("wsp"), Kit.Ember); break;
             case EvKind.NoChakra when mine: Note(Loc.T("nock"), Kit.Frost); break;
@@ -136,7 +138,7 @@ public partial class BattleHud : Control
         if (_combo >= 2)
         {
             float a = Mathf.Clamp(_comboLeft * 3, 0, 1), y = Size.Y * .4f, x = 60 + _safe.X; int size = (int)(88 + 34 * _comboPop); var c = _combo >= 35 ? Kit.Ember : _combo >= 20 ? Kit.Gold : Kit.Paper; Write($"{_combo}", x, y, 220, size, c with { A = a }, display: true, outline: 12); float nx = x + Kit.Display.GetStringSize($"{_combo}", HorizontalAlignment.Left, -1, size).X + 14; Write(Loc.T("hits"), nx, y - 6, 200, 34, Kit.Paper with { A = a });
-            Write(Loc.T("dmg", Mathf.RoundToInt(_comboDamage)), x, y + 38, 360, 25, Kit.Dim with { A = a }); if (_combo >= 10) Write(Loc.T(_combo >= 35 ? "rk3" : _combo >= 20 ? "rk2" : "rk1"), x, y + 82, 420, 36, c with { A = a }, display: true);
+            Write(Loc.T("dmg", Mathf.RoundToInt(_comboDamage)), x, y + 42, 360, 30, Kit.Paper with { A = a }, outline: 9); if (_combo >= 10) Write(Loc.T(_combo >= 35 ? "rk3" : _combo >= 20 ? "rk2" : "rk1"), x, y + 82, 420, 36, c with { A = a }, display: true);
         }
         if (_moveLeft > 0) { float u = Mathf.Min(1, (1.5f - _moveLeft) * 6), a = Mathf.Min(1, _moveLeft * 3); Write(_move, 60 + _safe.X - (1 - u) * 120, Size.Y * .58f, 600, 46, _b.ViewOf(W.Teams[0].Active).Element.Lerp(Colors.White, .25f) with { A = a * u }, display: true, outline: 10); }
     }
@@ -147,7 +149,7 @@ public partial class BattleHud : Control
         {
             float enter = Mathf.Min(1, _bannerAge * 7), leave = Mathf.Min(1, (_bannerLife - _bannerAge) * 5), a = enter * leave; int size = (int)((_sub ? 76 : 138) * (1 + (1 - enter) * .7f)); float y = Size.Y * (_sub ? .8f : .47f), h = _sub ? 62 : 106; Slab(0, y - h, Size.X * a, h * 1.32f, new Color(Kit.Ink, .55f * a), 0); Write(_banner, 0, y, Size.X, size, _bannerColor with { A = a }, HorizontalAlignment.Center, true, 16);
         }
-        if (_noteLeft > 0) { float a = Mathf.Min(1, _noteLeft * 3); Write(_note, 0, Size.Y * .27f, Size.X, 36, _noteColor with { A = a }, HorizontalAlignment.Center, outline: 9); }
+        if (_noteLeft > 0) { float a = Mathf.Min(1, _noteLeft * 3); Write(_note, 0, Size.Y * .27f, Size.X, 42, _noteColor with { A = a }, HorizontalAlignment.Center, outline: 11); }
     }
 
     private void Cinematic()

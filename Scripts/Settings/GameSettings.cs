@@ -19,7 +19,7 @@ public static class GameSettings
     public static void Load()
     {
         File.Load(Path); // a missing file just means defaults
-        Language = File.GetValue("game", "language", "en").AsString(); TouchMode = File.GetValue("game", "touch_mode", 0).AsInt32(); TouchSize = Math.Clamp(File.GetValue("game", "touch_size", 1).AsInt32(), 0, 2);
+        Language = File.GetValue("game", "language", Core.Loc.Guess()).AsString(); TouchMode = File.GetValue("game", "touch_mode", 0).AsInt32(); TouchSize = Math.Clamp(File.GetValue("game", "touch_size", 1).AsInt32(), 0, 2);
         Vibration = File.GetValue("game", "vibration", true).AsBool(); UltimateMash = File.GetValue("game", "mash", true).AsBool(); BestOfThree = File.GetValue("game", "best_of_three", true).AsBool();
         for (int i = 0; i < 4; i++) Volumes[i] = Mathf.Clamp(File.GetValue("audio", Buses[i].ToLower(), Volumes[i]).AsSingle(), 0, 1);
         GraphicsSettings.Load(); ApplyVolumes();

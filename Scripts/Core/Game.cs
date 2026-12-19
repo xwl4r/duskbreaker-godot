@@ -17,7 +17,7 @@ public partial class Game : Node
     public static Game Instance { get; private set; } = null!;
     public Battle? Battle { get; private set; }
     public Stage? Stage { get; private set; }
-    private readonly Stack<Page> _pages = new(); private CanvasLayer _ui = null!, _top = null!; private Label _fps = null!, _toast = null!; private ColorRect _veil = null!; private float _toastLeft; private BattleHud? _hud; private TouchPad? _touch; private bool _changing;
+    private readonly Stack<Page> _pages = new(); private CanvasLayer _ui = null!, _top = null!; private Label _fps = null!, _toast = null!; private ColorRect _veil = null!; private float _toastLeft; private BattleHud? _hud; private TouchPad? _touch; private bool _changing; private Vector4 _safe;
     private static readonly Random Rng = new();
 
     // a running tournament or survival
@@ -25,6 +25,8 @@ public partial class Game : Node
     public FighterDef[] Ladder { get; private set; } = Array.Empty<FighterDef>();
     public int LadderStage { get; private set; }
     public int Streak { get; private set; }
+    /// <summary>The difficulty the player chose for the running tournament or survival.</summary>
+    public int RunLevel => _runLevel;
     public readonly List<int> Held = new();
     private float _health = 1; private BuffSet _buffs = new(); private MatchStats _runStats = new(); private int _runLevel;
 
@@ -34,7 +36,7 @@ public partial class Game : Node
         AddChild(new InputRouter()); AddChild(new SfxManager()); AddChild(new VoiceManager()); AddChild(new MusicManager()); GraphicsSettings.Load(); GraphicsSettings.Attach(GetViewport());
         _ui = new CanvasLayer { Layer = 10 }; AddChild(_ui); _top = new CanvasLayer { Layer = 50 }; AddChild(_top); _veil = new ColorRect { Color = new Color(.02f, .01f, .04f, 1), MouseFilter = Control.MouseFilterEnum.Ignore }; _top.AddChild(_veil.At(0, 0, 1, 1));
         _fps = Kit.Text("", 20, Kit.Gold); _top.AddChild(_fps.At(.5f, 0, .5f, 0, 0, 2)); _fps.AddThemeFontOverride("font", Kit.Body); _toast = Kit.Text("", 26, Kit.Paper, HorizontalAlignment.Center); _toast.AddThemeFontOverride("font", Kit.Body); _toast.AddThemeStyleboxOverride("normal", Kit.Box(new Color(Kit.Ink, .9f), Kit.Gold, 2)); _toast.Visible = false; _top.AddChild(_toast.At(.5f, 1, .5f, 1, 0, 0, 0, -34));
-        InputRouter.PadConnected += on => Toast(Loc.T(on ? "gpc" : "ct_off")); _veil.CreateTween().TweenProperty(_veil, "modulate:a", 0f, .8f); Home(true);
+        InputRouter.PadConnected += on => { Toast(Loc.T(on ? "gpc" : "ct_off")); if (!on) Pause(); }; _veil.CreateTween().TweenProperty(_veil, "modulate:a", 0f, .8f); _safe = Kit.Safe(_veil); Home(true);
     }
 
     public override void _Notification(int what)
@@ -49,13 +51,14 @@ public partial class Game : Node
 
     public override void _Process(double delta)
     {
-        GraphicsSettings.Tick(delta); _fps.Visible = GraphicsSettings.ShowFps; if (_fps.Visible) _fps.Text = $"{Engine.GetFramesPerSecond()} FPS"; if (_toastLeft > 0 && (_toastLeft -= (float)delta) <= 0) _toast.Visible = false;
+        GraphicsSettings.Tick(delta); var safe = Kit.Safe(_veil); if (safe != _safe) { _safe = safe; _hud?.Resafe(); _touch?.Resafe(); if (_pages.Count > 0) _pages.Peek().Rebuild(); } // a rotation, a flip or a fold moves the notch even when the size stays
+        _fps.Visible = GraphicsSettings.ShowFps; if (_fps.Visible) _fps.Text = $"{Engine.GetFramesPerSecond()} FPS"; if (_toastLeft > 0 && (_toastLeft -= (float)delta) <= 0) _toast.Visible = false;
     }
 
     public void Toast(string text) { _toast.Text = text; _toast.Visible = true; _toastLeft = 2.6f; }
 
     // ---------------------------------------------------------------- pages
-    public void Open(Page p) { if (_pages.Count > 0) _pages.Peek().Visible = false; _pages.Push(p); _ui.AddChild(p); }
+    public void Open(Page p) { if (_pages.Count > 0) _pages.Peek().Leave(); _pages.Push(p); _ui.AddChild(p); }
     public void Back()
     {
         if (_pages.Count <= 1 && Battle == null) return; SfxManager.Play("ui_back"); _pages.Pop().QueueFree(); if (_pages.Count > 0) { _pages.Peek().Visible = true; _pages.Peek().Rebuild(); } else Resume();
@@ -97,8 +100,8 @@ public partial class Game : Node
     }
     public void FightStage() { var foe = Ladder[LadderStage]; Fight(Setup with { Foe = foe, FoeMate = foe.IsBoss ? null : MateFor(foe, Setup.Mate), Arena = foe.IsBoss ? 3 : Rng.Next(3), Level = Math.Min(2, _runLevel + (LadderStage >= 2 ? 1 : 0)), BestOfThree = false, FoeBuffs = new BuffSet { MaxHp = foe.IsBoss ? 1.25f : 1 } }); }
 
-    public void StartSurvival(FighterDef me, FighterDef? mate, int level) { Streak = 0; Held.Clear(); _health = 1; _buffs = new(); _runStats = new(); _runLevel = level; Setup = new() { Mode = GameMode.Survival, Player = me, Mate = mate, Foe = me }; FightNext(); }
-    public void TakeCard(int card) { Held.Add(card); Cards.Apply(card, _buffs); if (card == Cards.SecondWind) _health = Math.Min(1, _health + .6f); FightNext(); }
+    public void StartSurvival(FighterDef me, FighterDef? mate, int level) { if (_changing) return; Streak = 0; Held.Clear(); _health = 1; _buffs = new(); _runStats = new(); _runLevel = level; Setup = new() { Mode = GameMode.Survival, Player = me, Mate = mate, Foe = me }; FightNext(); }
+    public void TakeCard(int card) { if (_changing) return; Held.Add(card); Cards.Apply(card, _buffs); if (card == Cards.SecondWind) _health = Math.Min(1, _health + .6f); FightNext(); }
     private void FightNext() { var foe = RandomFighter(Setup.Player, Setup.Foe); Fight(Setup with { Foe = foe, FoeMate = Streak >= 3 ? MateFor(foe, Setup.Mate) : null, Arena = Rng.Next(4), Level = Math.Min(2, _runLevel + Streak / 3), Health = _health, Buffs = _buffs, Stats = _runStats, FoeBuffs = new BuffSet { Attack = 1 + .05f * Streak, MaxHp = 1 + .04f * Streak } }); }
 
     public void Rematch() { if (Setup.Mode == GameMode.Survival) StartSurvival(Setup.Player, Setup.Mate, _runLevel); else Fight(Setup); }
@@ -110,8 +113,8 @@ public partial class Game : Node
         {
             case GameMode.Training: b.ResetPositions(); return;
             case GameMode.Survival:
-                if (won) { Streak++; _health = Math.Min(1, b.World.Teams[0].Health + .12f); Open(new CardsPage(Cards.Draw(Held, Rng))); return; }
-                bool best = Streak > SaveGame.BestSurvival; if (best) SaveGame.BestSurvival = Streak; Result(b.Report(Streak > 0, Streak), winner); return;
+                if (won) { Streak++; if (Streak > SaveGame.BestSurvival) { SaveGame.BestSurvival = Streak; SaveGame.Save(); } _health = Math.Min(1, b.World.Teams[0].Health + .12f); Open(new CardsPage(Cards.Draw(Held, Rng))); return; }
+                Result(b.Report(Streak > 0, Streak), winner); return;
             case GameMode.Tournament:
                 bool title = won && LadderStage == 3; bool first = title && !SaveGame.EclipseUnlocked; Result(b.Report(won, 0, title), winner, first); if (won) LadderStage++; return;
             default: Result(b.Report(won), winner); return;

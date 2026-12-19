@@ -148,6 +148,8 @@ public partial class Shots : Node
         foreach (bool won in new[] { true, false }) { var r = _game.Battle!.Report(won); _game.Open(new UI.ResultPage(r, Meta.SaveGame.Settle(r), won ? 0 : 1, won)); await Wait(1.2f); await Snap(won ? "win" : "lose"); _game.Back(); }
     }
 
+    private static int Saved(string key) { using var f = FileAccess.Open(Meta.SaveGame.Path, FileAccess.ModeFlags.Read); return f != null && Json.ParseString(f.GetAsText()).Obj is Godot.Collections.Dictionary d && d.TryGetValue(key, out var v) ? v.AsInt32() : -1; }
+
     /// <summary>Plays every mode through its real flow, ending each round by the clock with the foe almost down.</summary>
     private async Task Modes()
     {
@@ -163,9 +165,16 @@ public partial class Shots : Node
         _game.StartQuick(Roster.All[0], Roster.All[1], Roster.All[2], 0, 1); Check(await Win(null, true, Settings.GameSettings.BestOfThree ? 2 : 1) && await Until(() => Top<UI.ResultPage>() != null), "quick fight ends in the result page"); var last = _game.Battle;
         _game.Rematch(); Check(await Win(last, false, Settings.GameSettings.BestOfThree ? 2 : 1) && await Until(() => Top<UI.ResultPage>() != null), "rematch, lost"); last = _game.Battle;
         Meta.SaveGame.EclipseUnlocked = false; _game.StartTournament(Roster.All[3], Roster.All[4], 0);
-        for (int s = 0; s < 4; s++) { Check(_game.LadderStage == s, $"tournament stage {s + 1} against {_game.Ladder[s].English}"); _game.FightStage(); Check(await Win(last) && await Until(() => Top<UI.ResultPage>() != null), $"stage {s + 1} won"); last = _game.Battle; } Check(Meta.SaveGame.EclipseUnlocked, "Eclipse is unlocked");
-        _game.StartSurvival(Roster.All[5], null, 0); for (int i = 0; i < 4; i++) { Check(await Win(last) && await Until(() => Top<UI.CardsPage>() != null) && _game.Streak == i + 1, $"survival win {i + 1} offers cards"); last = _game.Battle; _game.TakeCard(i); } Check(await Win(last, false) && await Until(() => Top<UI.ResultPage>() != null) && Meta.SaveGame.BestSurvival >= 4 && _game.Held.Count == 4, "survival ends and records the streak"); last = _game.Battle;
-        _game.StartTraining(Roster.All[0], null, Roster.All[1], 3); Check(await Until(() => _game.Battle is { Phase: Core.BattlePhase.Fight } b && b != last), "training starts"); _game.Pause(); Check(GetTree().Paused && Top<UI.PausePage>() != null, "pause"); _game.Resume(); Check(!GetTree().Paused, "resume");
+        for (int s = 0; s < 4; s++) { Check(_game.LadderStage == s, $"tournament stage {s + 1} against {_game.Ladder[s].English}"); _game.FightStage(); Check(await Win(last) && await Until(() => Top<UI.ResultPage>() != null), $"stage {s + 1} won"); last = _game.Battle; } Check(Meta.SaveGame.EclipseUnlocked, "Eclipse is unlocked"); if (Top<UI.ResultPage>() is { } rp) foreach (var x in rp.FindChildren("*", "Button", true, false)) if (x is Button bt && bt.Text == Core.Loc.T("newt")) { bt.EmitSignal(BaseButton.SignalName.Pressed); break; } Check(_game.RunLevel == 0, "a new tournament keeps the chosen difficulty");
+        int xp0 = Meta.SaveGame.Xp; Meta.SaveGame.BestSurvival = 0; _game.StartSurvival(Roster.All[5], null, 0);
+        for (int i = 0; i < 4; i++)
+        {
+            Check(await Win(last) && await Until(() => Top<UI.CardsPage>() != null) && _game.Streak == i + 1, $"survival win {i + 1} offers cards"); last = _game.Battle;
+            Check(Meta.SaveGame.BestSurvival == i + 1 && Saved("best_survival") == i + 1 && Meta.SaveGame.Xp == xp0, $"survival win {i + 1} is in the saved record, no xp yet"); _game.TakeCard(i); _game.TakeCard(i); Check(_game.Held.Count == i + 1, $"double tap on card {i + 1} takes it once");
+        } Check(await Win(last, false) && await Until(() => Top<UI.ResultPage>() != null) && Meta.SaveGame.BestSurvival >= 4 && _game.Held.Count == 4, "survival ends and records the streak"); last = _game.Battle;
+        _game.StartTraining(Roster.All[3], null, Roster.All[1], 3); Check(await Until(() => _game.Battle is { Phase: Core.BattlePhase.Fight } b && b != last), "training starts");
+        var tb = _game.Battle!; Meta.SaveGame.SeenUltimates.Clear(); void Cine() => tb.World.StartCine(tb.World.Teams[0].Active, tb.World.Teams[1].Active); Cine(); Check(await Until(() => tb.World.Cine == null, 40) && await Until(() => Meta.SaveGame.SeenUltimates.Count > 0), "an ultimate was watched");
+        Check(Meta.SaveGame.SeenUltimates.SetEquals(new[] { 3 }) && Saved("seen_ultimates") == 8, "the caster is the one recorded as seen"); Cine(); Check(await Until(() => tb.CanSkip, 40), "a watched ultimate can be skipped"); tb.Skip(); Check(await Until(() => tb.World.Cine == null, 10), "skipped"); _game.Pause(); Check(GetTree().Paused && Top<UI.PausePage>() != null, "pause"); _game.Resume(); Check(!GetTree().Paused, "resume");
         _game.GoHome(); Check(await Until(() => _game.Battle == null && Top<UI.MenuPage>() != null), "back to the menu"); Engine.TimeScale = 1; GD.Print($"modes: {bad} failed");
     }
 

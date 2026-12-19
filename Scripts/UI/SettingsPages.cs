@@ -10,14 +10,21 @@ namespace Duskbreaker.UI;
 
 public partial class SettingsPage : Page
 {
-    private static readonly string[] Tabs = { "gfx", "audio", "ctl", "lang" }; private static int _tab; private bool _advanced;
+    private static readonly string[] Tabs = { "gfx", "audio", "ctl", "lang" }; private static int _tab; private bool _advanced; private Control? _tabButton;
     protected override float Shade => .58f;
 
     protected override void Build()
     {
-        Header(Loc.T("set")); var tabs = Kit.Column(14); for (int i = 0; i < Tabs.Length; i++) { int t = i; var b = Kit.Button(Loc.T(Tabs[i]), () => { _tab = t; Rebuild(); }, 320, i == _tab); tabs.AddChild(b); if (i == _tab) First = b; }
+        Header(Loc.T("set")); var tabs = Kit.Column(14); for (int i = 0; i < Tabs.Length; i++) { int t = i; var b = Kit.Button(Loc.T(Tabs[i]), () => { _tab = t; Rebuild(); }, 320, i == _tab); tabs.AddChild(b); if (i == _tab) First = _tabButton = b; }
         tabs.AddChild(Kit.Gap(h: 20)); tabs.AddChild(Kit.Button(Loc.T("about"), () => G.Open(new AboutPage()), 320)); var col = Kit.Column(10); switch (_tab) { case 0: Graphics(col); break; case 1: Sound(col); break; case 2: Controls(col); break; default: Languages(col); break; }
         AddChild(Kit.Row(34, tabs, Kit.Panel(Kit.Scroll(col))).At(.06f, 0, .94f, 1, 0, 140, 0, -40)); ((Control)GetChild(GetChildCount() - 1)).GetChild<Control>(1).SizeFlagsHorizontal = SizeFlags.ExpandFill;
+    }
+
+    /// <summary>L1/R1 and Q/E change the tab from anywhere on the page, since Steppers and Levels keep left and right for themselves.</summary>
+    public override void _UnhandledInput(InputEvent e)
+    {
+        int d = e switch { InputEventJoypadButton { Pressed: true } j => j.ButtonIndex == JoyButton.LeftShoulder ? -1 : j.ButtonIndex == JoyButton.RightShoulder ? 1 : 0, InputEventKey { Pressed: true, Echo: false } k => k.PhysicalKeycode == Key.Q ? -1 : k.PhysicalKeycode == Key.E ? 1 : 0, _ => 0 };
+        if (d == 0 || !IsVisibleInTree()) return; GetViewport().SetInputAsHandled(); Audio.SfxManager.Play("ui_select"); _tab = (_tab + d + Tabs.Length) % Tabs.Length; Rebuild(); First = _tabButton;
     }
 
     private void Graphics(VBoxContainer col)
@@ -71,7 +78,7 @@ public partial class ControllerPage : Page
     {
         int id = InputRouter.PadId; _view.QueueRedraw(); _status.Text = _waiting != Btn.None ? Loc.T("ct_press", Loc.T(PadMap.Actions.First(a => a.Button == _waiting).Key)) : id < 0 ? Loc.T("ct_none") : InputRouter.PadName; if (_waiting == Btn.None) return;
         if ((_left -= (float)delta) <= 0 || id < 0) { Stop(); return; }
-        bool any = false; foreach (int code in Enumerable.Range(0, 21).Append(PadMap.L2).Append(PadMap.R2)) { if (!PadMap.Down(id, code)) continue; any = true; if (!_armed) break; InputRouter.Pad.Bind(_waiting, code); Audio.SfxManager.Play("ui_select"); Stop(); return; }
+        bool any = false; foreach (int code in Enumerable.Range(0, 21).Where(c => !(PadMap.DigitalTriggers && c is 15 or 16)).Append(PadMap.L2).Append(PadMap.R2)) { if (!PadMap.Down(id, code)) continue; any = true; if (!_armed) break; InputRouter.Pad.Bind(_waiting, code); Audio.SfxManager.Play("ui_select"); Stop(); return; }
         if (!any) _armed = true; // the press that opened the prompt must be released first
     }
     // while waiting, controller buttons are only being captured

@@ -25,7 +25,7 @@ public partial class TouchPad : Control
         new(Btn.Attack, "at", new(252, 132), 72, Kit.Ember), new(Btn.Jump, "jp", new(118, 106), 66, Kit.Frost), new(Btn.Throw, "th", new(112, 252), 60, Kit.Dim), new(Btn.Chakra, "ck", new(256, 290), 70, new Color("3fa8ff")), new(Btn.Guard, "gd", new(404, 104), 62, new Color("8dff85")), new(Btn.Assist, "sp", new(402, 252), 54, Kit.Gold),
     };
 
-    private readonly Battle _b; private readonly Dictionary<int, Btn> _fingers = new(); private int _stickFinger = -1; private Vector2 _origin, _knob; private Btn _held, _pressed; private Vector4 _safe;
+    private readonly Battle _b; private readonly Dictionary<int, Btn> _fingers = new(); private int _stickFinger = -1; private Vector2 _origin, _knob; private Btn _held, _pressed; private Vector4 _safe; private readonly Dictionary<(string, int, int), int> _fit = new(); // measured label sizes
     public TouchPad() : this(null!) { }
     public TouchPad(Battle b) => _b = b;
     private static float K => GameSettings.TouchSize switch { 0 => .84f, 2 => 1.18f, _ => 1 };
@@ -34,7 +34,8 @@ public partial class TouchPad : Control
     private Rect2 PauseSpot => new(Size.X * .5f - 40, 104 + _safe.Y, 80, 60);
     private bool Live => InputRouter.Device == InputDevice.Touch && _b.Phase is not (BattlePhase.Done or BattlePhase.Intro);
 
-    public override void _Ready() { SetAnchorsAndOffsetsPreset(LayoutPreset.FullRect); MouseFilter = MouseFilterEnum.Ignore; LayoutDirection = LayoutDirectionEnum.Ltr; _safe = Kit.Safe(this); }
+    public override void _Ready() { SetAnchorsAndOffsetsPreset(LayoutPreset.FullRect); MouseFilter = MouseFilterEnum.Ignore; LayoutDirection = LayoutDirectionEnum.Ltr; Resafe(); }
+    public void Resafe() => _safe = Kit.Safe(this);
 
     public override void _Input(InputEvent e)
     {
@@ -74,7 +75,7 @@ public partial class TouchPad : Control
         {
             bool on = (_held & k.Button) != 0, off = k.Button switch { Btn.Jutsu => t.Chakra < 28, Btn.Ultimate => t.Chakra < 75, Btn.Assist => t.Partner == null || t.AssistCooldown > 0, Btn.Guard when hurt => t.Subs == 0, _ => false }; var p = Spot(k); float q = k.Radius * K * (on ? .93f : 1), a = off ? .35f : 1;
             DrawCircle(p, q, new Color(k.Tint.Lerp(Kit.Ink, on ? .25f : .72f), .62f * a)); DrawArc(p, q, 0, Mathf.Tau, 40, new Color(k.Tint, (on ? 1 : .75f) * a), on ? 6 : 3, true);
-            string s = Loc.T(k.Button == Btn.Guard && hurt ? "sw" : k.Label); int size = (int)(26 * K); float w = Kit.Body.GetStringSize(s, HorizontalAlignment.Left, -1, size).X; if (w > q * 1.7f) size = (int)(size * q * 1.7f / w); DrawString(Kit.Body, p + new Vector2(-q, size * .36f), s, HorizontalAlignment.Center, q * 2, size, new Color(1, 1, 1, a));
+            string s = Loc.T(k.Button == Btn.Guard && hurt ? "sw" : k.Label); int size = (int)(26 * K); if (!_fit.TryGetValue((s, size, (int)q), out int fit)) _fit[(s, size, (int)q)] = fit = Kit.Fit(Kit.Body, s, size, (int)q * 1.7f); size = fit; DrawString(Kit.Body, p + new Vector2(-q, size * .36f), s, HorizontalAlignment.Center, q * 2, size, new Color(1, 1, 1, a));
         }
     }
 }

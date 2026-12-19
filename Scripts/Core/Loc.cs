@@ -15,7 +15,7 @@ public static partial class Loc
         ("ar", "العربية"), ("en", "English"), ("es", "Español"), ("fr", "Français"), ("pt", "Português"), ("de", "Deutsch"), ("it", "Italiano"), ("tr", "Türkçe"), ("id", "Indonesia"), ("ru", "Русский"), ("ur", "اردو"), ("hi", "हिन्दी"), ("ja", "日本語"), ("ko", "한국어"), ("zh", "中文"),
     };
     private static readonly Dictionary<string, string> Table = new();
-    private static string[]? _keys;
+    private static string[]? _keys; private static readonly Dictionary<string, string> Plain = new(); private static int _glyphs = -1; // texts without arguments, kept until the language or a button name changes
     public static string Language { get; private set; } = "";
     public static bool Rtl => Language is "ar" or "ur";
     public static event Action? Changed;
@@ -29,7 +29,7 @@ public static partial class Loc
 
     public static void Load(string lang)
     {
-        if (Array.FindIndex(Languages, l => l.Code == lang) < 0) lang = "en"; Table.Clear(); var en = Lines("en"); var own = Lines(lang);
+        if (Array.FindIndex(Languages, l => l.Code == lang) < 0) lang = "en"; Table.Clear(); Plain.Clear(); var en = Lines("en"); var own = Lines(lang);
         for (int i = 0; i < Keys.Length; i++) Table[Keys[i]] = i < own.Length && own[i].Length > 0 ? own[i] : en[i];
         Language = lang; TranslationServer.SetLocale(lang); Changed?.Invoke();
     }
@@ -37,9 +37,10 @@ public static partial class Loc
     /// <summary>Text for a key with {0} filled in and button marks like [a] turned into names or controller symbols. Unknown keys come back as they are.</summary>
     public static string T(string key, params object[] args)
     {
+        if (args.Length == 0) { if (_glyphs != Glyphs.Version) { Plain.Clear(); _glyphs = Glyphs.Version; } if (Plain.TryGetValue(key, out var hit)) return hit; }
         if (!Table.TryGetValue(key, out var s)) return key;
         for (int i = 0; i < args.Length; i++) s = s.Replace("{" + i + "}", args[i].ToString());
-        return Mark().Replace(s, m => Glyphs.Inline(m.Groups[1].Value));
+        s = Mark().Replace(s, m => Glyphs.Inline(m.Groups[1].Value)); if (args.Length == 0) Plain[key] = s; return s;
     }
 
     [GeneratedRegex(@"\[([acjgstdux])\]")] private static partial Regex Mark();

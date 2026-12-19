@@ -36,7 +36,7 @@ public partial class InputRouter : Node
 
     public static int Layout { get => Math.Clamp(GameSettings.File.GetValue("pad", "layout", 0).AsInt32(), 0, PadMap.Layouts - 1); set { GameSettings.File.SetValue("pad", "layout", value); GameSettings.Save(); PadMap.ApplyLayout(value); } }
 
-    private static void Adopt(int id) { PadId = id; PlayStation = PadMap.IsPlayStation(Input.GetJoyName(id)); }
+    private static void Adopt(int id) { Glyphs.Stale(); PadId = id; PlayStation = PadMap.IsPlayStation(Input.GetJoyName(id)); }
 
     private void OnJoy(long device, bool connected)
     {
@@ -46,7 +46,7 @@ public partial class InputRouter : Node
         if (PadId < 0) { Use(DisplayServer.IsTouchscreenAvailable() ? InputDevice.Touch : InputDevice.Keyboard); PadConnected?.Invoke(false); }
     }
 
-    private static void Use(InputDevice d) { if (Device == d) return; Device = d; DeviceChanged?.Invoke(); }
+    private static void Use(InputDevice d) { if (Device == d) return; Glyphs.Stale(); Device = d; DeviceChanged?.Invoke(); }
 
     public override void _Input(InputEvent e)
     {

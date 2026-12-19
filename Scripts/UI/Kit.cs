@@ -150,9 +150,14 @@ public abstract partial class Page : Control
     public override void _Ready() { SetAnchorsAndOffsetsPreset(LayoutPreset.FullRect); Theme = Kit.Theme; ProcessMode = ProcessModeEnum.Always; Rebuild(); Loc.Changed += Rebuild; InputRouter.DeviceChanged += OnDevice; }
     public override void _ExitTree() { Loc.Changed -= Rebuild; InputRouter.DeviceChanged -= OnDevice; }
 
+    private int _left = -1;
+    /// <summary>Hides the page under a newer one and remembers where the focus was.</summary>
+    public void Leave() { _left = FocusIndex(); Visible = false; }
+    private int FocusIndex() { var f = GetViewport().GuiGetFocusOwner(); return f != null && IsAncestorOf(f) ? Focusables().IndexOf(f) : -1; }
+
     public void Rebuild()
     {
-        int keep = -1; var focus = GetViewport().GuiGetFocusOwner(); if (focus != null && IsAncestorOf(focus)) keep = Focusables().IndexOf(focus);
+        int keep = FocusIndex(); if (keep < 0) keep = _left; if (Visible) _left = -1;
         foreach (var c in GetChildren()) { RemoveChild(c); c.QueueFree(); } LayoutDirection = Loc.Rtl ? LayoutDirectionEnum.Rtl : LayoutDirectionEnum.Ltr; First = null;
         if (Shade > 0) AddChild(new ColorRect { Color = new Color(.03f, .015f, .06f, Shade), MouseFilter = MouseFilterEnum.Stop }.At(0, 0, 1, 1)); Build(); var all = Focusables(); if (keep >= 0 && keep < all.Count) First = all[keep]; Callable.From(Aim).CallDeferred();
     }

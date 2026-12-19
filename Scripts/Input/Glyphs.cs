@@ -7,6 +7,10 @@ namespace Duskbreaker.Controls;
 /// <summary>What to call a button on the device in the player's hands.</summary>
 public static class Glyphs
 {
+    /// <summary>Changes whenever a button name could have changed (device, pad type, bindings); Loc.T keeps its cache by it.</summary>
+    public static int Version { get; private set; }
+    public static void Stale() => Version++;
+
     private static readonly string[] Ps = { "✕", "○", "□", "△", "Create", "PS", "Options", "L3", "R3", "L1", "R1", "↑", "↓", "←", "→", "Mic", "", "", "", "", "Touchpad" };
     private static readonly string[] Xb = { "A", "B", "X", "Y", "View", "Xbox", "Menu", "LS", "RS", "LB", "RB", "↑", "↓", "←", "→", "Share" };
 

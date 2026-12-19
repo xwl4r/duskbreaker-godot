@@ -24,12 +24,12 @@ public sealed class PadMap
 
     public int this[Btn b] => _code[b];
 
-    public void Load() { foreach (var (b, key, d) in Actions) _code[b] = GameSettings.File.GetValue("pad", key, d).AsInt32(); }
+    public void Load() { foreach (var (b, key, d) in Actions) _code[b] = GameSettings.File.GetValue("pad", key, d).AsInt32(); Glyphs.Stale(); }
     public void Reset() { foreach (var (b, _, d) in Actions) _code[b] = d; Store(); }
 
     /// <summary>Gives a button to an action; whatever held it before takes the old one, so nothing is left unbound.</summary>
     public void Bind(Btn b, int code) { int old = _code[b]; foreach (var (other, _, _) in Actions) if (other != b && _code[other] == code) _code[other] = old; _code[b] = code; Store(); }
-    private void Store() { foreach (var (b, key, _) in Actions) GameSettings.File.SetValue("pad", key, _code[b]); GameSettings.Save(); }
+    private void Store() { Glyphs.Stale(); foreach (var (b, key, _) in Actions) GameSettings.File.SetValue("pad", key, _code[b]); GameSettings.Save(); }
 
     /// <summary>Pulls are 0..1 whatever range the pad reports. A pad that ever rests below zero uses -1..1.</summary>
     public static float Normalize(int device, int axis, float v) { if (v < -.2f) Signed.Add((device, axis)); return Signed.Contains((device, axis)) ? (v + 1) * .5f : Math.Max(0, v); }
@@ -44,7 +44,7 @@ public sealed class PadMap
     }
 
     /// <summary>Godot's Android input sends KEYCODE_BUTTON_L2/R2 as buttons 15 and 16; elsewhere those numbers are the mic button and a paddle.</summary>
-    private static readonly bool DigitalTriggers = OS.HasFeature("android");
+    public static readonly bool DigitalTriggers = OS.HasFeature("android");
 
     // some pads send the D-pad as two extra axes
     private static bool Hat(int device, int code) => code switch { 11 => Input.GetJoyAxis(device, (JoyAxis)7) < -.5f, 12 => Input.GetJoyAxis(device, (JoyAxis)7) > .5f, 13 => Input.GetJoyAxis(device, (JoyAxis)6) < -.5f, _ => Input.GetJoyAxis(device, (JoyAxis)6) > .5f };
