@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dqf3p4g464lsd"
-path="res://.godot/imported/ghaith_0.png-ffa08485a0cacc03d864c6dfd0663c84.ctex"
+path.s3tc="res://.godot/imported/ghaith_0.png-ffa08485a0cacc03d864c6dfd0663c84.s3tc.ctex"
+path.etc2="res://.godot/imported/ghaith_0.png-ffa08485a0cacc03d864c6dfd0663c84.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "184521da37cc0ce557ed7307e513cea0"
@@ -14,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/ghaith_0.png"
-dest_files=["res://.godot/imported/ghaith_0.png-ffa08485a0cacc03d864c6dfd0663c84.ctex"]
+dest_files=["res://.godot/imported/ghaith_0.png-ffa08485a0cacc03d864c6dfd0663c84.s3tc.ctex", "res://.godot/imported/ghaith_0.png-ffa08485a0cacc03d864c6dfd0663c84.etc2.ctex"]
 
 [params]
 

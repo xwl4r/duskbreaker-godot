@@ -7,6 +7,8 @@ import base64, io, json, math, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np
 from PIL import Image
+from scipy.sparse import coo_matrix
+from scipy.sparse.csgraph import connected_components
 from meshlib import Mesh, Glb, trs, hexc, srgb2lin, unit, TAU, V
 
 SRC = sys.argv[1]; ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(ROOT, 'assets', 'models')
@@ -41,6 +43,15 @@ def body(R, m):
     g = lambda k, t, n: np.frombuffer(base64.b64decode(R[k]), t).reshape(-1, n).astype(float)
     P, N, C, B, U, F = g('p', '<i2', 3) / 12000, g('n', 'i1', 3) / 127, g('c', 'u1', 3) / 255, g('b', 'u1', 4), g('u', '<u2', 2) / 65535, g('f', '<u2', 3).astype(int)
     m.raw(P, unit(N), np.c_[srgb2lin(C), 1 - np.minimum(B[:, 3], 1)], np.c_[B[:, :2], B[:, 2] / 255], U, np.zeros((len(P), 2)), F)
+
+
+def shorts(fid, R, P, C, F):
+    """Dark combat shorts painted on the legs of the fighters who kick in a skirt."""
+    col = dict(layl=(.035, .02, .06), reem=(.02, .07, .06), jamra=(.25, .12, .12)).get(fid)
+    if not col: return
+    n = R['nv']; f = F[(F < n).all(1)]; _, w = np.unique(np.round(P[:n], 4), axis=0, return_inverse=True); w = w.ravel(); e = w[np.r_[f[:, :2], f[:, 1:]]]
+    k, l = connected_components(coo_matrix((np.ones(len(e)), (e[:, 0], e[:, 1])), (w.max() + 1,) * 2), directed=False); l = l[w]; skin = l == np.bincount(l[P[:n, 1] < .6]).argmax()
+    y = P[:n, 1]; on = skin & (y > .785) & (y < 1.06) & (abs(P[:n, 0]) < .19); C[:n][on, :3] = C[:n][on, :3] * col
 
 
 def accessories(fid, R, W, m):
@@ -148,7 +159,7 @@ def recolor_eclipse(im):
 
 def export(fid):
     base = 'haitham' if fid == 'eclipse' else fid; R = BODIES[base]; B, W = rig(base, R); m = Mesh(1.5); body(R, m); accessories(fid, R, W, m)
-    P, N, C, Bn, U, K, F = m.arrays()
+    P, N, C, Bn, U, K, F = m.arrays(); shorts(fid, R, P, C, F)
 
     im = Image.open(io.BytesIO(base64.b64decode(R['atl'].split(',', 1)[1]))).convert('RGBA'); im = recolor_eclipse(im) if fid == 'eclipse' else im
     bio = io.BytesIO(); im.save(bio, 'PNG', optimize=True)

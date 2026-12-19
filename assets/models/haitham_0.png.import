@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://kilpweuxfueg"
-path="res://.godot/imported/haitham_0.png-ec59a469f7406911771c06c31c101e9d.ctex"
+path.s3tc="res://.godot/imported/haitham_0.png-ec59a469f7406911771c06c31c101e9d.s3tc.ctex"
+path.etc2="res://.godot/imported/haitham_0.png-ec59a469f7406911771c06c31c101e9d.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "992cd7184db60c8fca76e2158c39da22"
@@ -14,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/haitham_0.png"
-dest_files=["res://.godot/imported/haitham_0.png-ec59a469f7406911771c06c31c101e9d.ctex"]
+dest_files=["res://.godot/imported/haitham_0.png-ec59a469f7406911771c06c31c101e9d.s3tc.ctex", "res://.godot/imported/haitham_0.png-ec59a469f7406911771c06c31c101e9d.etc2.ctex"]
 
 [params]
 

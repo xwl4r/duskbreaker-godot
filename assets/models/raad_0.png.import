@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cnfey4xk2uf0h"
-path="res://.godot/imported/raad_0.png-1ecc29c222e178491d4b33afc2abd94b.ctex"
+path.s3tc="res://.godot/imported/raad_0.png-1ecc29c222e178491d4b33afc2abd94b.s3tc.ctex"
+path.etc2="res://.godot/imported/raad_0.png-1ecc29c222e178491d4b33afc2abd94b.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "99d389c8dbf5f03d67d3c112b466edcb"
@@ -14,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/raad_0.png"
-dest_files=["res://.godot/imported/raad_0.png-1ecc29c222e178491d4b33afc2abd94b.ctex"]
+dest_files=["res://.godot/imported/raad_0.png-1ecc29c222e178491d4b33afc2abd94b.s3tc.ctex", "res://.godot/imported/raad_0.png-1ecc29c222e178491d4b33afc2abd94b.etc2.ctex"]
 
 [params]
 

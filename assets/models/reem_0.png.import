@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bmdrnljcaeqg7"
-path="res://.godot/imported/reem_0.png-2c82eaeb088cd19d74690129ed6c9505.ctex"
+path.s3tc="res://.godot/imported/reem_0.png-2c82eaeb088cd19d74690129ed6c9505.s3tc.ctex"
+path.etc2="res://.godot/imported/reem_0.png-2c82eaeb088cd19d74690129ed6c9505.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "600c9d713c586bc3b7217be56b506b7f"
@@ -14,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/reem_0.png"
-dest_files=["res://.godot/imported/reem_0.png-2c82eaeb088cd19d74690129ed6c9505.ctex"]
+dest_files=["res://.godot/imported/reem_0.png-2c82eaeb088cd19d74690129ed6c9505.s3tc.ctex", "res://.godot/imported/reem_0.png-2c82eaeb088cd19d74690129ed6c9505.etc2.ctex"]
 
 [params]
 

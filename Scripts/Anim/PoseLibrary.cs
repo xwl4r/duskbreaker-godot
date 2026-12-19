@@ -34,6 +34,7 @@ public static class PoseLibrary
 public sealed class RigData
 {
     public const int Bones = 18;
+    public static readonly string[] Names = { "Hips", "Chest", "Head", "ArmL", "ForearmL", "HandL", "ArmR", "ForearmR", "HandR", "ThighL", "ShinL", "FootL", "ThighR", "ShinR", "FootR", "Tail1", "Tail2", "Tail3" };
     public const int Hips = 0, Chest = 1, HeadB = 2, ArmL = 3, ForeL = 4, HandL = 5, ArmR = 6, ForeR = 7, HandR = 8, ThighL = 9, ShinL = 10, FootL = 11, ThighR = 12, ShinR = 13, FootR = 14, Tail1 = 15;
     private static readonly Lazy<(int[] Parents, Dictionary<string, Vector3[]> Joints)> Table = new(Load);
 
