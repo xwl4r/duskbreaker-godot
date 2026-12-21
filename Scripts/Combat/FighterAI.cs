@@ -6,7 +6,7 @@ namespace Duskbreaker.Combat;
 /// <summary>Computer opponent. Reads the same state a player sees and answers with the same commands.</summary>
 public sealed class FighterAI
 {
-    private const float JutsuAt = 30, JutsuRate = .07f;
+    private const float JutsuAt = 30, JutsuRate = .15f;
     private enum Plan { Approach, Circle, Charge, Guard, Retreat, Wait }
 
     private readonly CombatWorld _w;
@@ -14,7 +14,7 @@ public sealed class FighterAI
     private readonly AiStyle _style;
     private readonly bool _dummy;
     private Plan _plan = Plan.Wait;
-    private int _planLeft = 30, _comboGoal, _lastCombo, _react, _seenShot, _hurtHits, _guardHold, _subDelay = -1;
+    private int _planLeft = 30, _comboGoal, _lastCombo, _react, _seenShot, _hurtHits, _guardHold, _subDelay = -1, _openUntil = -1;
     private FighterState _foeWas;
     private float _side = 1;
     private bool _evade;
@@ -42,7 +42,8 @@ public sealed class FighterAI
 
     public FighterCommand Think(Fighter me)
     {
-        var c = new FighterCommand(); if (_w.Frozen || _w.Over) return c;
+        var c = new FighterCommand(); if (_w.Frozen || _w.Over) { _openUntil = -1; return c; } // Tick runs on across rounds, so the opening is timed from the first live frame
+        if (_openUntil < 0) _openUntil = _w.Tick + 180 + _r.Int(120);
         var foe = me.Foe; float d = me.Distance, to = me.AngleToFoe;
         void MoveTo(float angle, float s = 1) => c.Move = new(Mathf.Sin(angle) * s, Mathf.Cos(angle) * s);
         if (_dummy) return Dummy(me, foe, d, to);
@@ -76,7 +77,7 @@ public sealed class FighterAI
         if (foe.State == FighterState.Guard && d < 2 && _r.Chance(.02f + .03f * _ag)) { c.Act = Act.Grab; return c; }
         if (me.Team.AssistCooldown == 0 && me.Team.Partner != null && d < 9 && _r.Chance(.004f * _ag)) { c.Act = Act.Assist; return c; }
         if (me.Team.SwitchCooldown == 0 && me.Team.Partner != null && _r.Chance(.0009f)) { c.Act = Act.Switch; return c; }
-        if (d is > 3.8f and < 13 && me.Team.Chakra >= JutsuAt && !(me.Team.Health < .6f && !me.Team.AwakenUsed) && foe.Invuln == 0 && _r.Chance(JutsuRate * _ju * (_style == AiStyle.Range ? 1.5f : 1) * (d > 7 ? 1 : .6f))) { c.Act = Act.Jutsu; return c; }
+        if (_w.Tick >= _openUntil && d is > 3.8f and < 13 && me.Team.Chakra >= JutsuAt && !(me.Team.Health < .45f && !me.Team.AwakenUsed) && foe.Invuln == 0 && _r.Chance(JutsuRate * _ju * (_style == AiStyle.Range ? 1.5f : 1) * (d > 7 ? 1 : .6f))) { c.Act = Act.Jutsu; return c; }
 
         if (--_planLeft <= 0) Decide(me, foe, d);
         bool strikeable = foe.Invuln == 0 && foe.State is not (FighterState.Knockdown or FighterState.Getup);

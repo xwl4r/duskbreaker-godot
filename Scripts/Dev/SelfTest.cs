@@ -200,7 +200,7 @@ public partial class SelfTest : Node
         w.Step(new(default, default, Btn.Guard | Btn.Assist, Btn.Assist), None); Check(t.Active.Def.Index == 2 && t.Partner!.Def.Index == 0, "leader switch swaps fighters"); Check(Math.Abs(t.Health - .5f) < .01f && t.Combo >= combo && combo > 0, "health and combo carry over"); Check(t.Active.State == FighterState.ChakraDash, "the new leader dashes in");
         w = World(0, 1, 2, 3); w.Teams[0].Active.Reset(new(0, 0, -2.5f), 0); w.Teams[1].Active.Reset(new(0, 0, 2.5f), Mathf.Pi); w.Step(Press(Btn.Assist), None); Run(w, 165); Check(w.Teams[0].Stats.BestCombo >= 3, $"assist strings hits ({w.Teams[0].Stats.BestCombo})"); Check(w.Role(0) == SupportRole.None, "assist leaves");
         w = World(0, 1, 2, 3); t = w.Teams[0]; t.DriveLeft = 600; t.Chakra = 10; w.Teams[0].Active.Reset(new(0, 0, -4), 0); w.Teams[1].Active.Reset(new(0, 0, 4), Mathf.Pi); var charge = new InputFrame(default, default, Btn.Chakra, 0); Run(w, 20, charge); w.Step(charge, Press(Btn.Dash)); Run(w, 30, charge); Check(w.Events.Any(e => e.Kind == EvKind.AssistIn && e.Power > 0), "support drive reacts to a dash");
-        w = World(); t = w.Teams[0]; t.Health = .3f; t.Chakra = 100; Run(w, 60, charge); Check(t.Awakened, "holding chakra at 100% below 40% health awakens");
+        w = World(); t = w.Teams[0]; t.Health = .3f; t.Chakra = 100; Run(w, 60, charge); Check(t.Awakened, "holding chakra at 100% below 40% health awakens"); t.AwakenLeft = 2; Run(w, 3); Check(!t.Awakened && Count(w, EvKind.AwakenEnd) == 1, "awakening ends with an event");
         foreach (var d in Roster.All) { w = World(d.Index, 1); w.Teams[0].Chakra = 100; w.Step(Press(Btn.Jutsu), None); Run(w, 150); Check(Count(w, EvKind.JutsuFire) == 1 && w.Teams[1].Health < 1, $"{d.English} jutsu hits a still foe"); }
     }
 
@@ -251,6 +251,6 @@ public partial class SelfTest : Node
         GD.Print($"AI matches: {over}/{games} ended by KO, best combo {best}, {ticks / (float)games / 60:0} s average, {sw.Elapsed.TotalMilliseconds * 1000 / ticks:0} us/tick, wins {string.Join(' ', wins)}");
         Check(over > games * .8f, $"most fights end by KO ({over}/{games})");
         foreach (var s in Enum.GetValues<FighterState>()) Check(states.Contains(s), $"state {s} is reached");
-        foreach (var k in Enum.GetValues<EvKind>()) if (k is not (EvKind.Say or EvKind.NoSubs or EvKind.NotReady)) Check(kinds.Contains(k), $"event {k} happens");
+        foreach (var k in Enum.GetValues<EvKind>()) if (k is not (EvKind.Say or EvKind.NoSubs or EvKind.NotReady or EvKind.AwakenEnd)) Check(kinds.Contains(k), $"event {k} happens");
     }
 }
