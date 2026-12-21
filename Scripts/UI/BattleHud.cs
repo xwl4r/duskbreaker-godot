@@ -90,13 +90,23 @@ public partial class BattleHud : Control
     private void Slab(float x, float y, float w, float h, Color c, float lean = 8) { if (w <= .5f) return; DrawColoredPolygon(new Vector2[] { new(x + lean, y), new(x + w + lean, y), new(x + w - lean, y + h), new(x - lean, y + h) }, c); }
     /// <summary>A bar that fills from the outer edge on the left side and mirrors on the right.</summary>
     private void Bar(int side, float y, float h, float inset, float width, float v, Color c, float lean = 8) { float x = side == 0 ? inset : Size.X - inset - width; float w = width * Mathf.Clamp(v, 0, 1); Slab(side == 0 ? x : x + width - w, y, w, h, c, side == 0 ? lean : -lean); }
-    private void Write(string s, float x, float y, float w, int size, Color c, HorizontalAlignment a = HorizontalAlignment.Left, bool display = false, int outline = 5) { var f = display ? Kit.Display : Kit.Body; if (outline > 0) DrawStringOutline(f, new(x, y), s, a, w, size, outline, new Color(Kit.Ink, .85f * c.A)); DrawString(f, new(x, y), s, a, w, size, c); }
+    private void Write(string s, float x, float y, float w, int size, Color c, HorizontalAlignment a = HorizontalAlignment.Left, bool display = false, int outline = 5, float scale = 1, Vector2 pivot = default) { var f = display ? Kit.Display : Kit.Body; if (scale != 1) DrawSetTransform(pivot * (1 - scale), 0, new(scale, scale)); // animate by scaling, never by font size: each new size rasterises every glyph again
+        if (outline > 0) DrawStringOutline(f, new(x, y), s, a, w, size, outline, new Color(Kit.Ink, .85f * c.A)); DrawString(f, new(x, y), s, a, w, size, c); if (scale != 1) DrawSetTransform(default, 0, Vector2.One); }
 
     public override void _Draw()
     {
+        if (!_warm) Warm();
         if (W.Cine != null) { Cinematic(); Banners(); return; }
         if (_b.Phase != BattlePhase.Intro) { for (int i = 0; i < 2; i++) Side(i); Timer(); Combo(); if (Training) Lab(); if (W.Clash != null) Clash(); if (_b.Setup.Mode == GameMode.Survival) Relics(); }
         Banners();
+    }
+
+    private bool _warm;
+    /// <summary>Draws the big fixed texts once, almost invisible and at their real sizes, while the veil still covers the match start, so the first banner does not stall rasterising glyphs.</summary>
+    private void Warm()
+    {
+        _warm = true; var c = Kit.Paper with { A = .004f }; var texts = new[] { Loc.T("go"), Loc.T("ko"), Loc.T("time"), Loc.T("draw"), Loc.T("rfin"), Loc.T("rnd", 1), Loc.T("rnd", 2), Loc.T("rnd", 3), "0123456789" };
+        foreach (var t in texts) Write(t, 0, Size.Y * .47f, Size.X, 138, c, HorizontalAlignment.Center, true, 16); Write("0123456789", 0, Size.Y * .4f, Size.X, 122, c, HorizontalAlignment.Center, true, 12);
     }
 
     private void Side(int i)
@@ -137,7 +147,7 @@ public partial class BattleHud : Control
     {
         if (_combo >= 2)
         {
-            float a = Mathf.Clamp(_comboLeft * 3, 0, 1), y = Size.Y * .4f, x = 60 + _safe.X; int size = (int)(88 + 34 * _comboPop); var c = _combo >= 35 ? Kit.Ember : _combo >= 20 ? Kit.Gold : Kit.Paper; Write($"{_combo}", x, y, 220, size, c with { A = a }, display: true, outline: 12); float nx = x + Kit.Display.GetStringSize($"{_combo}", HorizontalAlignment.Left, -1, size).X + 14; Write(Loc.T("hits"), nx, y - 6, 200, 34, Kit.Paper with { A = a });
+            float a = Mathf.Clamp(_comboLeft * 3, 0, 1), y = Size.Y * .4f, x = 60 + _safe.X; const int size = 122; float k = (88 + 34 * _comboPop) / size; var c = _combo >= 35 ? Kit.Ember : _combo >= 20 ? Kit.Gold : Kit.Paper; Write($"{_combo}", x, y, 220, size, c with { A = a }, display: true, outline: 12, scale: k, pivot: new(x, y)); float nx = x + Kit.Display.GetStringSize($"{_combo}", HorizontalAlignment.Left, -1, size).X * k + 14; Write(Loc.T("hits"), nx, y - 6, 200, 34, Kit.Paper with { A = a });
             Write(Loc.T("dmg", Mathf.RoundToInt(_comboDamage)), x, y + 42, 360, 30, Kit.Paper with { A = a }, outline: 9); if (_combo >= 10) Write(Loc.T(_combo >= 35 ? "rk3" : _combo >= 20 ? "rk2" : "rk1"), x, y + 82, 420, 36, c with { A = a }, display: true);
         }
         if (_moveLeft > 0) { float u = Mathf.Min(1, (1.5f - _moveLeft) * 6), a = Mathf.Min(1, _moveLeft * 3); Write(_move, 60 + _safe.X - (1 - u) * 120, Size.Y * .58f, 600, 46, _b.ViewOf(W.Teams[0].Active).Element.Lerp(Colors.White, .25f) with { A = a * u }, display: true, outline: 10); }
@@ -147,7 +157,7 @@ public partial class BattleHud : Control
     {
         if (_bannerAge < _bannerLife)
         {
-            float enter = Mathf.Min(1, _bannerAge * 7), leave = Mathf.Min(1, (_bannerLife - _bannerAge) * 5), a = enter * leave; int size = (int)((_sub ? 76 : 138) * (1 + (1 - enter) * .7f)); float y = Size.Y * (_sub ? .8f : .47f), h = _sub ? 62 : 106; Slab(0, y - h, Size.X * a, h * 1.32f, new Color(Kit.Ink, .55f * a), 0); Write(_banner, 0, y, Size.X, size, _bannerColor with { A = a }, HorizontalAlignment.Center, true, 16);
+            float enter = Mathf.Min(1, _bannerAge * 7), leave = Mathf.Min(1, (_bannerLife - _bannerAge) * 5), a = enter * leave; int size = _sub ? 76 : 138; float grow = 1 + (1 - enter) * .7f, y = Size.Y * (_sub ? .8f : .47f), h = _sub ? 62 : 106; Slab(0, y - h, Size.X * a, h * 1.32f, new Color(Kit.Ink, .55f * a), 0); Write(_banner, 0, y, Size.X, size, _bannerColor with { A = a }, HorizontalAlignment.Center, true, 16, grow, new(Size.X * .5f, y - size * .35f));
         }
         if (_noteLeft > 0) { float a = Mathf.Min(1, _noteLeft * 3); Write(_note, 0, Size.Y * .27f, Size.X, 42, _noteColor with { A = a }, HorizontalAlignment.Center, outline: 11); }
     }
