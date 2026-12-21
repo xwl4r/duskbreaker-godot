@@ -6,6 +6,7 @@ namespace Duskbreaker.Combat;
 /// <summary>Computer opponent. Reads the same state a player sees and answers with the same commands.</summary>
 public sealed class FighterAI
 {
+    private const float JutsuAt = 30, JutsuRate = .07f;
     private enum Plan { Approach, Circle, Charge, Guard, Retreat, Wait }
 
     private readonly CombatWorld _w;
@@ -25,7 +26,7 @@ public sealed class FighterAI
         (_w, _r, _style, _dummy) = (world, new SimRandom(world.Random.Next()), style, dummy);
         (_ag, _re, _gu, _su, _pa, _dc, _ju, _mash) = level switch
         {
-            0 => (.36f, 34, .12f, .02f, .03f, .06f, .25f, .07f), 1 => (.66f, 20, .32f, .07f, .12f, .25f, .55f, .12f), _ => (.9f, 11, .55f, .16f, .26f, .5f, .85f, .17f),
+            0 => (.36f, 34, .12f, .02f, .03f, .06f, .25f, .07f), 1 => (.66f, 20, .32f, .07f, .12f, .25f, .55f, .12f), _ => (.94f, 8, .6f, .075f, .3f, .5f, .85f, .17f),
         };
         switch (style)
         {
@@ -75,6 +76,7 @@ public sealed class FighterAI
         if (foe.State == FighterState.Guard && d < 2 && _r.Chance(.02f + .03f * _ag)) { c.Act = Act.Grab; return c; }
         if (me.Team.AssistCooldown == 0 && me.Team.Partner != null && d < 9 && _r.Chance(.004f * _ag)) { c.Act = Act.Assist; return c; }
         if (me.Team.SwitchCooldown == 0 && me.Team.Partner != null && _r.Chance(.0009f)) { c.Act = Act.Switch; return c; }
+        if (d is > 3.8f and < 13 && me.Team.Chakra >= JutsuAt && !(me.Team.Health < .6f && !me.Team.AwakenUsed) && foe.Invuln == 0 && _r.Chance(JutsuRate * _ju * (_style == AiStyle.Range ? 1.5f : 1) * (d > 7 ? 1 : .6f))) { c.Act = Act.Jutsu; return c; }
 
         if (--_planLeft <= 0) Decide(me, foe, d);
         bool strikeable = foe.Invuln == 0 && foe.State is not (FighterState.Knockdown or FighterState.Getup);

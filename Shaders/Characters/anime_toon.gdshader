@@ -46,9 +46,9 @@ void fragment() {
 	e += band * rim_strength * mix(rim_color * (.25 + c), element * 1.7, awaken) * (.55 + .45 * max(0., up.y + .35));
 	if (kind == 2) e += c * 2.6 * emissive_boost;
 	if (awaken > 0.) e += element * awaken * (.12 + .5 * fres) * (.8 + .2 * sin(TIME * 9. + local.y * 7.));
-	e = mix(e, flash_color * 1.5, flash);
+	e = mix(e, flash_color * 1.2, flash);
 	EMISSION = mix(e, vec3(.004, .003, .008), silhouette);
-	ALBEDO = mix(ALBEDO, vec3(0.), max(silhouette, flash * .8));
+	ALBEDO = mix(ALBEDO, vec3(0.), max(silhouette, flash * .25));
 }
 
 void light() {

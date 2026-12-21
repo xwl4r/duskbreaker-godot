@@ -131,8 +131,8 @@ public partial class VfxDirector : Node3D
             case EvKind.SprintStart: Shock(p with { Y = .06f }, 2.6f, _dust with { A = 1 }, .3f); Fx.Smoke(p, 8, _dust, 4, .4f, .6f); break;
             case EvKind.Skid: for (int i = 0; i < Fx.Scaled(12); i++) Fx.Add(new() { Pos = p + e.Dir * Fx.R(0, .06f) + Fx.Dir() * .2f, Vel = e.Dir * Fx.R(.2f, .6f) + Vector3.Up * Fx.R(.4f, 1.6f), Color = _dust, Size = .3f, Grow = .9f, Life = Fx.R(.5f, .8f), Drag = 2, Shape = Sprite.Smoke, Rot = Fx.R(0, 6) }); _arena.Ripple(p, 1.1f); break;
             case EvKind.Substitute:
-                var mat = Get("decoy", () => Res.Mat("Arena/arena_toon", ("detail", .4f))); Fx.Smoke(p + new Vector3(0, .9f, 0), 24, new(.93f, .92f, .96f, .9f), 4, .7f, .85f, .8f, .5f); Throw(EffectMeshes.Decoy, mat, p + new Vector3(0, 1, 0), new(Fx.R(-1, 1), 4.2f, Fx.R(-1, 1)), 1, 1.5f);
-                var to = p + e.Dir; Fx.Smoke(to + new Vector3(0, .9f, 0), 12, new(.93f, .92f, .96f, .8f), 3, .5f, .5f); Fx.Shards(p + Vector3.Up, 8, new(.5f, .65f, .3f), 4, Vector3.Up, .08f, 1, Sprite.Leaf); break;
+                var mat = Get("decoy", () => Res.Mat("Arena/arena_toon", ("detail", .4f))); Fx.Smoke(p + new Vector3(0, .9f, 0), 9, new(.93f, .92f, .96f, .38f), 3, .4f, .45f, .6f, .35f); Throw(EffectMeshes.Decoy, mat, p + new Vector3(0, 1, 0), new(Fx.R(-1, 1), 4.2f, Fx.R(-1, 1)), 1, 1.5f);
+                var to = p + e.Dir; Fx.Smoke(to + new Vector3(0, .9f, 0), 5, new(.93f, .92f, .96f, .3f), 2.5f, .35f, .4f); Fx.Shards(p + Vector3.Up, 8, new(.5f, .65f, .3f), 4, Vector3.Up, .08f, 1, Sprite.Leaf); break;
             case EvKind.ClashStart: Fx.Star(p, 2, Colors.White, .4f); Shock(p with { Y = .06f }, 8, new(1, .9f, .7f), .5f); Crack(p, 4.5f, c, 1); Rubble(p with { Y = .1f }, 8, 6); Flash(p, Colors.White, 8); break;
             case EvKind.ClashEnd: Fx.Star(p, 2.2f, c, .3f); Fx.Ring(p, 6, c, .5f); Fx.Sparks(p, 40, c, 15, e.Dir); Crack(p, 5, c, 1); break;
             case EvKind.JutsuSeal: Fx.Motes(e.A!.Pos, 16, c, .8f, 3); if (e.Power >= 1) { Shock(e.A.Pos with { Y = .06f }, 3, c, .4f); Fx.Glow(e.A.Chest, .9f, c, .3f); } break;
@@ -144,7 +144,7 @@ public partial class VfxDirector : Node3D
             case EvKind.AwakenEnd: Fx.Smoke(e.A!.Pos + Vector3.Up, 10, c with { A = .4f }, 2, .5f, .8f, 1.4f); break;
             case EvKind.UltCharge: Shock(p with { Y = .06f }, 7, c, .5f); Fx.Motes(p, 40, c, 1.3f, 6, .07f, 1); Fx.Inhale(p + Vector3.Up, 30, c, 4, .45f); Crack(p, 3.4f, c, 1.5f); break;
             case EvKind.UltEnd: Crack(p, 8, c, 1.2f, 8); Shock(p with { Y = .07f }, 12, c, .7f); Fx.Smoke(p, 20, _dust, 7, .9f, 1); break;
-            case EvKind.AssistIn or EvKind.AssistOut: if (e.Text == "blink") { Fx.Smoke(p + Vector3.Up, 10, c with { A = .55f }, 2.5f, .45f, .45f); } else { Fx.Smoke(p + Vector3.Up, 14, new(.9f, .9f, .95f, .8f), 3, .55f, .6f); Fx.Ring(p + Vector3.Up, 2, c, .25f); } break;
+            case EvKind.AssistIn or EvKind.AssistOut: if (e.Text == "blink") { Fx.Smoke(p + Vector3.Up, 10, c with { A = .55f }, 2.5f, .45f, .45f); } else { Fx.Smoke(p + Vector3.Up, 7, new(.9f, .9f, .95f, .4f), 3, .4f, .45f); Fx.Ring(p + Vector3.Up, 2, c, .25f); } break;
             case EvKind.Switch: Fx.Star(p + Vector3.Up, 1.8f, c, .3f); Fx.Ring(p + Vector3.Up, 4, c, .4f); Flash(p + Vector3.Up, c, 5); break;
             case EvKind.Ukemi: Fx.Ring(p, 1.8f, new(.6f, .95f, 1), .25f); Fx.Smoke(p, 5, _dust, 2, .3f, .4f); break;
             case EvKind.PhaseTwo: Shock(p with { Y = .07f }, 16, c, .9f); Fx.Inhale(p + Vector3.Up, 70, c, 7, .6f, .07f); Crack(p, 8, c, 2, 9); Fx.Smoke(p + Vector3.Up, 30, new(.12f, .04f, .22f, .8f), 6, 1, 1.2f); Flash(p + Vector3.Up, c, 10); break;

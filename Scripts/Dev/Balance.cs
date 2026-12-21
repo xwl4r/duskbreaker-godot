@@ -12,6 +12,7 @@ namespace Duskbreaker.Dev;
 /// <summary>Headless balance report: <c>godot --headless --path . res://Scenes/Dev/Balance.tscn</c>. AI against AI, no rendering, fixed seeds, sides swapped.</summary>
 public partial class Balance : Node
 {
+    private static readonly uint Off = uint.TryParse(OS.GetEnvironment("BALANCE_OFF"), out var o) ? o : 0; // other seed set
     private const int PerPairing = 40, Mirror = 14, Clock = 99 * 60, Threads = 4;
     private enum Src { Normal, Tilt, Jutsu, Ultimate, Shuriken, Throw, Assist, Counter, Other }
     private static readonly string[] SrcName = { "normal", "tilt", "jutsu", "ultimate", "shuriken", "throw", "assist", "counter", "other" };
@@ -104,7 +105,7 @@ public partial class Balance : Node
         // (a) 1v1 round robin per level
         foreach (int lv in new[] { 1, 2 })
         {
-            sw.Restart(); var jobs = new List<Job>(); uint seed = (uint)(lv * 100000);
+            sw.Restart(); var jobs = new List<Job>(); uint seed = (uint)(lv * 100000) + Off;
             for (int a = 0; a < 7; a++) for (int b = a; b < 7; b++)
             {
                 int n = a == b ? Mirror : PerPairing;
@@ -116,7 +117,7 @@ public partial class Balance : Node
         // (b) level against level
         foreach (var (hi, lo) in new[] { (1, 0), (2, 1), (2, 0) })
         {
-            sw.Restart(); var mir = new List<Job>(); var mix = new List<Job>(); uint seed = (uint)(hi * 1000 + lo) * 100000;
+            sw.Restart(); var mir = new List<Job>(); var mix = new List<Job>(); uint seed = (uint)(hi * 1000 + lo) * 100000 + Off;
             for (int f = 0; f < 7; f++) for (int rep = 0; rep < 8; rep++) { mir.Add(new(f, f, hi, lo, null, null, ++seed)); mir.Add(new(f, f, lo, hi, null, null, ++seed)); }
             for (int a = 0; a < 7; a++) for (int b = 0; b < 7; b++) if (a != b) for (int rep = 0; rep < 2; rep++) { mix.Add(new(a, b, hi, lo, null, null, ++seed)); mix.Add(new(a, b, lo, hi, null, null, ++seed)); }
             var rm = RunAll(mir); var rx = RunAll(mix);

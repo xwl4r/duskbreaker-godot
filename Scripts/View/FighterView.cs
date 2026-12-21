@@ -36,6 +36,7 @@ public partial class FighterView : Node3D
     private AfterimagePool _ghosts = null!;
     private readonly Quaternion[] _from = new Quaternion[RigData.Bones], _to = new Quaternion[RigData.Bones];
     private Vector3 _hipFrom, _hipTo, _posFrom, _posTo;
+    private int _flashSeen;
     private float _yawFrom, _yawTo, _flash, _shieldAlpha, _shieldHit, _shieldBurst = 1, _gold, _awaken, _blink = 2, _auraPower;
     private readonly int[] _bone = new int[RigData.Bones]; // the importer orders bones its own way
     private readonly float[] _morph = new float[3];
@@ -125,7 +126,7 @@ public partial class FighterView : Node3D
         Position = _posFrom.Lerp(_posTo, alpha); Rotation = new(0, Mathf.LerpAngle(_yawFrom, _yawTo, alpha), 0);
         if (s is { Hitstop: > 0, Flash: > 0 }) Position += new Vector3(Mathf.Sin(s.Frame * 9 + s.Hitstop * 2.4f), 0, Mathf.Cos(s.Hitstop * 2.4f)) * .045f * GraphicsSettings.Motion;
         for (int i = 0; i < RigData.Bones; i++) _skeleton.SetBonePoseRotation(_bone[i], _from[i].Slerp(_to[i], alpha)); _skeleton.SetBonePosePosition(_bone[0], _hipFrom.Lerp(_hipTo, alpha));
-        _flash = s is { Flash: > 0 } ? 1 : Mathf.MoveToward(_flash, 0, delta * 11); Toon.Param("flash", _flash * (GraphicsSettings.Calm ? .2f : .5f));
+        int fl = s?.Flash ?? 0; if (fl > _flashSeen) _flash = 1; _flashSeen = fl; _flash = Mathf.MoveToward(_flash, 0, delta * 14); Toon.Param("flash", _flash * (GraphicsSettings.Calm ? .12f : .32f)); // a pop on each new hit, then a quick fade
         _awaken = Mathf.MoveToward(_awaken, s?.Team.Awakened == true ? 1 : 0, delta * 2); Toon.Param("awaken", _awaken); Ink.Param("glow", Element.Rgb() * _awaken * .5f);
         Faces(s, delta); Shields(s, delta);
         if (s != null) Trails(s);

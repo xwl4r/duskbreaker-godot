@@ -236,7 +236,7 @@ public partial class SelfTest : Node
     private void Matches()
     {
         var states = new HashSet<FighterState>(); var kinds = new HashSet<EvKind>(); int best = 0, over = 0, games = 0; long ticks = 0; var wins = new int[7]; var sw = System.Diagnostics.Stopwatch.StartNew();
-        for (int g = 0; g < 63; g++)
+        for (int g = 0; g < 105; g++)
         {
             int a = g % 7, b = (g / 7 + a + 1) % 7; var w = World(a, b, (a + 2) % 7, (b + 3) % 7, (uint)(g + 1)); w.BossPhases = true; int lv = g % 3;
             w.Brains[0] = new FighterAI(w, lv, w.Teams[0].Active.Def.Style); w.Brains[1] = new FighterAI(w, lv, w.Teams[1].Active.Def.Style); games++;
