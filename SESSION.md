@@ -15,6 +15,8 @@ The self-test covers assets, all 15 languages, the save file, controller input a
 
 Screenshots go to the folder in `out=`: `godot --path . res://Scenes/Dev/Shots.tscn -- out=C:/temp/shots ui lang=ar`. Other views: `flow`, `fight=0,4,0` (player, foe, arena), `ult=3`, `arenas`, `fighters`. `modes` and `flow` write to the save file; set `APPDATA` to another folder first to keep your own progress.
 
+Fighter balance, AI against AI (about 75 s): `godot --headless --path . res://Scenes/Dev/Balance.tscn`. Set `BALANCE_OFF=7000` for a second set of matches.
+
 ## Export once set up
 
 In the editor: *Editor > Manage Export Templates* and install 4.4.1 (.NET). Then *Editor > Editor Settings > Export > Android*:
