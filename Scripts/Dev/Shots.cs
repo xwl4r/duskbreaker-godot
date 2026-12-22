@@ -32,6 +32,8 @@ public partial class Shots : Node
             if (args.Contains("modes")) await Modes();
             if (args.Contains("flow")) await Flow(args.FirstOrDefault(a => a.StartsWith("lang="))?[5..] ?? "en");
             if (args.FirstOrDefault(a => a.StartsWith("fight=")) is { } f) await Fight(f[6..]);
+            if (args.FirstOrDefault(a => a.StartsWith("burst=")) is { } bs) await Burst(bs[6..]);
+            if (args.Contains("burstui")) await BurstUi();
             GD.Print("shots done");
         }
         catch (Exception e) { GD.PrintErr(e); }
@@ -130,6 +132,44 @@ public partial class Shots : Node
             if (n < 30) await Save($"fight{v[0]}{v[1]}_{n++:00}", 1);
         }
         times.Sort(); GD.Print($"fight {spec}: {frames} frames, median {times[times.Count / 2]:0.0} ms, 95% {times[(int)(times.Count * .95)]:0.0} ms, worst {worst:0} ms, phase {_game.Battle?.Phase}, health {_game.Battle?.World.Teams[0].Health:0.00}/{_game.Battle?.World.Teams[1].Health:0.00}"); await Wait(.5f); await Save($"fight{v[0]}{v[1]}_end", 2);
+    }
+
+    private async Task Frame() { await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame); await ToSignal(RenderingServer.Singleton, RenderingServer.SignalName.FramePostDraw); }
+    private Image Grab() { var img = GetViewport().GetTexture().GetImage(); if (img.GetSize() != new Vector2I(1280, 720)) img.Resize(1280, 720); return img; }
+
+    /// <summary>Consecutive stills around the start of a combo: "player,foe,arena,seconds,every,count". Two bursts per run, 60 rendered frames per second.</summary>
+    private async Task Burst(string spec)
+    {
+        var v = spec.Split(',').Select(int.Parse).ToArray(); int every = v[4], count = v[5]; await Boot("en"); _game.Back(); _game.StartDemo(Roster.All[v[0]], Roster.All[(v[0] + 2) % 6], Roster.All[v[1]], v[2]);
+        for (int i = 0; _game.Battle is not { Phase: Core.BattlePhase.Fight } && i < 300; i++) await Wait(.1f);
+        if (_game.Battle is not { } b) { GD.PrintErr("burst: no fight started"); return; }
+        Engine.MaxFps = 60; double t0 = Time.GetTicksMsec(); int[] prev = { 0, 0 }; int bursts = 0;
+        while (bursts < 2 && b.Phase != Core.BattlePhase.Done && Time.GetTicksMsec() - t0 < 120000)
+        {
+            await Frame(); var c = b.World.Teams; int hit = Time.GetTicksMsec() - t0 < v[3] * 1000 ? -1 : c[0].Combo == 1 && prev[0] == 0 ? 0 : c[1].Combo == 1 && prev[1] == 0 ? 1 : -1; prev = new[] { c[0].Combo, c[1].Combo }; if (hit < 0) continue;
+            var imgs = new List<Image>(); var lines = new List<string>(); int atk = hit;
+            for (int k = 0; k < count; k++)
+            {
+                var a = c[atk].Active; var d = c[1 - atk].Active; imgs.Add(Grab()); lines.Add($"burst{v[0]}{v[1]} #{bursts} still {k:00} tick {b.World.Tick} {a.State}/{d.State} atk {a.Move?.Id}@{a.Frame} hitstop {a.Hitstop}/{d.Hitstop} fov {b.Cam.Fov:0.0}");
+                for (int j = 0; j < every; j++) await Frame();
+            }
+            for (int k = 0; k < imgs.Count; k++) imgs[k].SavePng($"{_out}/burst{v[0]}{v[1]}_{bursts * count + k:00}.png");
+            foreach (var l in lines) GD.Print(l); bursts++; prev = new[] { c[0].Combo, c[1].Combo };
+        }
+        Engine.MaxFps = 0; if (bursts < 2) GD.Print($"burst: only {bursts} combo(s) found");
+    }
+
+    /// <summary>Menu transitions: title to menu, three ui_down, Quick Fight; 30 stills, one every 2 frames.</summary>
+    private async Task BurstUi()
+    {
+        await Boot("en"); Engine.MaxFps = 60; var imgs = new List<Image>();
+        void Down() { foreach (bool p in new[] { true, false }) Input.ParseInputEvent(new InputEventAction { Action = "ui_down", Pressed = p }); }
+        for (int f = 0; f < 60; f++)
+        {
+            if (f == 0) _game.Back(); else if (f is 16 or 28 or 40) Down(); else if (f == 48) _game.Open(new UI.SelectPage(Core.GameMode.Quick));
+            await Frame(); if (f % 2 == 0) imgs.Add(Grab());
+        }
+        Engine.MaxFps = 0; for (int k = 0; k < imgs.Count; k++) imgs[k].SavePng($"{_out}/burstui_{k:00}.png");
     }
 
     /// <summary>The screens around a match: training with touch controls, pause, bracket, every remaining result page.</summary>
