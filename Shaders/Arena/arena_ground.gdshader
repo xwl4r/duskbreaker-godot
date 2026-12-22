@@ -28,7 +28,7 @@ void fragment() {
 		float moon = smoothstep(.09, .05, abs(r - 4.6)) + (1. - smoothstep(0., .06, max(r - 4.0, 3.5 - length(p - vec2(1.5, .6))))); em = glow * clamp(moon, 0., 1.) * (1. - dune) * .16; c = mix(c, c * 1.35 + glow * .06, clamp(moon, 0., 1.) * (1. - dune) * .7);
 	} else if (kind == 2) {
 		vec2 v = voronoi_edge(p * .42 + n * .5), v2 = voronoi_edge(p * 1.6 + 9.); float big = 1. - smoothstep(.0, .05, v.x), small = (1. - smoothstep(.0, .03, v2.x)) * step(.6, v2.y);
-		c = mix(base, alt, n) * (.9 + .2 * v.y); c = mix(c, line, big * .75 + small * .3); c = mix(c, vec3(.93, .97, 1.), smoothstep(.5, .66, n + .1 * fine)); gloss = 1. - smoothstep(.5, .66, n); em = glow * big * .22 * (.7 + .3 * sin(TIME * 1.4 + p.x * .5));
+		c = mix(base, alt, n) * (.9 + .2 * v.y); c = mix(c, line, big * .75 + small * .3); c = mix(c, vec3(.58, .73, .88) * (.9 + .22 * fbm2(p * 2.3)), smoothstep(.5, .66, n + .1 * fine) * .85); // blue-tinted snow with drifts, not white gloss = 1. - smoothstep(.5, .66, n); em = glow * big * .22 * (.7 + .3 * sin(TIME * 1.4 + p.x * .5));
 	} else {
 		vec2 v = voronoi_edge(p * .8); c = mix(base, alt, v.y) * (.78 + .4 * n); c = mix(line, c, smoothstep(.02, .09, v.x)); c = mix(c, edge, smoothstep(.55, .72, n) * .6); gloss = .7 * smoothstep(.5, .3, n);
 		float rune = smoothstep(.06, .03, abs(r - 6.2)) + smoothstep(.04, .02, abs(r - 6.5)) + smoothstep(.07, .04, abs(length(p - 4.1 * normalize(p + .0001)) - .01)) * step(.82, fract(a / 6.2832 * 8.)); em = glow * clamp(rune, 0., 1.) * .5 * (.75 + .25 * sin(TIME * 1.1));
