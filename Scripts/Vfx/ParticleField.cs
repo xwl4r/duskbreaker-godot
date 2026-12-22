@@ -43,6 +43,15 @@ public partial class ParticleField : MultiMeshInstance3D
         n = Scaled(n); for (int i = 0; i < n; i++) Add(new() { Pos = at, Vel = (Dir() + bias * R(.5f, 1.6f)) * speed * R(.35f, 1), Color = c, Size = size * R(.6f, 1.3f), Life = life * R(.6f, 1.2f), Gravity = gravity, Drag = 2.5f, Stretch = .055f, Shape = Sprite.Spark });
     }
 
+    /// <summary>Hit streaks: short, sharp, thrown along a direction in a narrow cone (some back toward the attacker).</summary>
+    public void Streaks(Vector3 at, int n, Vector3 dir, Color c, float speed, float spread = .3f, float life = .08f, float size = .045f)
+    {
+        n = Scaled(n); for (int i = 0; i < n; i++) { bool back = i % 4 == 3; var d = ((back ? -dir * .5f : dir) + Dir() * spread).Normalized(); Add(new() { Pos = at, Vel = d * speed * R(.55f, 1.15f) * (back ? .6f : 1), Color = c, Size = size * R(.7f, 1.2f), Life = life * R(.7f, 1.2f), Drag = 3, Stretch = .035f, Shape = Sprite.Spark }); }
+    }
+
+    /// <summary>Screen-plane angle of a world direction, for sprites that rotate (strokes).</summary>
+    public float ScreenAngle(Vector3 d) { if (GetViewport()?.GetCamera3D() is not { } cam) return R(0, 6); var b = cam.GlobalBasis; return Mathf.Atan2(d.Dot(b.Y), d.Dot(b.X)); }
+
     public void Smoke(Vector3 at, int n, Color c, float speed = 1.5f, float size = .4f, float life = .6f, float up = .6f, float spread = .3f)
     {
         n = Scaled(n); for (int i = 0; i < n; i++) { var d = Dir(); Add(new() { Pos = at + d * spread, Vel = d * speed * R(.4f, 1) * new Vector3(1, .35f, 1) + Vector3.Up * up * R(.5f, 1), Color = c with { A = c.A * R(.6f, 1) }, Size = size * R(.6f, 1.2f), Grow = size * 1.5f, Life = life * R(.7f, 1.2f), Drag = 3, Rot = R(0, 6), Spin = R(-1, 1), Shape = Sprite.Smoke }); } // Draw keeps puffs above the floor
