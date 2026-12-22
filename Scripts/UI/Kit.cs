@@ -2,6 +2,7 @@ using System;
 using Duskbreaker.Audio;
 using Duskbreaker.Controls;
 using Duskbreaker.Core;
+using Duskbreaker.Settings;
 using Godot;
 
 namespace Duskbreaker.UI;
@@ -56,10 +57,13 @@ public static class Kit
 
     public static Button Button(string text, Action press, float width = 0, bool primary = false, int size = 28)
     {
-        var b = new Button { Text = text, CustomMinimumSize = new(width, 62) }; b.AddThemeFontSizeOverride("font_size", size);
-        if (primary) { b.AddThemeStyleboxOverride("normal", Box(new Color("b4441f"), new Color(Gold, .8f), 2)); b.AddThemeStyleboxOverride("hover", Box(new Color("d9602a"), Gold, 2)); }
+        var b = new MenuButton { Text = text, Primary = primary, FontSize = size, CustomMinimumSize = new(width, 68) };
         b.Pressed += () => { SfxManager.Play("ui_select"); press(); }; Ticks(b); return b;
     }
+
+    /// <summary>Motion at full strength? Reduced motion snaps every animation.</summary>
+    public static bool Animated => GraphicsSettings.Motion >= .5f;
+    public static float Ease(float t) { t = Mathf.Clamp(t, 0, 1); return 1 - (1 - t) * (1 - t) * (1 - t); }
 
     /// <summary>The move sound for keyboard and controller focus.</summary>
     public static void Ticks(Control c) => c.FocusEntered += () => { if (InputRouter.Device != InputDevice.Touch) SfxManager.Play("ui_move", -8); };
@@ -93,7 +97,7 @@ public partial class Stepper : Button
 {
     private readonly string _label; private readonly Func<string> _value; private readonly Action<int> _move;
     public Stepper() : this("", () => "", _ => { }) { }
-    public Stepper(string label, Func<string> value, Action<int> move) { (_label, _value, _move) = (label, value, move); CustomMinimumSize = new(0, 58); SizeFlagsHorizontal = SizeFlags.ExpandFill; Kit.Ticks(this); }
+    public Stepper(string label, Func<string> value, Action<int> move) { (_label, _value, _move) = (label, value, move); CustomMinimumSize = new(0, 66); SizeFlagsHorizontal = SizeFlags.ExpandFill; Kit.Ticks(this); }
 
     public static Stepper Of(string label, string[] choices, Func<int> get, Action<int> set) => new(label, () => choices[Math.Clamp(get(), 0, choices.Length - 1)], d => set((get() + d + choices.Length) % choices.Length));
 
@@ -107,9 +111,9 @@ public partial class Stepper : Button
 
     public override void _Draw()
     {
-        var f = Kit.Body; bool rtl = IsLayoutRtl(); float y = Size.Y * .5f + 9, pad = 24, right = Size.X * .46f; var col = HasFocus() ? Kit.Gold : Kit.Paper;
-        float lw = Size.X * .5f - pad - 12; DrawString(f, new(rtl ? Size.X * .5f + 12 : pad, y), _label, rtl ? HorizontalAlignment.Right : HorizontalAlignment.Left, lw, Kit.Fit(f, _label, 25, lw), Kit.Paper);
-        float x = rtl ? pad : Size.X - right - pad; DrawString(f, new(x + 24, y), _value(), HorizontalAlignment.Center, right - 48, Kit.Fit(f, _value(), 25, right - 48), col);
+        var f = Kit.Body; bool rtl = IsLayoutRtl(); float y = Size.Y * .5f + 10, pad = 24, right = Size.X * .46f; var col = HasFocus() ? Kit.Gold : Kit.Paper;
+        float lw = Size.X * .5f - pad - 12; DrawString(f, new(rtl ? Size.X * .5f + 12 : pad, y), _label, rtl ? HorizontalAlignment.Right : HorizontalAlignment.Left, lw, Kit.Fit(f, _label, 27, lw), Kit.Paper);
+        float x = rtl ? pad : Size.X - right - pad; DrawString(f, new(x + 24, y), _value(), HorizontalAlignment.Center, right - 48, Kit.Fit(f, _value(), 27, right - 48), col);
         float cy = Size.Y * .5f; foreach (int s in new[] { -1, 1 }) { float cx = s < 0 ? x + 8 : x + right - 8; DrawColoredPolygon(new Vector2[] { new(cx + s * 8, cy), new(cx - s * 5, cy - 9), new(cx - s * 5, cy + 9) }, col); }
     }
 }
@@ -119,7 +123,7 @@ public partial class Level : Button
 {
     private readonly string _label; private readonly Func<float> _get; private readonly Action<float> _set; private bool _drag;
     public Level() : this("", () => 0, _ => { }) { }
-    public Level(string label, Func<float> get, Action<float> set) { (_label, _get, _set) = (label, get, set); CustomMinimumSize = new(0, 58); SizeFlagsHorizontal = SizeFlags.ExpandFill; Kit.Ticks(this); }
+    public Level(string label, Func<float> get, Action<float> set) { (_label, _get, _set) = (label, get, set); CustomMinimumSize = new(0, 66); SizeFlagsHorizontal = SizeFlags.ExpandFill; Kit.Ticks(this); }
 
     private Rect2 Bar => new(IsLayoutRtl() ? 110 : Size.X * .5f, Size.Y * .5f - 9, Size.X * .5f - 110, 18);
     private void Put(float v) { v = Mathf.Clamp(Mathf.Snapped(v, .05f), 0, 1); if (Math.Abs(v - _get()) < .001f) return; _set(v); QueueRedraw(); SfxManager.Play("ui_toggle", -8); }
@@ -132,9 +136,9 @@ public partial class Level : Button
 
     public override void _Draw()
     {
-        var f = Kit.Body; bool rtl = IsLayoutRtl(); float y = Size.Y * .5f + 9, v = _get(); var r = Bar; DrawString(f, new(rtl ? Size.X * .5f : 24, y), _label, rtl ? HorizontalAlignment.Right : HorizontalAlignment.Left, Size.X * .5f - 30, 25, Kit.Paper);
+        var f = Kit.Body; bool rtl = IsLayoutRtl(); float y = Size.Y * .5f + 10, v = _get(); var r = Bar; DrawString(f, new(rtl ? Size.X * .5f : 24, y), _label, rtl ? HorizontalAlignment.Right : HorizontalAlignment.Left, Size.X * .5f - 30, 27, Kit.Paper);
         Slab(r, new Color(1, 1, 1, .12f)); if (v > 0) Slab(rtl ? new(r.End.X - r.Size.X * v, r.Position.Y, r.Size.X * v, r.Size.Y) : new(r.Position, new(r.Size.X * v, r.Size.Y)), HasFocus() ? Kit.Gold : Kit.Gold.Darkened(.18f));
-        DrawString(f, new(rtl ? 20 : Size.X - 94, y), $"{Mathf.RoundToInt(v * 100)}%", HorizontalAlignment.Center, 76, 23, Kit.Dim);
+        DrawString(f, new(rtl ? 20 : Size.X - 94, y), $"{Mathf.RoundToInt(v * 100)}%", HorizontalAlignment.Center, 76, 24, Kit.Dim);
     }
     private void Slab(Rect2 r, Color c) { float k = 4; DrawColoredPolygon(new Vector2[] { new(r.Position.X + k, r.Position.Y), new(r.End.X + k, r.Position.Y), new(r.End.X - k, r.End.Y), new(r.Position.X - k, r.End.Y) }, c); }
 }
@@ -146,9 +150,21 @@ public abstract partial class Page : Control
     protected Control? First;
     /// <summary>Darkness behind the page, over the 3D stage.</summary>
     protected virtual float Shade => .0f;
+    /// <summary>Gradient from the left edge (share of the width) and from the bottom (pixels) behind the text.</summary>
+    protected virtual (float Side, float Bottom) Fade => (0, 0);
 
-    public override void _Ready() { SetAnchorsAndOffsetsPreset(LayoutPreset.FullRect); Theme = Kit.Theme; ProcessMode = ProcessModeEnum.Always; Rebuild(); Loc.Changed += Rebuild; InputRouter.DeviceChanged += OnDevice; }
+    public override void _Ready() { SetAnchorsAndOffsetsPreset(LayoutPreset.FullRect); Theme = Kit.Theme; ProcessMode = ProcessModeEnum.Always; Rebuild(); Loc.Changed += Rebuild; InputRouter.DeviceChanged += OnDevice; Enter(); }
     public override void _ExitTree() { Loc.Changed -= Rebuild; InputRouter.DeviceChanged -= OnDevice; }
+    public override void _Notification(int what) { if (what == NotificationVisibilityChanged && Visible && IsInsideTree()) Callable.From(Enter).CallDeferred(); }
+
+    /// <summary>Page change: the page slides in from the reading direction and fades up (~0.2 s) while its buttons follow one after another.</summary>
+    private ulong _entered;
+    public void Enter()
+    {
+        if (!IsInsideTree() || !Kit.Animated || Time.GetTicksMsec() - _entered < 120) return; _entered = Time.GetTicksMsec(); int n = 0; foreach (var c in Focusables()) if (c is MenuButton m) m.Enter(.025f * Math.Min(n++, 8));
+        var t = CreateTween().SetParallel(); t.TweenProperty(this, "modulate:a", 1f, .2f).From(0f); t.TweenProperty(this, "position:x", 0f, .2f).From(Loc.Rtl ? -48f : 48f).SetTrans(Tween.TransitionType.Cubic).SetEase(Tween.EaseType.Out);
+    }
+    protected void Pulse(Color c) => AddChild(new Flash(c));
 
     private int _left = -1;
     /// <summary>Hides the page under a newer one and remembers where the focus was.</summary>
@@ -159,7 +175,7 @@ public abstract partial class Page : Control
     {
         int keep = FocusIndex(); if (keep < 0) keep = _left; if (Visible) _left = -1;
         foreach (var c in GetChildren()) { RemoveChild(c); c.QueueFree(); } LayoutDirection = Loc.Rtl ? LayoutDirectionEnum.Rtl : LayoutDirectionEnum.Ltr; First = null;
-        if (Shade > 0) AddChild(new ColorRect { Color = new Color(.03f, .015f, .06f, Shade), MouseFilter = MouseFilterEnum.Stop }.At(0, 0, 1, 1)); Build(); var all = Focusables(); if (keep >= 0 && keep < all.Count) First = all[keep]; Callable.From(Aim).CallDeferred();
+        if (Shade > 0) AddChild(new ColorRect { Color = new Color(.03f, .015f, .06f, Shade), MouseFilter = MouseFilterEnum.Stop }.At(0, 0, 1, 1)); var (side, bottom) = Fade; if (side > 0 || bottom > 0) AddChild(new Scrim(side, bottom, false).At(0, 0, 1, 1)); Build(); var all = Focusables(); if (keep >= 0 && keep < all.Count) First = all[keep]; Callable.From(Aim).CallDeferred();
     }
 
     private Godot.Collections.Array<Control> Focusables() { var list = new Godot.Collections.Array<Control>(); Walk(this); return list; void Walk(Node n) { foreach (var c in n.GetChildren()) { if (c is Control { FocusMode: FocusModeEnum.All } k) list.Add(k); Walk(c); } } }
@@ -173,7 +189,7 @@ public abstract partial class Page : Control
 
     protected Control Header(string title, bool back = true)
     {
-        var safe = Kit.Safe(this); var row = Kit.Row(24); if (back) { var b = Kit.Button(Loc.Rtl ? "›" : "‹", Back, 84, size: 38); b.TooltipText = Loc.T("back"); row.AddChild(b); }
+        var safe = Kit.Safe(this); var row = Kit.Row(24); if (back) { var b = Kit.Button(Loc.Rtl ? "›" : "‹", Back, 96, size: 44); b.TooltipText = Loc.T("back"); row.AddChild(b); }
         row.AddChild(Kit.Text(title, 52, Kit.Gold, display: true)); AddChild(row.At(0, 0, 1, 0, 40 + safe.X, 26 + safe.Y, -40 - safe.Z)); return row;
     }
 }
