@@ -372,5 +372,5 @@ Taring Senja
 Bayangan Naik
 Panen Kehampaan
 Serbuan Korona
-Suara Jepang: VOICEVOX:玄野武宏, VOICEVOX:春日部つむぎ, VOICEVOX:麒ヶ島宗麟, VOICEVOX:雀松朱司, VOICEVOX:白上虎太郎, VOICEVOX:冥鳴ひまり, VOICEVOX:波音リツ (https://voicevox.hiroshiba.jp/term/)
+Suara Jepang: VOICEVOX:玄野武宏, VOICEVOX:春日部つむぎ, VOICEVOX:麒ヶ島宗麟, VOICEVOX:雀松朱司, VOICEVOX:白上虎太郎, VOICEVOX:九州そら, VOICEVOX:波音リツ (https://voicevox.hiroshiba.jp/term/)
 Dibuat dengan Godot Engine (lisensi MIT).

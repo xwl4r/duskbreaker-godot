@@ -372,5 +372,5 @@ A 跳跃 · B 投掷 · X 攻击 · Y 查克拉 · LB 支援 · RB 防御（RB+L
 升影
 虚空收割
 日冕突袭
-日语语音：VOICEVOX:玄野武宏, VOICEVOX:春日部つむぎ, VOICEVOX:麒ヶ島宗麟, VOICEVOX:雀松朱司, VOICEVOX:白上虎太郎, VOICEVOX:冥鳴ひまり, VOICEVOX:波音リツ (https://voicevox.hiroshiba.jp/term/)
+日语语音：VOICEVOX:玄野武宏, VOICEVOX:春日部つむぎ, VOICEVOX:麒ヶ島宗麟, VOICEVOX:雀松朱司, VOICEVOX:白上虎太郎, VOICEVOX:九州そら, VOICEVOX:波音リツ (https://voicevox.hiroshiba.jp/term/)
 使用 Godot Engine 制作（MIT 许可证）。
