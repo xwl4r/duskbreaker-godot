@@ -372,5 +372,5 @@ Crocs du Crépuscule
 Ombre Montante
 Moisson du Vide
 Ruée de la Couronne
-Voix japonaises : HTS Voice « Mei » et « Takumi », Nagoya Institute of Technology, MMDAgent Project (CC BY 3.0). Tonalité modifiée.
+Voix japonaises : VOICEVOX:玄野武宏, VOICEVOX:春日部つむぎ, VOICEVOX:麒ヶ島宗麟, VOICEVOX:雀松朱司, VOICEVOX:白上虎太郎, VOICEVOX:冥鳴ひまり, VOICEVOX:波音リツ (https://voicevox.hiroshiba.jp/term/)
 Créé avec Godot Engine (licence MIT).

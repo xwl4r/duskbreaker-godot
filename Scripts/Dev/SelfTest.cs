@@ -49,10 +49,10 @@ public partial class SelfTest : Node
         foreach (var d in Roster.All)
         {
             var m = GD.Load<PackedScene>(d.Model)?.Instantiate(); Check(m != null && m.FindChildren("*", "Skeleton3D", true, false).Count == 1 && m.FindChildren("*", "MeshInstance3D", true, false).Count > 0, $"{d.English} GLB has a skeleton and meshes"); m?.Free();
-            var clips = Files($"res://audio/vo/{d.Id}", ".ogg").ToArray(); Check(clips.Length == 18, $"{d.English} has 18 voice clips, found {clips.Length}"); foreach (var c in clips) Check(GD.Load<AudioStream>(c)?.GetLength() > .1, c);
+            var clips = Files($"res://audio/vo/{d.Id}", ".ogg").ToArray(); Check(clips.Length == VoiceManager.Clips.Length, $"{d.English} has {VoiceManager.Clips.Length} voice clips, found {clips.Length}"); foreach (var c in VoiceManager.Clips) Check(GD.Load<AudioStream>(VoiceManager.Path(d.Id, c)) is { } vs && vs.GetLength() > .1 && vs.GetLength() < 4, $"{d.English} clip {c} exists and is 0.1-4 s");
         }
         Check(SfxManager.Catalog.Length == 41, "41 sound banks"); foreach (var (bank, takes) in SfxManager.Catalog) { for (int i = 1; i <= takes; i++) Check(GD.Load<AudioStream>(SfxManager.Path(bank, i))?.GetLength() > .01, $"sound {bank}_{i}"); Check(!FileAccess.FileExists(SfxManager.Path(bank, takes + 1)), $"every take of {bank} is used"); }
-        foreach (var t in new[] { "menu", "battle1", "battle2", "boss" }) Check(GD.Load<AudioStream>($"res://audio/music/{t}.mp3")?.GetLength() > 20, $"music {t}");
+        foreach (var t in new[] { "menu", "battle1", "battle2", "boss" }) Check(GD.Load<AudioStream>($"res://audio/music/{t}.ogg")?.GetLength() > 20, $"music {t}");
         foreach (var s in Files("res://Shaders", ".gdshader")) Check(GD.Load<Shader>(s) is { } sh && sh.GetShaderUniformList() is not null, s);
         foreach (var s in Files("res://Scenes", ".tscn")) Check(GD.Load<PackedScene>(s)?.CanInstantiate() == true, s);
         foreach (var b in new[] { "Master", "Music", "SFX", "Voice" }) Check(AudioServer.GetBusIndex(b) >= 0, $"audio bus {b}");

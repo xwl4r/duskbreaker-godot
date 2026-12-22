@@ -372,5 +372,5 @@ FPS 표시
 떠오르는 그림자
 공허의 수확
 코로나 러시
-일본어 음성: HTS Voice "Mei", "Takumi", Nagoya Institute of Technology, MMDAgent Project (CC BY 3.0). 음높이와 음색을 수정함.
+일본어 음성: VOICEVOX:玄野武宏, VOICEVOX:春日部つむぎ, VOICEVOX:麒ヶ島宗麟, VOICEVOX:雀松朱司, VOICEVOX:白上虎太郎, VOICEVOX:冥鳴ひまり, VOICEVOX:波音リツ (https://voicevox.hiroshiba.jp/term/)
 Godot Engine으로 제작 (MIT 라이선스).

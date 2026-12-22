@@ -8,7 +8,7 @@ public partial class MusicManager : Node
 {
     public static readonly string[] Tracks = { "menu", "battle1", "battle2", "boss" };
     public static MusicManager? Instance { get; private set; }
-    public static string Path(string track) => $"res://audio/music/{track}.mp3";
+    public static string Path(string track) => $"res://audio/music/{track}.ogg";
     private readonly AudioStreamPlayer[] _deck = new AudioStreamPlayer[2];
     private readonly float[] _level = new float[2];
     private int _on; private float _fade = 1, _duckLeft, _duck = 1; private string _track = "";
@@ -21,7 +21,7 @@ public partial class MusicManager : Node
     private void Change(string track, float fade)
     {
         if (_track == track) return; _track = track; _fade = Math.Max(.05f, fade); _on ^= 1; var p = _deck[_on];
-        var s = GD.Load<AudioStreamMP3>(Path(track)); s.Loop = true; p.Stream = s; _level[_on] = 0; p.VolumeDb = -80; p.Play();
+        var s = GD.Load<AudioStreamOggVorbis>(Path(track)); s.Loop = true; p.Stream = s; _level[_on] = 0; p.VolumeDb = -80; p.Play();
     }
 
     public void Duck(float seconds) => _duckLeft = Math.Max(_duckLeft, seconds);

@@ -372,5 +372,5 @@ A قفز · B رمي · X هجوم · Y تشاكرا · LB مساعدة · RB ص
 الظل الصاعد
 حصاد العدم
 اندفاع الهالة
-الأصوات اليابانية: نماذج HTS Voice «Mei» و«Takumi» من معهد ناغويا للتقنية، مشروع MMDAgent (CC BY 3.0)، وتم تعديل النبرة.
+الأصوات اليابانية: VOICEVOX:玄野武宏, VOICEVOX:春日部つむぎ, VOICEVOX:麒ヶ島宗麟, VOICEVOX:雀松朱司, VOICEVOX:白上虎太郎, VOICEVOX:冥鳴ひまり, VOICEVOX:波音リツ (https://voicevox.hiroshiba.jp/term/)
 صُنعت بمحرك Godot (رخصة MIT).

@@ -12,7 +12,7 @@ public static class GameSettings
     public static event Action? Changed;
 
     public static string Language = "en";
-    public static float[] Volumes = { 1, .7f, .9f, 1 };
+    public static float[] Volumes = { 1, .8f, .9f, 1 };
     public static int TouchMode, TouchSize = 1; // 0 simple, 1 pro; small, normal, large
     public static bool Vibration = true, UltimateMash = true, BestOfThree = true;
 
