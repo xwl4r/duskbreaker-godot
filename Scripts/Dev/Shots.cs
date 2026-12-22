@@ -30,7 +30,6 @@ public partial class Shots : Node
             if (args.Contains("portrait")) await Portrait();
             if (args.Contains("ui")) await Pages(args.FirstOrDefault(a => a.StartsWith("lang="))?[5..] ?? "en");
             if (args.Contains("modes")) await Modes();
-            if (args.Contains("burstui")) await BurstUi();
             if (args.Contains("flow")) await Flow(args.FirstOrDefault(a => a.StartsWith("lang="))?[5..] ?? "en");
             if (args.FirstOrDefault(a => a.StartsWith("fight=")) is { } f) await Fight(f[6..]);
             if (args.FirstOrDefault(a => a.StartsWith("burst=")) is { } bs) await Burst(bs[6..]);
@@ -121,14 +120,6 @@ public partial class Shots : Node
         _game.Open(new UI.ControllerPage()); await Snap("controller"); _game.Back(); _game.Open(new UI.ProfilePage()); await Snap("profile"); _game.Back(); _game.Open(new UI.HowPage()); await Snap("how"); _game.Back(); _game.Open(new UI.AboutPage()); await Snap("about"); _game.Back(); _game.Open(new UI.CardsPage(new[] { 1, 5, 9 })); await Snap("cards");
     }
 
-    /// <summary>The menu opening and the select page opening, a still every 50 ms: checks page transitions and the staggered buttons.</summary>
-    private async Task BurstUi()
-    {
-        await Boot("en"); _game.Back(); for (int i = 0; i < 6; i++) { await Wait(.05f); await Save($"burstui_menu{i}", 2); }
-        await Wait(.8f); _game.Open(new UI.SelectPage(Core.GameMode.Quick)); for (int i = 0; i < 8; i++) { await Wait(.05f); await Save($"burstui_sel{i}", 2); }
-        await Wait(1.5f); await Save("burstui_late_sel", 2); _game.Back(); await Wait(.8f); _game.Open(new UI.SettingsPage()); await Wait(1.5f); await Save("burstui_late_set", 2);
-    }
-
     private static int[] Compiles() => new[] { Performance.Monitor.PipelineCompilationsCanvas, Performance.Monitor.PipelineCompilationsMesh, Performance.Monitor.PipelineCompilationsSurface, Performance.Monitor.PipelineCompilationsDraw, Performance.Monitor.PipelineCompilationsSpecialization }.Select(m => (int)Performance.GetMonitor(m)).ToArray();
 
     /// <summary>A computer-against-computer match through the real game: "player,foe,arena[,seconds]".</summary>
@@ -168,7 +159,7 @@ public partial class Shots : Node
         Engine.MaxFps = 0; if (bursts < 2) GD.Print($"burst: only {bursts} combo(s) found");
     }
 
-    /// <summary>Menu transitions: title to menu, three ui_down, Quick Fight; 30 stills, one every 2 frames.</summary>
+    /// <summary>Menu transitions: title to menu, three ui_down, Quick Fight; 30 stills, one every 2 frames, then late stills of select and settings.</summary>
     private async Task BurstUi()
     {
         await Boot("en"); Engine.MaxFps = 60; var imgs = new List<Image>();
@@ -179,6 +170,7 @@ public partial class Shots : Node
             await Frame(); if (f % 2 == 0) imgs.Add(Grab());
         }
         Engine.MaxFps = 0; for (int k = 0; k < imgs.Count; k++) imgs[k].SavePng($"{_out}/burstui_{k:00}.png");
+        await Wait(1.5f); await Save("burstui_late_sel", 2); _game.Back(); await Wait(.8f); _game.Open(new UI.SettingsPage()); await Wait(1.5f); await Save("burstui_late_set", 2); // fully settled select and settings pages
     }
 
     /// <summary>The screens around a match: training with touch controls, pause, bracket, every remaining result page.</summary>
@@ -197,7 +189,7 @@ public partial class Shots : Node
         foreach (bool won in new[] { true, false }) { var r = _game.Battle!.Report(won); _game.Open(new UI.ResultPage(r, Meta.SaveGame.Settle(r), won ? 0 : 1, won)); await Wait(1.2f); await Snap(won ? "win" : "lose"); _game.Back(); }
     }
 
-    private static int Saved(string key) { using var f = FileAccess.Open(Meta.SaveGame.Path, FileAccess.ModeFlags.Read); return f != null && Json.ParseString(f.GetAsText()).Obj is Godot.Collections.Dictionary d && d.TryGetValue(key, out var v) ? v.AsInt32() : -1; }
+    private static int Saved(string key) { using var f = FileAccess.Open(Meta.SaveGame.Path, FileAccess.ModeFlags.Read); return f != null && f.GetLength() > 0 && Json.ParseString(f.GetAsText()).Obj is Godot.Collections.Dictionary d && d.TryGetValue(key, out var v) ? v.AsInt32() : -1; }
 
     /// <summary>Plays every mode through its real flow, ending each round by the clock with the foe almost down.</summary>
     private async Task Modes()
