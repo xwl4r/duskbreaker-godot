@@ -29,7 +29,7 @@ public partial class Stage : Node3D
     public void Show(FighterDef d, int palette)
     {
         bool same = _who?.Def == d; if (same && palette == _palette) return; _who?.QueueFree(); _palette = palette; _who = FighterView.Create(d, palette); _who.Directed = true; AddChild(_who); _who.SetMood(_arena.Mood); _who.Place(default, 0); _since = same ? 9 : 0;
-        if (!same) { _who.Act(new PoseKey(0, d.Blade ? "wThru" : "wJabR", 1), new PoseKey(8, d.Blade ? "slR1" : "palmR", 4), new PoseKey(40, d.WinPose, 16), new PoseKey(170, d.IdlePose, 20)); _fx.Ring(new(0, 1, 0), 3.4f, _who.Element, .4f); _fx.Motes(default, 30, _who.Element, 1.1f, 4, .06f, 1); }
+        if (!same) { _who.Act(new PoseKey(0, d.Blade ? "wThru" : "wJabR", 1), new PoseKey(8, d.Blade ? "slR1" : "palmR", 4), new PoseKey(30, d.IdlePose, 16)); _fx.Ring(new(0, 1, 0), 3.4f, _who.Element, .4f); _fx.Motes(default, 30, _who.Element, 1.1f, 4, .06f, 1); }
     }
 
     public override void _Process(double delta)
