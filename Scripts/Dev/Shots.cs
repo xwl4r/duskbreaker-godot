@@ -124,6 +124,7 @@ public partial class Shots : Node
     {
         await Boot("en"); _game.Back(); for (int i = 0; i < 6; i++) { await Wait(.05f); await Save($"burstui_menu{i}", 2); }
         await Wait(.8f); _game.Open(new UI.SelectPage(Core.GameMode.Quick)); for (int i = 0; i < 8; i++) { await Wait(.05f); await Save($"burstui_sel{i}", 2); }
+        await Wait(1.5f); await Save("burstui_late_sel", 2); _game.Back(); await Wait(.8f); _game.Open(new UI.SettingsPage()); await Wait(1.5f); await Save("burstui_late_set", 2);
     }
 
     private static int[] Compiles() => new[] { Performance.Monitor.PipelineCompilationsCanvas, Performance.Monitor.PipelineCompilationsMesh, Performance.Monitor.PipelineCompilationsSurface, Performance.Monitor.PipelineCompilationsDraw, Performance.Monitor.PipelineCompilationsSpecialization }.Select(m => (int)Performance.GetMonitor(m)).ToArray();
