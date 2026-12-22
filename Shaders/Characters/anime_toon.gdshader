@@ -35,7 +35,8 @@ void fragment() {
 		c = mix(c, l * palette.rgb * 1.35, palette.a * (1. - .85 * skin));
 	}
 	c = mix(c, mix(vec3(.35, .62, .85), vec3(.9, .98, 1.), dot(c, vec3(.33))), frost);
-	c *= mix(1., .66, smoothstep(.45, 1., dot(c, vec3(.3, .59, .11)))); // white cloth stays below the glow threshold
+	c = mix(vec3(dot(c, vec3(.3, .59, .11))), c, 1.14); // a little more colour: skin and hair were washing out
+	c *= mix(1., .6, smoothstep(.4, .95, dot(c, vec3(.3, .59, .11)))); // white cloth stays below the glow threshold and keeps its folds
 	ALBEDO = c;
 	ROUGHNESS = kind == 3 ? .35 : kind == 1 ? .12 : .75;
 	SPECULAR = kind == 3 ? .5 : kind == 1 ? .14 : 0.;
@@ -54,8 +55,10 @@ void fragment() {
 void light() {
 	float ndl = dot(NORMAL, LIGHT), a = ATTENUATION;
 	// two steps: shade -> half tone -> lit
-	float lit = smoothstep(.02, .07, ndl) * smoothstep(.3, .5, a), half_tone = smoothstep(-.32, -.26, ndl);
-	vec3 ramp = mix(shade_tint * shade_tint * .75, shade_tint, half_tone); ramp = mix(ramp, vec3(1.), lit);
+	// hard-edged cel steps: the edge is about two pixels wide whatever the surface angle
+	float edge = max(fwidth(ndl), .004);
+	float lit = smoothstep(.04 - edge, .04 + edge, ndl) * smoothstep(.36, .44, a), half_tone = smoothstep(-.3 - edge, -.3 + edge, ndl);
+	vec3 ramp = mix(shade_tint * shade_tint * .6, shade_tint * .85, half_tone); ramp = mix(ramp, vec3(.84), lit);
 	DIFFUSE_LIGHT += ramp * LIGHT_COLOR / PI * (LIGHT_IS_DIRECTIONAL ? 1. : a);
 	float s = pow(max(0., dot(NORMAL, normalize(LIGHT + VIEW))), mix(90., 22., ROUGHNESS));
 	SPECULAR_LIGHT += smoothstep(.42, .5, s) * SPECULAR_AMOUNT * .55 * lit * LIGHT_COLOR / PI;

@@ -41,10 +41,11 @@ public sealed class RigData
     public static int[] Parents => Table.Value.Parents;
     public readonly Vector3[] Offsets = new Vector3[Bones];
     public readonly float HipHeight;
+    public readonly string Id;
 
     public RigData(string id)
     {
-        var j = Table.Value.Joints[id]; HipHeight = j[0].Y;
+        Id = id; var j = Table.Value.Joints[id]; HipHeight = j[0].Y;
         for (int i = 1; i < Bones; i++) Offsets[i] = j[i] - j[Parents[i]];
     }
 

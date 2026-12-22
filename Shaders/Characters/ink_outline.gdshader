@@ -7,6 +7,6 @@ uniform vec3 glow : source_color = vec3(0.);
 uniform float dissolve = 0.;
 void vertex() {
 	float d = length((MODELVIEW_MATRIX * vec4(VERTEX, 1.)).xyz);
-	VERTEX += NORMAL * width * .0012 * clamp(d, 1.2, 9.) * COLOR.a;
+	VERTEX += NORMAL * width * .0014 * clamp(d, .8, 14.) * COLOR.a;
 }
 void fragment() { if (dissolve > .3) discard; ALBEDO = ink + glow; }
