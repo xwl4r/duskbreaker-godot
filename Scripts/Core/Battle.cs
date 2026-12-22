@@ -185,7 +185,7 @@ public partial class Battle : Node3D
     private void Intro()
     {
         int side = _phaseTime < IntroLength * .5f ? 0 : 1; float u = _phaseTime / (IntroLength * .5f) - side; if (_phaseTime >= IntroLength) { Enter(BattlePhase.Ready); return; }
-        var f = Lead(side); if (!_warned[side]) { _warned[side] = true; VoiceManager.Say(f.Def.Id, side == 0 ? "atk_heavy_1" : "atk_heavy_2", VoiceManager.Priority.Skill, side); SfxManager.Play("whoosh_heavy", -4); }
+        var f = Lead(side); if (!_warned[side]) { _warned[side] = true; VoiceManager.Say(f.Def.Id, "intro", VoiceManager.Priority.Skill, side); SfxManager.Play("whoosh_heavy", -4); }
         float yaw = f.Yaw + (side == 0 ? .75f : -.75f) - u * .28f * (side == 0 ? 1 : -1); var at = f.Position; Cam.Fov = 38; Cam.LookAtFromPosition(at + new Vector3(Mathf.Sin(yaw) * (2.9f - .4f * u), .85f + .25f * u, Mathf.Cos(yaw) * (2.9f - .4f * u)), at + new Vector3(0, 1.2f * f.Def.Scale, 0));
     }
 
@@ -193,7 +193,7 @@ public partial class Battle : Node3D
     {
         if (_winner == null && _phaseTime > 1.9f && World.Winner >= 0)
         {
-            _winner = Lead(World.Winner); _winner.Place(_winner.Where with { Y = 0 }, _winner.Yaw); _winner.Directed = true; _winner.Act(new PoseKey(0, _winner.Def.WinPose, 16)); VoiceManager.Say(_winner.Def.Id, "win", VoiceManager.Priority.Story, World.Winner);
+            _winner = Lead(World.Winner); _winner.Place(_winner.Where with { Y = 0 }, _winner.Yaw); _winner.Directed = true; _winner.Act(new PoseKey(0, _winner.Def.WinPose, 16)); VoiceManager.Win(_winner.Def.Id, World.Winner);
         }
         if (_winner != null) { float u = Mathf.Min(1, (_phaseTime - 1.9f) / 2.4f), yaw = _winner.Yaw + .5f - .35f * u; var at = _winner.Position; Cam.Fov = 40; Cam.LookAtFromPosition(at + new Vector3(Mathf.Sin(yaw) * 2.9f, 1.05f, Mathf.Cos(yaw) * 2.9f), at + new Vector3(0, 1.15f, 0)); }
         if (_phaseTime < (World.Winner < 0 ? 2.6f : 4.6f)) return;

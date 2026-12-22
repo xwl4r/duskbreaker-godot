@@ -372,5 +372,5 @@ FPS काउंटर दिखाएँ
 उठती छाया
 शून्य की फ़सल
 कोरोना धावा
-जापानी आवाज़ें: HTS Voice "Mei" और "Takumi", Nagoya Institute of Technology, MMDAgent Project (CC BY 3.0)। स्वर बदला गया।
+जापानी आवाज़ें: VOICEVOX:玄野武宏, VOICEVOX:春日部つむぎ, VOICEVOX:麒ヶ島宗麟, VOICEVOX:雀松朱司, VOICEVOX:白上虎太郎, VOICEVOX:冥鳴ひまり, VOICEVOX:波音リツ (https://voicevox.hiroshiba.jp/term/)
 Godot Engine से बनाया गया (MIT लाइसेंस)।
