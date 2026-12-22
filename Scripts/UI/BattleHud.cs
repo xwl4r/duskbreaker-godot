@@ -87,7 +87,9 @@ public partial class BattleHud : Control
     }
 
     // ---------------------------------------------------------------- drawing
-    private void Slab(float x, float y, float w, float h, Color c, float lean = 8) { if (w <= .5f) return; DrawColoredPolygon(new Vector2[] { new(x + lean, y), new(x + w + lean, y), new(x + w - lean, y + h), new(x - lean, y + h) }, c); }
+    private readonly Vector2[] _quad = new Vector2[4]; // reused: the commands copy it, so drawing allocates nothing
+    private void Slab(float x, float y, float w, float h, Color c, float lean = 8) { if (w <= .5f) return; _quad[0] = new(x + lean, y); _quad[1] = new(x + w + lean, y); _quad[2] = new(x + w - lean, y + h); _quad[3] = new(x - lean, y + h); DrawColoredPolygon(_quad, c); }
+    private void Pip(float x, float y, float r, Color c) { _quad[0] = new(x, y - r); _quad[1] = new(x + r, y); _quad[2] = new(x, y + r); _quad[3] = new(x - r, y); DrawColoredPolygon(_quad, c); }
     /// <summary>A bar that fills from the outer edge on the left side and mirrors on the right.</summary>
     private void Bar(int side, float y, float h, float inset, float width, float v, Color c, float lean = 8) { float x = side == 0 ? inset : Size.X - inset - width; float w = width * Mathf.Clamp(v, 0, 1); Slab(side == 0 ? x : x + width - w, y, w, h, c, side == 0 ? lean : -lean); }
     private void Write(string s, float x, float y, float w, int size, Color c, HorizontalAlignment a = HorizontalAlignment.Left, bool display = false, int outline = 5, float scale = 1, Vector2 pivot = default) { var f = display ? Kit.Display : Kit.Body; if (scale != 1) DrawSetTransform(pivot * (1 - scale), 0, new(scale, scale)); // animate by scaling, never by font size: each new size rasterises every glyph again
@@ -111,18 +113,19 @@ public partial class BattleHud : Control
 
     private void Side(int i)
     {
-        var t = W.Teams[i]; var f = t.Active; float edge = (i == 0 ? _safe.X : _safe.Z) + 34, top = 26 + _safe.Y, face = 104, bar = edge + face + 18, width = Size.X * .5f - bar - 84; var el = _b.ViewOf(f).Element;
+        var t = W.Teams[i]; var f = t.Active; float edge = (i == 0 ? _safe.X : _safe.Z) + 34, top = 22 + _safe.Y, face = 116, bar = edge + face + 22, width = Size.X * .5f - bar - 84; var el = _b.ViewOf(f).Element;
         Portrait(_face[i], i == 0 ? edge : Size.X - edge - face, top, face, t.Awakened ? Kit.Gold : el, i);
-        Bar(i, top + 30, 26, bar - 3, width + 6, 1, new Color(Kit.Ink, .85f)); Bar(i, top + 33, 20, bar, width, 1, new Color(1, 1, 1, .1f)); Bar(i, top + 33, 20, bar, width, _ghost[i], new Color(Kit.Ember, .85f));
-        var hp = t.Health > .4f ? new Color("7be36a") : t.Health > .2f ? Kit.Gold : Kit.Ember; if (t.Health <= .2f) hp = hp.Lerp(Colors.White, .25f + .25f * Mathf.Sin(_t * 9)); Bar(i, top + 33, 20, bar, width, t.Health, hp); Bar(i, top + 33, 6, bar, width, t.Health, hp.Lightened(.45f), 2);
-        string name = Loc.T(f.Def.NameKey); Write(name, i == 0 ? bar : Size.X - bar - width, top + 24, width, 26, Kit.Paper, i == 0 ? HorizontalAlignment.Left : HorizontalAlignment.Right);
-        for (int k = 0; k < (_b.Setup.BestOfThree ? 2 : 0); k++) { float x = Size.X * .5f + (i == 0 ? -1 : 1) * (74 + k * 30); Slab(x - 9, top + 64, 18, 14, _b.Wins[i] > k ? Kit.Gold : new Color(1, 1, 1, .18f), 3); }
-        float cw = width * .78f, y = top + 66; Bar(i, y, 14, bar, cw, 1, new Color(Kit.Ink, .8f), 4); bool full = t.Chakra >= 99.5f; Bar(i, y + 2, 10, bar, cw, t.Chakra / 100, t.Awakened ? Kit.Gold : new Color("3fa8ff").Lerp(Colors.White, full ? .3f + .2f * Mathf.Sin(_t * 8) : 0), 3);
-        foreach (float mark in new[] { .28f, .75f }) { float x = i == 0 ? bar + cw * mark : Size.X - bar - cw * mark; DrawLine(new(x, y), new(x, y + 14), new Color(Kit.Ink, .9f), 2); }
-        for (int k = 0; k < t.SubCooldown.Length; k++) { float u = 1 - t.SubCooldown[k] / (float)Team.SubRegen, w = 34, x = i == 0 ? bar + k * (w + 8) : Size.X - bar - w - k * (w + 8); Slab(x, y + 22, w, 10, new Color(Kit.Ink, .8f), 3); Slab(x, y + 22, w * u, 10, u >= 1 ? new Color("a8ff9a") : new Color(1, 1, 1, .28f), 3); }
-        if (t.Partner is { } mate) Mate(i, t, mate, i == 0 ? edge : Size.X - edge - 66, top + face + 14);
-        if (f.State == FighterState.Guard || f.Guard < 99) Bar(i, y + 40, 7, bar, cw * .5f, f.Guard / 100, new Color(Kit.Ember).Lerp(Kit.Frost, f.Guard / 100), 2);
-        if (i == 0 && f.CanAwaken) Write(Loc.T("awhint"), bar, y + 74, width, 25, Kit.Gold.Lerp(Colors.White, .5f + .5f * Mathf.Sin(_t * 7)));
+        string name = Loc.T(f.Def.NameKey); Write(name, i == 0 ? bar : Size.X - bar - width, top + 30, width, 32, Kit.Paper, i == 0 ? HorizontalAlignment.Left : HorizontalAlignment.Right);
+        float hy = top + 40, hh = 34; Bar(i, hy - 4, hh + 8, bar - 4, width + 8, 1, new Color(Kit.Ink, .9f)); Bar(i, hy, hh, bar, width, 1, new Color(1, 1, 1, .1f)); Bar(i, hy, hh, bar, width, _ghost[i], new Color("ffd9a0")); // the pale chunk is what the last hits took
+        var hp = t.Health > .4f ? new Color("7be36a") : t.Health > .2f ? Kit.Gold : Kit.Ember; if (t.Health <= .2f) hp = hp.Lerp(Colors.White, .25f + .25f * Mathf.Sin(_t * 9)); Bar(i, hy, hh, bar, width, t.Health, hp); Bar(i, hy, 10, bar, width, t.Health, hp.Lightened(.5f), 3);
+        for (int k = 0; k < (_b.Setup.BestOfThree ? 2 : 0); k++) { float x = Size.X * .5f + (i == 0 ? -1 : 1) * (74 + k * 32); Slab(x - 10, top + 68, 20, 16, _b.Wins[i] > k ? Kit.Gold : new Color(1, 1, 1, .18f), 3); }
+        float cw = width * .8f, y = hy + hh + 14, ch = 18; Bar(i, y - 3, ch + 6, bar - 2, cw + 4, 1, new Color(Kit.Ink, .88f), 5); bool full = t.Chakra >= 99.5f; Bar(i, y, ch, bar, cw, 1, new Color(1, 1, 1, .1f), 4); Bar(i, y, ch, bar, cw, t.Chakra / 100, t.Awakened ? Kit.Gold : new Color("3fa8ff").Lerp(Colors.White, full ? .3f + .2f * Mathf.Sin(_t * 8) : 0), 4);
+        // two pips mark what the chakra pays for: a jutsu at 28, an ultimate at 75; they light up and pulse once affordable
+        for (int m = 0; m < 2; m++) { float mark = m == 0 ? .28f : .75f; bool can = t.Chakra >= (m == 0 ? 28 : 75); float x = i == 0 ? bar + cw * mark : Size.X - bar - cw * mark; DrawLine(new(x, y - 3), new(x, y + ch + 3), new Color(Kit.Ink, .95f), 3); Pip(x, y + ch + 15, can ? 10 + 2 * Mathf.Sin(_t * 8) : 8, can ? (m == 0 ? Kit.Frost : new Color("ff7ac0")).Lerp(Colors.White, .25f) : new Color(1, 1, 1, .22f)); }
+        float sy = y + ch + 8; for (int k = 0; k < t.SubCooldown.Length; k++) { float u = 1 - t.SubCooldown[k] / (float)Team.SubRegen, w = 40, x = i == 0 ? bar + cw + 26 + k * (w + 10) : Size.X - bar - cw - 26 - w - k * (w + 10); Slab(x, y + 3, w, 12, new Color(Kit.Ink, .85f), 3); Slab(x, y + 3, w * u, 12, u >= 1 ? new Color("a8ff9a") : new Color(1, 1, 1, .3f), 3); }
+        if (t.Partner is { } mate) Mate(i, t, mate, i == 0 ? edge : Size.X - edge - 76, top + face + 12);
+        if (f.State == FighterState.Guard || f.Guard < 99) Bar(i, sy + 14, 9, bar, cw * .5f, f.Guard / 100, new Color(Kit.Ember).Lerp(Kit.Frost, f.Guard / 100), 2);
+        if (i == 0 && f.CanAwaken) Write(Loc.T("awhint"), bar, sy + 62, width, 27, Kit.Gold.Lerp(Colors.White, .5f + .5f * Mathf.Sin(_t * 7)));
     }
 
     private void Portrait(Texture2D? tex, float x, float y, float s, Color edge, int side)
@@ -133,13 +136,13 @@ public partial class BattleHud : Control
 
     private void Mate(int i, Team t, Fighter mate, float x, float y)
     {
-        bool ready = t.AssistCooldown == 0; Portrait(_face[i + 2], x, y, 66, ready ? _b.ViewOf(mate).Element : new Color(1, 1, 1, .25f), i); if (!ready) { DrawRect(new(x - 4, y, 74, 66 * t.AssistCooldown / (Team.AssistLength * t.Buffs.AssistCooldown)), new Color(Kit.Ink, .72f)); Write($"{Mathf.CeilToInt(t.AssistCooldown / 60f)}", x, y + 44, 66, 28, Kit.Paper, HorizontalAlignment.Center); }
-        float g = t.Gauge / 100, w = 150, gx = i == 0 ? x + 84 : x - 18 - w; Slab(gx, y + 46, w, 10, new Color(Kit.Ink, .8f), 3); float gw = w * Mathf.Clamp(g, 0, 1); Slab(i == 0 ? gx : gx + w - gw, y + 46, gw, 10, t.DriveLeft > 0 ? Kit.Gold.Lerp(Colors.White, .4f + .4f * Mathf.Sin(_t * 10)) : Kit.Dusk, 3);
+        bool ready = t.AssistCooldown == 0; const float s = 76; Portrait(_face[i + 2], x, y, s, ready ? _b.ViewOf(mate).Element.Lerp(Colors.White, .2f + .2f * Mathf.Sin(_t * 6)) : new Color(1, 1, 1, .25f), i); if (!ready) { DrawRect(new(x - 4, y, s + 8, s * t.AssistCooldown / (Team.AssistLength * t.Buffs.AssistCooldown)), new Color(Kit.Ink, .72f)); Write($"{Mathf.CeilToInt(t.AssistCooldown / 60f)}", x, y + 52, s, 32, Kit.Paper, HorizontalAlignment.Center); }
+        float g = t.Gauge / 100, w = 190, gh = 18, gx = i == 0 ? x + s + 24 : x - 24 - w, gy = y + s - gh - 4; Slab(gx - 3, gy - 3, w + 6, gh + 6, new Color(Kit.Ink, .88f), 5); Slab(gx, gy, w, gh, new Color(1, 1, 1, .1f), 4); float gw = w * Mathf.Clamp(g, 0, 1); Slab(i == 0 ? gx : gx + w - gw, gy, gw, gh, t.DriveLeft > 0 ? Kit.Gold.Lerp(Colors.White, .4f + .4f * Mathf.Sin(_t * 10)) : g >= 1 ? Kit.Dusk.Lerp(Colors.White, .3f + .2f * Mathf.Sin(_t * 8)) : Kit.Dusk, 4);
     }
 
     private void Timer()
     {
-        float x = Size.X * .5f, y = 26 + _safe.Y; DrawColoredPolygon(new Vector2[] { new(x - 58, y), new(x + 58, y), new(x + 44, y + 62), new(x - 44, y + 62) }, new Color(Kit.Ink, .85f)); DrawPolyline(new Vector2[] { new(x - 58, y), new(x + 58, y), new(x + 44, y + 62), new(x - 44, y + 62), new(x - 58, y) }, new Color(Kit.Gold, .7f), 2, true);
+        float x = Size.X * .5f, y = 22 + _safe.Y; DrawColoredPolygon(new Vector2[] { new(x - 58, y), new(x + 58, y), new(x + 44, y + 62), new(x - 44, y + 62) }, new Color(Kit.Ink, .85f)); DrawPolyline(new Vector2[] { new(x - 58, y), new(x + 58, y), new(x + 44, y + 62), new(x - 44, y + 62), new(x - 58, y) }, new Color(Kit.Gold, .7f), 2, true);
         int s = Mathf.CeilToInt(_b.Clock); Write(Training ? "∞" : $"{s}", x - 60, y + 46, 120, 44, s <= 10 && !Training ? Kit.Ember : Kit.Paper, HorizontalAlignment.Center, !Training); if (_b.Setup.Mode == GameMode.Survival) Write($"{Game.Instance?.Streak ?? 0}", x - 60, y + 96, 120, 28, Kit.Gold, HorizontalAlignment.Center);
     }
 
@@ -181,8 +184,8 @@ public partial class BattleHud : Control
     /// <summary>Training Lab panel: frame data of the last move, measured advantage, best combo, dummy mode, current lesson.</summary>
     private void Lab()
     {
-        float w = 360, x = Size.X - w - 40 - _safe.Z, y = 214 + _safe.Y; DrawStyleBox(Kit.Box(new Color(Kit.Ink, .78f), new Color(1, 1, 1, .12f), 1, lean: 0, radius: 6), new(x, y, w, 262)); var m = _b.Meter.Last; void Line(int i, string key, string v, Color? c = null) { Write(Loc.T(key), x + 20, y + 38 + i * 34, w - 40, 22, Kit.Dim, outline: 0); Write(v, x + 20, y + 38 + i * 34, w - 40, 23, c ?? Kit.Paper, HorizontalAlignment.Right, outline: 0); }
-        int? adv = _b.Meter.Advantage; Line(0, "dmy", Loc.T($"dm{(int)W.Dummy}"), Kit.Gold); Line(1, "t_start", m == null ? "–" : $"{m.Startup} f"); Line(2, "t_act", m == null ? "–" : $"{m.Active + m.ExtraHits * m.HitGap} f"); Line(3, "t_rec", m == null ? "–" : $"{m.Recovery} f"); Line(4, "t_adv", adv is { } v ? $"{v:+0;-0;0} f" : "–", adv >= 0 ? new Color("8dff85") : Kit.Ember); Line(5, "lcombo", $"{_b.Meter.BestCombo}"); Line(6, "t_dmg", $"{Mathf.RoundToInt(_b.Meter.BestDamage)}");
+        bool pad = InputRouter.Device == InputDevice.Touch; float w = pad ? 320 : 360, x = pad ? 40 + _safe.X : Size.X - w - 40 - _safe.Z, y = pad ? Size.Y * .5f - 20 : 214 + _safe.Y; DrawStyleBox(Kit.Box(new Color(Kit.Ink, .78f), new Color(1, 1, 1, .12f), 1, lean: 0, radius: 6), new(x, y, w, pad ? 190 : 262)); var m = _b.Meter.Last; void Line(int i, string key, string v, Color? c = null) { Write(Loc.T(key), x + 20, y + 38 + i * 34, w - 40, 22, Kit.Dim, outline: 0); Write(v, x + 20, y + 38 + i * 34, w - 40, 23, c ?? Kit.Paper, HorizontalAlignment.Right, outline: 0); }
+        int? adv = _b.Meter.Advantage; Line(0, "dmy", Loc.T($"dm{(int)W.Dummy}"), Kit.Gold); Line(1, "t_start", m == null ? "–" : $"{m.Startup} f"); Line(2, "t_act", m == null ? "–" : $"{m.Active + m.ExtraHits * m.HitGap} f"); Line(3, "t_rec", m == null ? "–" : $"{m.Recovery} f"); Line(4, "t_adv", adv is { } v ? $"{v:+0;-0;0} f" : "–", adv >= 0 ? new Color("8dff85") : Kit.Ember); if (!pad) { Line(5, "lcombo", $"{_b.Meter.BestCombo}"); Line(6, "t_dmg", $"{Mathf.RoundToInt(_b.Meter.BestDamage)}"); }
         string text = _lessonDone > 0 ? "✓ " + Loc.T("tok") : LessonText(); bool touch = InputRouter.Device == InputDevice.Touch; float lw = Size.X * (touch ? .38f : .5f), lx = touch ? Size.X * .22f : Size.X * .25f; int fs = touch ? 23 : 27; var size = Kit.Body.GetMultilineStringSize(text, HorizontalAlignment.Center, lw, fs); float ly = Size.Y - 60 - size.Y; DrawStyleBox(Kit.Box(new Color(Kit.Ink, .72f), _lessonDone > 0 ? new Color("8dff85") : new Color(Kit.Gold, .5f), 2, lean: .1f), new(lx - 18, ly - 12, lw + 36, size.Y + 24)); DrawMultilineString(Kit.Body, new(lx, ly + Kit.Body.GetAscent(fs)), text, HorizontalAlignment.Center, lw, fs, -1, Kit.Paper);
     }
 }

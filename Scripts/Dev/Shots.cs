@@ -30,6 +30,7 @@ public partial class Shots : Node
             if (args.Contains("portrait")) await Portrait();
             if (args.Contains("ui")) await Pages(args.FirstOrDefault(a => a.StartsWith("lang="))?[5..] ?? "en");
             if (args.Contains("modes")) await Modes();
+            if (args.Contains("burstui")) await BurstUi();
             if (args.Contains("flow")) await Flow(args.FirstOrDefault(a => a.StartsWith("lang="))?[5..] ?? "en");
             if (args.FirstOrDefault(a => a.StartsWith("fight=")) is { } f) await Fight(f[6..]);
             if (args.FirstOrDefault(a => a.StartsWith("burst=")) is { } bs) await Burst(bs[6..]);
@@ -108,7 +109,7 @@ public partial class Shots : Node
     }
 
     private Core.Game _game = null!;
-    private async Task Boot(string lang) { _cam.QueueFree(); _game = GD.Load<PackedScene>("res://Scenes/Main.tscn").Instantiate<Core.Game>(); GetWindow().Size = new(1280, 720); AddChild(_game); Core.Loc.Load(lang); await Wait(1.3f); }
+    private async Task Boot(string lang) { _cam.QueueFree(); _game = GD.Load<PackedScene>("res://Scenes/Main.tscn").Instantiate<Core.Game>(); var win = OS.GetCmdlineUserArgs().FirstOrDefault(x => x.StartsWith("win="))?[4..].Split('x'); GetWindow().Size = win is { Length: 2 } ? new(int.Parse(win[0]), int.Parse(win[1])) : new(1280, 720); /* win=1600x720: phone aspect */ AddChild(_game); Core.Loc.Load(lang); await Wait(1.3f); }
     private async Task Wait(float s) => await ToSignal(GetTree().CreateTimer(s, true, false, true), SceneTreeTimer.SignalName.Timeout);
 
     /// <summary>Every page of the menus in one language.</summary>
@@ -118,6 +119,14 @@ public partial class Shots : Node
         await Snap("title"); _game.Back(); await Wait(.8f); await Snap("menu"); _game.Open(new UI.SelectPage(Core.GameMode.Quick)); await Snap("select"); _game.Back(); _game.Open(new UI.SettingsPage()); await Snap("settings");
         foreach (var b in _game.FindChildren("*", "Button", true, false)) if (b is Button { Visible: true } x && x.Text.Contains(Core.Loc.T("adv"))) { x.EmitSignal(BaseButton.SignalName.Pressed); break; } await Snap("advanced"); _game.Back();
         _game.Open(new UI.ControllerPage()); await Snap("controller"); _game.Back(); _game.Open(new UI.ProfilePage()); await Snap("profile"); _game.Back(); _game.Open(new UI.HowPage()); await Snap("how"); _game.Back(); _game.Open(new UI.AboutPage()); await Snap("about"); _game.Back(); _game.Open(new UI.CardsPage(new[] { 1, 5, 9 })); await Snap("cards");
+    }
+
+    /// <summary>The menu opening and the select page opening, a still every 50 ms: checks page transitions and the staggered buttons.</summary>
+    private async Task BurstUi()
+    {
+        await Boot("en"); _game.Back(); for (int i = 0; i < 6; i++) { await Wait(.05f); await Save($"burstui_menu{i}", 2); }
+        await Wait(.8f); _game.Open(new UI.SelectPage(Core.GameMode.Quick)); for (int i = 0; i < 8; i++) { await Wait(.05f); await Save($"burstui_sel{i}", 2); }
+        await Wait(1.5f); await Save("burstui_late_sel", 2); _game.Back(); await Wait(.8f); _game.Open(new UI.SettingsPage()); await Wait(1.5f); await Save("burstui_late_set", 2);
     }
 
     private static int[] Compiles() => new[] { Performance.Monitor.PipelineCompilationsCanvas, Performance.Monitor.PipelineCompilationsMesh, Performance.Monitor.PipelineCompilationsSurface, Performance.Monitor.PipelineCompilationsDraw, Performance.Monitor.PipelineCompilationsSpecialization }.Select(m => (int)Performance.GetMonitor(m)).ToArray();
