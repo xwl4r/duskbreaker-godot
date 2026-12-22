@@ -372,5 +372,5 @@ A прыжок · B бросок · X атака · Y чакра · LB помо�
 Восходящая Тень
 Жатва Пустоты
 Натиск Короны
-Японские голоса: VOICEVOX:玄野武宏, VOICEVOX:春日部つむぎ, VOICEVOX:麒ヶ島宗麟, VOICEVOX:雀松朱司, VOICEVOX:白上虎太郎, VOICEVOX:冥鳴ひまり, VOICEVOX:波音リツ (https://voicevox.hiroshiba.jp/term/)
+Японские голоса: VOICEVOX:玄野武宏, VOICEVOX:春日部つむぎ, VOICEVOX:麒ヶ島宗麟, VOICEVOX:雀松朱司, VOICEVOX:白上虎太郎, VOICEVOX:九州そら, VOICEVOX:波音リツ (https://voicevox.hiroshiba.jp/term/)
 Создано на Godot Engine (лицензия MIT).

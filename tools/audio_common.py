@@ -13,6 +13,7 @@ def _biquad(kind, fs, f0, q, gain_db=0.0):
 
 
 def peaking(x, fs, f0, q, gain_db): b, a = _biquad('pk', fs, f0, q, gain_db); return lfilter(b, a, x)
+def highshelf(x, fs, f0, gain_db): b, a = _biquad('hs', fs, f0, .7071, gain_db); return lfilter(b, a, x)
 def highpass(x, fs, f0, q=.7071): b, a = _biquad('hp', fs, f0, q); return lfilter(b, a, x)
 
 

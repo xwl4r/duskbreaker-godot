@@ -372,5 +372,5 @@ Colmillos del Ocaso
 Umbra Ascendente
 Cosecha del Vacío
 Embate de la Corona
-Voces japonesas: VOICEVOX:玄野武宏, VOICEVOX:春日部つむぎ, VOICEVOX:麒ヶ島宗麟, VOICEVOX:雀松朱司, VOICEVOX:白上虎太郎, VOICEVOX:冥鳴ひまり, VOICEVOX:波音リツ (https://voicevox.hiroshiba.jp/term/)
+Voces japonesas: VOICEVOX:玄野武宏, VOICEVOX:春日部つむぎ, VOICEVOX:麒ヶ島宗麟, VOICEVOX:雀松朱司, VOICEVOX:白上虎太郎, VOICEVOX:九州そら, VOICEVOX:波音リツ (https://voicevox.hiroshiba.jp/term/)
 Hecho con Godot Engine (licencia MIT).

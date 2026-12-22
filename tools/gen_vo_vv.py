@@ -12,7 +12,7 @@ import numpy as np
 import soundfile as sf
 from scipy.signal import resample_poly, butter, sosfilt
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from audio_common import peaking, highpass, limit, lufs, true_peak, to_lufs, measure
+from audio_common import highshelf, peaking, highpass, limit, lufs, true_peak, to_lufs, measure
 
 ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'audio', 'vo')
 URL = os.environ.get('VOICEVOX_URL', 'http://127.0.0.1:50021'); SR = 48000; TARGET = -16.0
@@ -27,13 +27,13 @@ CLASS = {'light': (1.18, 1.55, .5, False), 'heavy': (1.0, 1.7, .9, False), 'tilt
 def klass(key): return 'light' if key.startswith('atk_light') else 'heavy' if key.startswith('atk_heavy') else 'hurt' if key.startswith('hurt') else 'win' if key.startswith('win') else 'parry' if key == 'parry_counter' else 'ult_start' if key == 'ult_start' else key
 # id: name, battle style, calm style, pitch, speed, intonation, layer, credit, actor direction
 V = {
-    'haitham': dict(presence=3, name='Kael', battle=40, calm=11, pitch=.0, speed=1.0, inton=1.0, layer=None, credit='玄野武宏', actor='Young man, about 20. Confident, warm, bright chest voice. Shouts like a falconer calling across dunes.'),
-    'jamra': dict(presence=3, name='Kaya', battle=8, calm=8, pitch=.03, speed=1.04, inton=1.05, layer=None, credit='春日部つむぎ', actor='Woman, about 19. Hot-blooded, fast, playful. High energy, a grin in every line.'),
-    'ghaith': dict(presence=5, name='Torin', battle=53, calm=53, pitch=-.02, speed=.93, inton=.95, layer=None, credit='麒ヶ島宗麟', actor='Man, about 45. Huge, calm, gravelly bass. Slow words, short breath, never hurried.'),
-    'layl': dict(presence=5, name='Vane', battle=52, calm=52, pitch=-.01, speed=1.0, inton=.9, layer=None, credit='雀松朱司', actor='Man, about 27. Cold near-whisper, precise consonants, no wasted emotion.'),
-    'raad': dict(presence=3, name='Zane', battle=34, calm=32, pitch=.02, speed=1.04, inton=1.1, layer=None, credit='白上虎太郎', actor='Man, about 24. Loud festival drummer, rhythmic, laughs at danger.'),
-    'reem': dict(presence=5, name='Mira', battle=14, calm=14, pitch=.0, speed=1.0, inton=1.0, layer=None, credit='冥鳴ひまり', actor='Woman, about 22. Light, musical, graceful; smiles while she fights.'),
-    'eclipse': dict(presence=4, name='Eclipse', battle=65, calm=65, pitch=-.03, speed=.95, inton=1.0, layer=-.2, credit='波音リツ', actor='Ageless shadow. Two voices at once: a low one and one that is lower. Slow, hungry, amused.'),
+    'haitham': dict(presence=3, mud=-1.5, air=1, name='Kael', battle=40, calm=11, pitch=.0, speed=1.0, inton=1.0, layer=None, credit='玄野武宏', actor='Young man, about 20. Confident, warm, bright chest voice. Shouts like a falconer calling across dunes.'),
+    'jamra': dict(presence=3, mud=-1.5, air=1, name='Kaya', battle=8, calm=8, pitch=.03, speed=1.04, inton=1.05, layer=None, credit='春日部つむぎ', actor='Woman, about 19. Hot-blooded, fast, playful. High energy, a grin in every line.'),
+    'ghaith': dict(presence=11, mud=-3, air=4, name='Torin', battle=53, calm=53, pitch=-.02, speed=.93, inton=.95, layer=None, credit='麒ヶ島宗麟', actor='Man, about 45. Huge, calm, gravelly bass. Slow words, short breath, never hurried.'),
+    'layl': dict(presence=11, mud=-4, air=6, name='Vane', battle=52, calm=52, pitch=-.01, speed=1.0, inton=.9, layer=None, credit='雀松朱司', actor='Man, about 27. Cold near-whisper, precise consonants, no wasted emotion.'),
+    'raad': dict(presence=3, mud=-1.5, air=1, name='Zane', battle=34, calm=32, pitch=.02, speed=1.04, inton=1.1, layer=None, credit='白上虎太郎', actor='Man, about 24. Loud festival drummer, rhythmic, laughs at danger.'),
+    'reem': dict(presence=5, mud=-2.5, air=4, name='Mira', battle=16, calm=16, pitch=.04, speed=1.12, inton=1.0, layer=None, credit='九州そら', actor='Woman, about 22. Light, musical, graceful; smiles while she fights.'),
+    'eclipse': dict(presence=7, mud=-3, air=4, name='Eclipse', battle=65, calm=65, pitch=-.03, speed=.95, inton=1.0, layer=-.2, credit='波音リツ', actor='Ageless shadow. Two voices at once: a low one and one that is lower. Slow, hungry, amused.'),
 }
 # (line, meaning) in KEYS order
 S = {
@@ -90,8 +90,8 @@ def take(text, v, key, cand):
     sp, p, it = sp * v['speed'] * ds, v['pitch'] + dp, it * v['inton'] * di
     x, sr, kana = speak(text, style, sp, p, it); raw_clip = np.abs(x).max() >= .99; x = trim(x, sr)
     if v['layer'] is not None:  # a quiet, lower copy of the same words, a little behind
-        y, _, _ = speak(text, style, sp, p + v['layer'], it); y = lowpass(trim(y, sr), sr); n = max(len(x), len(y) + int(.012 * sr)); z = np.zeros(n); z[:len(x)] += x; z[int(.012 * sr):int(.012 * sr) + len(y)] += .3 * y; x = z
-    x = resample_poly(x, SR, sr); x = highpass(x - x.mean(), SR, 80); x = peaking(x, SR, 3000, .9, v['presence']); x = peaking(x, SR, 5500, .9, v['presence'] / 2); x = peaking(x, SR, 280, .8, -1.5)  # no mud, a presence lift for the consonants
+        y, _, _ = speak(text, style, sp, p + v['layer'], it); y = lowpass(trim(y, sr), sr); n = max(len(x), len(y) + int(.012 * sr)); z = np.zeros(n); z[:len(x)] += x; z[int(.012 * sr):int(.012 * sr) + len(y)] += .22 * y; x = z
+    x = resample_poly(x, SR, sr); x = highpass(x - x.mean(), SR, 80); x = peaking(x, SR, 3000, .8, v['presence']); x = peaking(x, SR, 5500, .9, v['presence'] / 2); x = peaking(x, SR, 300, .8, v['mud']); x = highshelf(x, SR, 6500, v['air'])  # less mud, presence for the consonants, a little air
     return to_lufs(x, SR, TARGET), raw_clip, kana
 
 
