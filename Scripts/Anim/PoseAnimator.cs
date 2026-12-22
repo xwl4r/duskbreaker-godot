@@ -200,8 +200,8 @@ public sealed class PoseAnimator
         _hold += ((_seq != null && _key == _seq.Length - 1 && _keyTime > 18 ? 1 : 0) - _hold) * .05f;
         if (_hold > .01f)
         {
-            var (tempo, amp, sway, _) = _style; float t = time * tempo, br = Mathf.Sin(t * 2.4f), brLag = Mathf.Sin(t * 2.4f - .8f), w = Mathf.Sin(t * .8f) * sway;
-            v[P.Spine] += br * .06f * amp * _hold; v[P.Head] -= brLag * .04f * amp * _hold; v[P.ArmL + 2] += brLag * .08f * amp * _hold; v[P.ArmR + 2] += brLag * .08f * amp * _hold; v[P.Body + 2] += w * .05f * _hold; v[P.Body + 1] += Mathf.Sin(t * .55f) * .06f * sway * _hold; v[P.KneeL] += w * .08f * _hold; v[P.KneeR] -= w * .08f * _hold;
+            var (tempo, amp, sway, bounce) = _style; float bn = bounce * (.5f + .5f * Mathf.Sin(time * tempo * 4.8f)), t = time * tempo, br = Mathf.Sin(t * 2.4f), brLag = Mathf.Sin(t * 2.4f - .8f), w = Mathf.Sin(t * .8f) * sway;
+            v[P.Spine] += br * .09f * amp * _hold; v[P.Head] -= brLag * .04f * amp * _hold; v[P.ArmL + 2] += brLag * .08f * amp * _hold; v[P.ArmR + 2] += brLag * .08f * amp * _hold; v[P.Body + 2] += w * .05f * _hold; v[P.Body + 1] += Mathf.Sin(t * .55f) * .06f * sway * _hold; v[P.KneeL] += (w * .14f + bn * .2f) * _hold; v[P.KneeR] += (-w * .14f + bn * .2f) * _hold; v[P.Hip] += w * .03f * _hold; v[P.Spine + 1] -= Mathf.Sin(t * .55f - .5f) * .08f * sway * _hold; v[P.Head + 1] += Mathf.Sin(t * .55f - 1.1f) * .1f * sway * _hold; v[P.ArmL] += w * .06f * _hold; v[P.ArmR] -= w * .06f * _hold;
         }
         bool free = _seq == null;
         // leaning into acceleration and braking, only while moving freely
