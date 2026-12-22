@@ -12,7 +12,7 @@ public partial class ScreenFx : CanvasLayer
     private ShaderMaterial _lineMat = null!, _impactMat = null!;
     private float _flashLeft, _decay = 4, _line, _lineWant, _impactLeft, _box, _boxWant;
 
-    private int _warm = 4; // both overlays are drawn at zero power for the first frames, so their shaders are ready before the first heavy hit
+    private ulong _styled = ulong.MaxValue; private int _warm = 4; // both overlays are drawn at zero power for the first frames, so their shaders are ready before the first heavy hit
 
     public override void _Ready()
     {
@@ -21,9 +21,12 @@ public partial class ScreenFx : CanvasLayer
         _impact.Visible = _lines.Visible = false;
     }
 
-    public void Flash(Color c, float strength = .8f, float decay = 4) { float s = strength * (GraphicsSettings.Calm ? .25f : 1); if (s < _flashLeft) return; _flash.Color = c with { A = s }; _flashLeft = s; _decay = decay * strength; }
+    /// <summary>Halved on purpose: a full-screen white wash hides the fighters.</summary>
+    public void Flash(Color c, float strength = .8f, float decay = 4) { float s = strength * .5f * (GraphicsSettings.Calm ? .25f : 1); if (s < _flashLeft) return; _flash.Color = c with { A = s }; _flashLeft = s; _decay = decay * strength; }
     /// <summary>A few frames of paper-and-ink. Skipped entirely in calm mode.</summary>
-    public void Impact(float seconds, bool invert = false, Color? paper = null) { if (GraphicsSettings.Calm) return; _impactLeft = seconds; _impactMat.Param("invert", invert ? 1f : 0f); _impactMat.Param("paper", paper ?? new Color(1, .95f, .86f)); }
+    public void Impact(float seconds, bool invert = false, Color? paper = null) { if (GraphicsSettings.Calm) return; if (_styled == Engine.GetProcessFrames()) { _impactLeft = Math.Max(_impactLeft, seconds); return; } _impactLeft = seconds; _impactMat.Param("invert", invert ? 1f : 0f); _impactMat.Param("paper", paper ?? new Color(1, .95f, .86f)); }
+    /// <summary>An impact frame whose look wins over a plain <see cref="Impact"/> asked for in the same frame.</summary>
+    public void Punch(float seconds, bool invert) { if (GraphicsSettings.Calm) return; Impact(seconds, invert); _styled = Engine.GetProcessFrames(); }
     public void Lines(float power, Color? tint = null) { _lineWant = power * GraphicsSettings.Motion; if (tint is { } t) _lineMat.Param("tint", t); }
     /// <summary>Lines that jump in and fade by themselves.</summary>
     public void LineBurst(float power, Color tint) { _line = Math.Max(_line, power * GraphicsSettings.Motion); _lineMat.Param("tint", tint); }

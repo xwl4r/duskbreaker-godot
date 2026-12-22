@@ -73,12 +73,13 @@ public static class EffectMeshes
         var m = new ArrayMesh(); var a = new Godot.Collections.Array(); a.Resize((int)Mesh.ArrayType.Max); a[(int)Mesh.ArrayType.Vertex] = v.ToArray(); a[(int)Mesh.ArrayType.Normal] = n.ToArray(); a[(int)Mesh.ArrayType.TexUV] = uv.ToArray(); a[(int)Mesh.ArrayType.Color] = c.ToArray(); a[(int)Mesh.ArrayType.Index] = ix.ToArray(); m.AddSurfaceFromArrays(Mesh.PrimitiveType.Triangles, a); return m;
     }
 
-    /// <summary>The decoy left behind by a substitution: a bound bundle of firewood with a paper charm.</summary>
+    /// <summary>The decoy left behind by a substitution: one split log, dark bark with pale ridges, cut ends with rings, a rope band and a paper charm.</summary>
     public static ArrayMesh Decoy => Once("decoy", () =>
     {
-        var f = new MeshForge { Rng = new Random(8) }; var bark = MeshForge.Hex(0x6b4a30); var cut = MeshForge.Hex(0xd8b684);
-        for (int i = 0; i < 5; i++) { float a = i * 1.2566f, x = Mathf.Sin(a) * .13f, z = Mathf.Cos(a) * .13f, h = f.R(.46f, .56f); f.Loft(new Vector3[] { new(x, -h, z), new(x * 1.06f, 0, z), new(x, h, z) }, new Vector2[] { new(.095f, .09f), new(.1f, .095f), new(.09f, .09f) }, 8, (t, s) => t is 0 or 1 ? cut : bark * (.8f + .3f * Mathf.PosMod(s * 4, 1)), true, a); }
-        foreach (float y in new[] { -.26f, .26f }) f.Loft(new Vector3[] { new(0, y - .03f, 0), new(0, y + .03f, 0) }, new Vector2[] { new(.245f, .245f), new(.245f, .245f) }, 14, (_, _) => MeshForge.Hex(0xb9a272), true);
-        f.Sheet(2, 3, (u, v) => new((u - .5f) * .14f, .18f - v * .36f, .25f + .02f * Mathf.Sin(v * 4)), (_, _) => MeshForge.Hex(0xf3ead2)); f.Sheet(1, 1, (u, v) => new((u - .5f) * .05f, .1f - v * .2f, .27f), (_, _) => MeshForge.Hex(0x8a2230)); return f;
+        var f = new MeshForge { Rng = new Random(8) }; var dark = MeshForge.Hex(0x3a2214); var ridge = MeshForge.Hex(0x7a5030); var cut = MeshForge.Hex(0xe3c48e); var ring = MeshForge.Hex(0x9a6a3a);
+        var path = new Vector3[14]; var radii = new Vector2[14]; for (int i = 0; i < 14; i++) { float u = i / 13f, r = .2f * (1 + .07f * Mathf.Sin(u * 11) + (i is 0 or 13 ? .12f : 0)); path[i] = new(0, (u - .5f) * 1.5f, 0); radii[i] = new(r, r); }
+        f.Loft(path, radii, 14, (t, s) => t is 0 or 1 ? (s < .5f ? cut : ring) : Mathf.PosMod(s * 7 + Mathf.Sin(t * 9) * .4f, 1) < .45f ? dark : ridge * (.85f + .3f * Mathf.PosMod(t * 5, 1)));
+        foreach (float y in new[] { -.3f, .3f }) f.Loft(new Vector3[] { new(0, y - .035f, 0), new(0, y + .035f, 0) }, new Vector2[] { new(.225f, .225f), new(.225f, .225f) }, 14, (_, _) => MeshForge.Hex(0xc9b27a), true);
+        f.Sheet(2, 3, (u, v) => new((u - .5f) * .15f, .22f - v * .4f, .215f + .02f * Mathf.Sin(v * 4)), (_, _) => MeshForge.Hex(0xf3ead2)); f.Sheet(1, 1, (u, v) => new((u - .5f) * .05f, .12f - v * .22f, .235f), (_, _) => MeshForge.Hex(0x8a2230)); return f;
     });
 }
